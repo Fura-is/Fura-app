@@ -4322,10 +4322,14 @@
     const driverTagClass = { new: 'driver-tag-waiting', accepted: 'driver-tag-accepted', onway: 'driver-tag-onway', delayed: 'driver-tag-delayed', done: 'driver-tag-done' };
     const driverTagText = { new: '⏳ Bíður svars', accepted: '✓ Samþykkt', onway: '🚛 Á leiðinni', delayed: '⏸ Frestað', done: '✓ Lokið' };
     const needsReview = jobNeedsNumberReview(job);
+    const isKarJob = ['taka-kar','losa-kar','skipta-kari','vantar-kar'].includes(job.jobType) || ['taka-kar','losa-kar','skipta-kari','vantar-kar'].includes(job.jobType2 || '');
+    const needsReviewMsg = isKarJob
+      ? '⚠ Vantar karnúmer — passaðu að kar sé rétt skráð'
+      : '⚠ Vantar gámanúmer — passaðu að gámur sé rétt skráður';
     return `
       <div class="job-card status-${job.status}${job.priority ? ' priority' : ''}${needsReview ? ' needs-review' : ''}">
         ${job.priority ? `<div class="priority-badge">🚨 Forgangur</div>` : ''}
-        ${needsReview ? `<div class="needs-review-badge">⚠ Vantar gámanúmer — passaðu að gámur sé rétt skráður</div>` : ''}
+        ${needsReview ? `<div class="needs-review-badge">${needsReviewMsg}</div>` : ''}
         <div class="job-header">
           <div>
             <div class="job-title">${job.jobType === 'annad-type' ? `<span class="annad-tag">${job.jobTypeLabel}</span>` : (job.jobTypeLabel || '—')}</div>
@@ -4392,7 +4396,11 @@
           if (job.extraContainers && job.extraContainers.length > 0) {
             for (const e of job.extraContainers) {
               const efniTxt = (e.action === 'taka' || e.action === 'losa') ? (efniLabels[e.efni] || e.efniLabel || '').trim() : '';
-              const baseLbl = e.action === 'losa' ? 'Aukagámur losaður' : (e.action === 'taka' ? 'Aukagámur tekinn' : 'Aukagámur settur');
+              const eIsKar = e.isKar || isKarJob;
+              const base = eIsKar
+                ? (e.action === 'losa' ? 'Aukakar losað' : (e.action === 'taka' ? 'Aukakar tekið' : 'Aukakar sett'))
+                : (e.action === 'losa' ? 'Aukagámur losaður' : (e.action === 'taka' ? 'Aukagámur tekinn' : 'Aukagámur settur'));
+              const baseLbl = base;
               const actionLbl = baseLbl + (efniTxt ? ' · ' + efniTxt : '');
               const dirty = isDirty(e.number);
               html += `<div class="gam-num-box gam-num-extra${dirty ? ' gam-num-warn' : ''}">
