@@ -870,6 +870,8 @@
         <div id="kor-list"></div>
         <div id="kor-billing-panel" class="utleiga-billing-panel" style="display:none;"></div>
       </div>
+      <div class="section-heading" style="margin-top:2rem;">Númerslaus kör úti hjá fyrirtækjum</div>
+      <div id="kor-per-company"></div>
     </div>
 
     <!-- FYRIRTÆKI -->
@@ -2079,6 +2081,88 @@
       listEl.innerHTML = list.map(karCard).join('');
     }
     renderKorBillingPanel();
+    renderNamelessKorsPerCompany();
+  }
+
+  // Finna númerslaus kör sem eru úti hjá fyrirtækjum, útreiknað úr beiðnum.
+  // Fyrir hvert fyrirtæki+staðsetningu: deliveries (vantar-kar/setja aukakar) mínus
+  // pickups (taka-kar/taka aukakar) með 'Nei' eða tómu númeri.
+  function computeNamelessKarsPerCompany() {
+    const KAR_TYPES = ['taka-kar','losa-kar','skipta-kari','vantar-kar'];
+    const isEmpty = (n) => !n || String(n).trim() === '' || n === 'Nei';
+    const places = {}; // key = `${company}|${where}` → { company, where, events: [{date, delta, source}] }
+    const addEvent = (company, where, date, delta, source) => {
+      const key = `${(company||'').trim()}|${(where||'').trim()}`;
+      if (!places[key]) places[key] = { company: company || '—', where: where || '', events: [] };
+      places[key].events.push({ date, delta, source });
+    };
+    for (const j of (appData.jobs || [])) {
+      if (j.status !== 'done' && j.status !== 'archived') continue;
+      if (!KAR_TYPES.includes(j.jobType) && !KAR_TYPES.includes(j.jobType2 || '')) continue;
+      const date = (j.workDate || j.completedAt || j.date || '').slice(0, 10);
+      // Primary action
+      if (KAR_TYPES.includes(j.jobType) && isEmpty(j.containerNumber)) {
+        if (j.jobType === 'vantar-kar') addEvent(j.company, j.where, date, +1, '#' + (j.seq || j.id));
+        else if (j.jobType === 'taka-kar') addEvent(j.company, j.where, date, -1, '#' + (j.seq || j.id));
+      }
+      // Secondary action (blandaðar beiðnir)
+      if (KAR_TYPES.includes(j.jobType2 || '') && isEmpty(j.containerNumber2)) {
+        if (j.jobType2 === 'vantar-kar') addEvent(j.company, j.where, date, +1, '#' + (j.seq || j.id));
+        else if (j.jobType2 === 'taka-kar') addEvent(j.company, j.where, date, -1, '#' + (j.seq || j.id));
+      }
+      // Aukagámur / aukakar (actualAction = isKar on each extra)
+      if (Array.isArray(j.extraContainers)) {
+        for (const e of j.extraContainers) {
+          if (!e.isKar) continue; // Bara aukakar; aukagám tilheyra ekki þessari talningu
+          if (!isEmpty(e.number)) continue;
+          if (e.action === 'setja') addEvent(j.company, j.where, date, +1, '#' + (j.seq || j.id) + '/aukakar');
+          else if (e.action === 'taka') addEvent(j.company, j.where, date, -1, '#' + (j.seq || j.id) + '/aukakar');
+        }
+      }
+    }
+    // Compute net count per place; keep oldest `count` positive events (= still úti)
+    const out = [];
+    for (const key in places) {
+      const p = places[key];
+      p.events.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+      const net = p.events.reduce((s, e) => s + e.delta, 0);
+      if (net <= 0) continue;
+      const positives = p.events.filter(e => e.delta > 0).slice(-net); // taka síðustu net stk
+      out.push({ company: p.company, where: p.where, count: net, dates: positives.map(e => e.date).filter(Boolean) });
+    }
+    out.sort((a, b) => b.count - a.count || (a.company || '').localeCompare(b.company || ''));
+    return out;
+  }
+
+  function renderNamelessKorsPerCompany() {
+    const el = document.getElementById('kor-per-company');
+    if (!el) return;
+    const rows = computeNamelessKarsPerCompany();
+    if (!rows.length) {
+      el.innerHTML = `<div class="empty-state" style="padding:1rem 0;font-size:0.85rem;">Engin númerslaus kör úti.</div>`;
+      return;
+    }
+    const fmtDate = (iso) => {
+      if (!iso || !/^\d{4}-\d{2}-\d{2}/.test(iso)) return '';
+      const [y, m, d] = iso.split('-');
+      return `${+d}.${+m}.${y}`;
+    };
+    el.innerHTML = rows.map(r => {
+      const datesStr = r.dates.length
+        ? r.dates.map(fmtDate).filter(Boolean).join(', ')
+        : '—';
+      const kórOrKör = r.count === 1 ? 'kar' : 'kör';
+      const sentOrSetts = r.count === 1 ? 'sett' : 'sett';
+      return `
+        <div class="container-card" style="border-left-color:var(--rust);">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div style="font-weight:800;font-size:0.98rem;">${escHtml(r.company)}</div>
+            <div style="background:var(--rust);color:#fff;padding:0.2rem 0.6rem;border-radius:11px;font-size:0.75rem;font-weight:800;">${r.count} ${kórOrKör}</div>
+          </div>
+          ${r.where ? `<div style="font-size:0.8rem;color:var(--muted);margin-top:0.15rem;">${escHtml(r.where)}</div>` : ''}
+          <div style="font-size:0.78rem;color:var(--muted);margin-top:0.3rem;"><strong>${sentOrSetts}:</strong> ${datesStr}</div>
+        </div>`;
+    }).join('');
   }
 
   function renderKorBillingPanel() {
