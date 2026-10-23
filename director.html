@@ -283,6 +283,8 @@
     @media (max-width: 600px) { .tab-panel.edit-mode-active { padding: 0.75rem; } }
 
     .section-heading { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.75rem; margin-top: 1.5rem; }
+    .section-heading .section-count { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 20px; padding: 0 0.45rem; margin-left: 0.5rem; background: var(--rust); color: #fff; border-radius: 10px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0; }
+    .section-heading .section-count:empty { display: none; }
     .section-heading:first-child { margin-top: 0; }
 
     .form-card { background: var(--white); border-radius: 10px; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
@@ -612,9 +614,9 @@
 
     <!-- JOBS -->
     <div class="tab-panel active" id="tab-jobs">
-      <div class="section-heading">Virkar beiðnir</div>
+      <div class="section-heading">Virkar beiðnir <span id="active-jobs-count" class="section-count"></span></div>
       <div id="active-jobs-list"></div>
-      <div class="section-heading">Lokið</div>
+      <div class="section-heading">Lokið <span id="done-jobs-count" class="section-count"></span></div>
       <div id="done-jobs-list"></div>
     </div>
 
@@ -4181,6 +4183,10 @@
     if (active.length === 0) activeHtml = '<div class="empty-state"><div class="icon">📋</div>Engar virkar beiðnir</div>';
     document.getElementById('active-jobs-list').innerHTML = activeHtml;
     document.getElementById('done-jobs-list').innerHTML = done.length ? done.map(wrapJobRow).join('') : '<div class="empty-state" style="padding:1rem 0;">Engar loknar beiðnir</div>';
+    const acEl = document.getElementById('active-jobs-count');
+    if (acEl) acEl.textContent = active.length ? String(active.length) : '';
+    const doEl = document.getElementById('done-jobs-count');
+    if (doEl) doEl.textContent = done.length ? String(done.length) : '';
     updatePriorityBadge();
   }
 
