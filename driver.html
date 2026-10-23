@@ -1438,7 +1438,9 @@
     const recipientClass = isAll ? 'recipient-all' : 'recipient-you';
     const isDelaying = _delayingJobId === job.id;
     const isSkipta = job.jobType === 'skipta' || job.jobType === 'skipta-kari';
-    const isKar = ['taka-kar','losa-kar','skipta-kari','vantar-kar'].includes(job.jobType);
+    const KAR_TYPES_ALL = ['taka-kar','losa-kar','skipta-kari','vantar-kar'];
+    // Beiðni telst kar ef annaðhvort jobType eða jobType2 er kar — nær yfir blandaðar beiðnir
+    const isKar = KAR_TYPES_ALL.includes(job.jobType) || KAR_TYPES_ALL.includes(job.jobType2 || '');
     const unitLong = isKar ? t('unit_karnumer') : t('unit_gamanumer');
     const unitShort = isKar ? (_lang === 'en' ? 'Tub' : 'Kar') : (_lang === 'en' ? 'Container' : 'Gám');
 
@@ -1491,21 +1493,27 @@
       // Auka-gámar/kör — driver can add unexpected units on-site. Grúpa eftir
       // aðgerð (taka/setja/losa) svo driver sjái skipulag áður en Sótt.
       const extras = _extrasMap[job.id] || [];
-      const extraPh = isKar ? t('compl_extra_input_placeholder_kari') : t('compl_extra_input_placeholder');
       const pendExtras = (_pendingByJob[job.id] || {}).extras || {};
-      const unitShortLbl = isKar ? (_lang === 'en' ? 'Tub #' : 'Karnúmer') : (_lang === 'en' ? 'Container #' : 'Gámanúmer');
       const renderExtraRow = (e) => {
+        // Hvert extra man sitt eigið isKar (sett við creation úr openExtraPicker's isKar arg).
+        // Fallback í beiðni-level isKar ef gamalt extra án flaggs.
+        const eIsKar = (typeof e.isKar === 'boolean') ? e.isKar : isKar;
+        const extraPh = eIsKar ? t('compl_extra_input_placeholder_kari') : t('compl_extra_input_placeholder');
+        const unitShortLbl = eIsKar ? (_lang === 'en' ? 'Tub #' : 'Karnúmer') : (_lang === 'en' ? 'Container #' : 'Gámanúmer');
+        const neiPrompt = eIsKar ? t('compl_nei_hint_kari') : t('compl_nei_hint_gami');
         const pendVal = pendExtras[e.key];
         const effVal = pendVal != null && pendVal !== '' ? pendVal : (e.number || '');
         const efni = (e.action === 'taka' || e.action === 'losa') ? efniDisplayLabel(e.efni, e.efniLabel) : '';
         const efniTag = efni ? `<span style="font-size:0.72rem;color:var(--muted);font-weight:600;margin-left:0.4rem;">· ${efni}</span>` : '';
+        const inputId = `extra-num-${job.id}-${e.key}`;
         return `
-          <div class="extra-input-wrap" style="margin-top:0.4rem;">
+          <div class="extra-input-wrap" style="margin-top:0.4rem;align-items:flex-start;">
             <div style="flex:1;">
               <div style="font-size:0.72rem;color:var(--muted);font-weight:700;margin-bottom:0.15rem;">${unitShortLbl}${efniTag}</div>
-              ${isKar ? karInputHtml(`extra-num-${job.id}-${e.key}`, effVal) : `<input type="text" id="extra-num-${job.id}-${e.key}" placeholder="${extraPh}" value="${effVal}" />`}
+              ${eIsKar ? karInputHtml(inputId, effVal) : `<input type="text" id="${inputId}" placeholder="${extraPh}" value="${effVal}" />`}
+              <div class="nei-hint" style="margin-top:0.3rem;font-size:0.78rem;">${neiPrompt} <button type="button" class="nei-btn" style="padding:0.25rem 0.75rem;font-size:0.82rem;" onclick="markNei('${inputId}')">${t('compl_nei')}</button></div>
             </div>
-            <button class="extra-remove" onclick="removeExtra('${job.id}', ${e.key})" aria-label="×" style="align-self:flex-end;margin-bottom:0.25rem;">×</button>
+            <button class="extra-remove" onclick="removeExtra('${job.id}', ${e.key})" aria-label="×" style="margin-top:1.5rem;">×</button>
           </div>`;
       };
       const groupTaka = extras.filter(e => e.action === 'taka');
@@ -2284,10 +2292,12 @@
   }
   function clearPendingForJob(jobId) { delete _pendingByJob[jobId]; }
   let _currentExtraJobId = null;
+  let _currentExtraIsKar = false; // Hvaða tegund (kar vs gámur) var smellt á — ákvarðar inputtegund í röð
 
   window.openExtraPicker = function(jobId, isKar) {
     console.log('[Bæta við] openExtraPicker (driver) kallað', { jobId, isKar, time: new Date().toISOString() });
     _currentExtraJobId = jobId;
+    _currentExtraIsKar = !!isKar;
     const titleEl = document.getElementById('extra-modal-title');
     const promptEl = document.getElementById('extra-modal-prompt');
     if (titleEl) titleEl.textContent = isKar ? t('extra_modal_title_kari') : t('extra_modal_title_gami');
@@ -2335,7 +2345,7 @@
   function addExtraToJob(jobId, action, efni, efniLabel) {
     snapshotJobInputs(jobId); // Varðveita þegar-innslegin númer gegnum re-render
     if (!_extrasMap[jobId]) _extrasMap[jobId] = [];
-    _extrasMap[jobId].push({ key: Date.now() + Math.random(), action, efni, efniLabel });
+    _extrasMap[jobId].push({ key: Date.now() + Math.random(), action, efni, efniLabel, isKar: _currentExtraIsKar });
     renderAll();
   }
   window.removeExtra = function(jobId, key) {
