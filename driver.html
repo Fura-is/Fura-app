@@ -270,6 +270,9 @@
     .job-detail strong { color: var(--ink); min-width: 90px; flex-shrink: 0; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 700; padding-top: 0.1rem; }
     .job-detail.job-detail-filled { font-size: 0.95rem; color: var(--ink); }
     .job-detail.job-detail-empty { font-size: 0.82rem; opacity: 0.5; }
+    .job-compact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem 0.75rem; margin-top: 0.65rem; padding-top: 0.5rem; border-top: 1px solid var(--mid); }
+    .job-compact-grid .jg-lbl { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; margin-bottom: 0.1rem; }
+    .job-compact-grid .jg-val { font-size: 0.86rem; color: var(--ink); line-height: 1.2; word-break: break-word; }
     .job-row { display: grid; grid-template-columns: 55px 1fr; gap: 0.5rem; align-items: start; margin-bottom: 1rem; }
     .job-row-side { padding-top: 1.5rem; text-align: right; }
     .job-row-card { min-width: 0; }
@@ -1574,34 +1577,44 @@
       </div>` : '';
 
     const cls = (val) => val ? 'job-detail-filled' : 'job-detail-empty';
+    // Þjappað útlit (hugmynd A): heiti + fyrirtæki sama línu, 2-col grid fyrir
+    // sími/tengill/efni/tækjaþörf, athugasemd italic undir. Færri hr og þéttara
+    // vertical spacing. Core virkni óbreytt.
+    const seqBadge = job.seq ? `#${job.seq}` : '';
+    const statusTxt = statusLabel[job.status];
+    const titleRight = seqBadge && statusTxt
+      ? `<span class="status-badge ${statusBadgeClass[job.status]}" style="font-size:0.68rem;">${statusTxt} · ${seqBadge}</span>`
+      : (statusTxt ? `<span class="status-badge ${statusBadgeClass[job.status]}" style="font-size:0.68rem;">${statusTxt}</span>` : '');
+    const futureLbl = futureDayLabel(job.date);
+    const dateTxt = futureLbl ? `<span style="color:var(--rust);font-weight:700;font-size:0.72rem;">${futureLbl}</span>` : `<span style="color:var(--muted);font-size:0.72rem;">${job.date || ''}</span>`;
+    const effiTxt = job.material === 'annad' ? `<span class="annad-tag">${job.materialLabel || '—'}</span>` : (job.materialLabel || '—');
+    const tækjaTxt = job.equipment === 'annad-equip' ? `<span class="annad-tag">${job.equipmentLabel || '—'}</span>` : (job.equipmentLabel || '—');
     return `
-      <div class="job-card ${cardClass}${isPriority ? ' priority' : ''}">
+      <div class="job-card ${cardClass}${isPriority ? ' priority' : ''}" style="padding:0.9rem 1rem;">
         ${isPriority ? `<div class="priority-badge">${t('priority_badge')}</div>` : ''}
-        <div style="margin-bottom:0.75rem;">
-          <span class="recipient-tag ${recipientClass}">${recipientLabel}</span>
+        <div style="display:flex;align-items:center;gap:0.4rem;margin-bottom:0.4rem;">
+          <span class="recipient-tag ${recipientClass}" style="font-size:0.65rem;padding:0.15rem 0.5rem;">${recipientLabel}</span>
+          ${dateTxt}
         </div>
         ${sameiningBanner(job)}
-        <div class="job-header">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
           <div style="min-width:0;flex:1;">
-            <div class="job-title">${localizedJobTypeLabel(job)}</div>
-            ${job.company ? `<div class="job-company">${job.company}</div>` : ''}
-            ${futureDayLabel(job.date) ? `<div class="job-date-future">${futureDayLabel(job.date)}</div>` : `<div class="job-date">${job.date || '—'}</div>`}
+            <div class="job-title" style="font-size:1rem;font-weight:800;">${localizedJobTypeLabel(job)}${job.company ? ` <span style="color:var(--muted);font-weight:500;font-size:0.88rem;">· ${job.company}</span>` : ''}</div>
           </div>
-          <div style="text-align:right;flex-shrink:0;">${job.seq ? `<div class="beidni-num">#${job.seq}</div>` : ''}<span class="status-badge ${statusBadgeClass[job.status]}">${statusLabel[job.status]}</span></div>
+          <div style="flex-shrink:0;">${titleRight}</div>
         </div>
-        <hr class="job-divider"/>
-        <div class="job-detail ${cls(job.where)}">
-          <strong>${t('label_stadsetning')}</strong>
-          <span style="flex:1;">${job.where || '—'}</span>
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-top:0.5rem;">
+          <span style="flex:1;font-size:0.9rem;${job.where ? '' : 'color:var(--muted);'}">${job.where || '—'}</span>
           ${job.where ? `<button class="copy-btn" onclick="openInMaps(${job.lat != null ? job.lat : 'null'}, ${job.lng != null ? job.lng : 'null'}, '${(job.where || '').replace(/'/g, "\\'")}')">${t('btn_opna_kort')}</button>` : ''}
         </div>
-        ${job.locationExtra ? `<div class="job-detail job-detail-filled"><strong>${t('label_annad')}</strong> ${job.locationExtra}</div>` : ''}
-        <div class="job-detail ${cls(job.phone)}"><strong>${t('label_simi')}</strong> ${job.phone ? `<a class="phone-link" href="tel:${job.phone}">${job.phone}</a>` : '—'}</div>
-        <div class="job-detail ${cls(job.contact)}"><strong>${t('label_tengill')}</strong> ${job.contact || '—'}</div>
-        <hr class="job-divider"/>
-        <div class="job-detail ${cls(job.materialLabel)}"><strong>${t('label_efni')}</strong> ${job.material === 'annad' ? `<span class="annad-tag">${job.materialLabel}</span>` : (job.materialLabel || '—')}</div>
-        <div class="job-detail ${cls(job.equipmentLabel)}"><strong>${t('label_tækjaþörf')}</strong> ${job.equipment === 'annad-equip' ? `<span class="annad-tag">${job.equipmentLabel}</span>` : (job.equipmentLabel || '—')}</div>
-        <div class="job-detail ${cls(job.notes)}"><strong>${t('label_athugasemd')}</strong> ${job.notes || '—'}</div>
+        ${job.locationExtra ? `<div style="font-size:0.78rem;color:var(--muted);margin-top:0.2rem;">${t('label_annad')}: ${job.locationExtra}</div>` : ''}
+        <div class="job-compact-grid">
+          <div><div class="jg-lbl">${t('label_simi')}</div><div class="jg-val">${job.phone ? `<a class="phone-link" href="tel:${job.phone}">${job.phone}</a>` : '—'}</div></div>
+          <div><div class="jg-lbl">${t('label_tengill')}</div><div class="jg-val">${job.contact || '—'}</div></div>
+          <div><div class="jg-lbl">${t('label_efni')}</div><div class="jg-val">${effiTxt}</div></div>
+          <div><div class="jg-lbl">${t('label_tækjaþörf')}</div><div class="jg-val">${tækjaTxt}</div></div>
+        </div>
+        ${job.notes ? `<div style="font-size:0.82rem;color:var(--ink);margin-top:0.5rem;font-style:italic;background:var(--warm);padding:0.4rem 0.6rem;border-radius:6px;border-left:3px solid var(--mid);">${job.notes}</div>` : ''}
         ${job.image ? `<img src="${job.image}" class="job-image" alt="${t('label_mynd')}" />` : ''}
         ${doneBlock}
         ${actionBlock}
