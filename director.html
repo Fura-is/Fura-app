@@ -4332,7 +4332,7 @@
         ${needsReview ? `<div class="needs-review-badge">${needsReviewMsg}</div>` : ''}
         <div class="job-header">
           <div>
-            <div class="job-title">${job.jobType === 'annad-type' ? `<span class="annad-tag">${job.jobTypeLabel}</span>` : (job.jobTypeLabel || '—')}</div>
+            <div class="job-title">${job.jobType === 'annad-type' ? `<span class="annad-tag">${job.jobTypeLabel}</span>` : (job.jobTypeLabel || ({ sekja: 'Taka gám', losa: 'Losa gám', skipta: 'Skipta gám', fara: 'Vantar gám', 'taka-kar': 'Taka kar', 'losa-kar': 'Losa kar', 'skipta-kari': 'Skipta kari', 'vantar-kar': 'Vantar kar' }[job.jobType]) || '—')}</div>
             ${futureDayLabel(job.date) ? `<div class="job-date-future">${futureDayLabel(job.date)}</div>` : ''}
             <div class="job-dates">
               <div class="job-date-line"><span class="job-date-label">Sent út</span> ${fmtDateTime(job.createdAt)}</div>
@@ -5595,7 +5595,7 @@
         <div class="archive-card">
           <div class="archive-card-header">
             <div>
-              <div class="archive-card-title">${job.jobTypeLabel || '—'}</div>
+              <div class="archive-card-title">${job.jobTypeLabel || ({ sekja: 'Taka gám', losa: 'Losa gám', skipta: 'Skipta gám', fara: 'Vantar gám', 'taka-kar': 'Taka kar', 'losa-kar': 'Losa kar', 'skipta-kari': 'Skipta kari', 'vantar-kar': 'Vantar kar' }[job.jobType]) || '—'}</div>
               <div class="job-dates" style="margin-top:0.3rem;">
                 <div class="job-date-line"><span class="job-date-label">Sent út</span> ${fmtDateTime(job.createdAt)}</div>
                 ${job.completedAt ? `<div class="job-date-line"><span class="job-date-label job-date-done">Klárað</span> ${fmtDateTime(job.completedAt)}</div>` : ''}
