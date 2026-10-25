@@ -5587,10 +5587,21 @@
     listEl.innerHTML = matches.map(job => {
       const isKarArc = ['taka-kar','losa-kar','skipta-kari','vantar-kar'].includes(job.jobType);
       const sArc = isKarArc ? 'Kar' : 'Gám';
-      const lArc = isKarArc ? 'Karnúmer' : 'Gámanúmer';
+      // Aðgerðar-sértækur label svo director sér strax hvað var gert við gáminn
+      const singleActionLbl = (() => {
+        switch (job.jobType) {
+          case 'sekja':      return 'Gámur tekinn';
+          case 'fara':       return 'Gámur settur';
+          case 'losa':       return 'Gámur losaður';
+          case 'taka-kar':   return 'Kar tekið';
+          case 'vantar-kar': return 'Kar sett';
+          case 'losa-kar':   return 'Kar losað';
+          default:           return isKarArc ? 'Karnúmer' : 'Gámanúmer';
+        }
+      })();
       const containerInfo = job.containerNumberTekinn
         ? `<div class="archive-detail"><strong>${sArc} tekinn:</strong> ${job.containerNumberTekinn}</div><div class="archive-detail"><strong>${sArc} settur:</strong> ${job.containerNumberSettur || '—'}</div>`
-        : job.containerNumber ? `<div class="archive-detail"><strong>${lArc}:</strong> ${job.containerNumber}</div>` : '';
+        : job.containerNumber ? `<div class="archive-detail"><strong>${singleActionLbl}:</strong> ${job.containerNumber}</div>` : '';
       return `
         <div class="archive-card">
           <div class="archive-card-header">
