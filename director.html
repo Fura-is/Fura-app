@@ -1838,85 +1838,21 @@
 
   // ── MOVIE QUOTE IN HEADER ──────────────────────────────────────────────────
   const movieQuotes = [
-    { t: 'I\'ll be back.', s: '— Terminator' },
-    { t: 'May the Force be with you.', s: '— Star Wars' },
-    { t: 'Here\'s looking at you, kid.', s: '— Casablanca' },
-    { t: 'Houston, we have a problem.', s: '— Apollo 13' },
-    { t: 'Show me the money!', s: '— Jerry Maguire' },
-    { t: 'Why so serious?', s: '— The Dark Knight' },
-    { t: 'To infinity and beyond!', s: '— Toy Story' },
-    { t: 'Hasta la vista, baby.', s: '— Terminator 2' },
-    { t: 'Just keep swimming.', s: '— Finding Nemo' },
-    { t: 'You can\'t handle the truth!', s: '— A Few Good Men' },
-    { t: 'I am Iron Man.', s: '— Iron Man' },
-    { t: 'There\'s no place like home.', s: '— The Wizard of Oz' },
-    { t: 'Life is like a box of chocolates. You never know what you\'re gonna get.', s: '— Forrest Gump' },
-    { t: 'Are you not entertained?', s: '— Gladiator' },
-    { t: 'Yippee-ki-yay.', s: '— Die Hard' },
-    { t: 'I\'m the king of the world!', s: '— Titanic' },
-    { t: 'Bond. James Bond.', s: '— James Bond' },
-    { t: 'Yo, Adrian!', s: '— Rocky' },
-    { t: 'Wax on, wax off.', s: '— The Karate Kid' },
-    { t: 'Run, Forrest, run!', s: '— Forrest Gump' },
-    { t: 'Nobody puts Baby in a corner.', s: '— Dirty Dancing' },
-    { t: 'E.T. phone home.', s: '— E.T.' },
-    { t: 'Frankly, my dear, I don\'t give a damn.', s: '— Gone with the Wind' },
-    { t: 'Keep your friends close, but your enemies closer.', s: '— The Godfather II' },
-    { t: 'Say hello to my little friend!', s: '— Scarface' },
-    { t: 'Roads? Where we\'re going, we don\'t need roads.', s: '— Back to the Future' },
-    { t: 'I see dead people.', s: '— The Sixth Sense' },
-    { t: 'My precious.', s: '— The Lord of the Rings' },
-    { t: 'You shall not pass!', s: '— The Lord of the Rings' },
-    { t: 'Carpe diem. Seize the day.', s: '— Dead Poets Society' },
-    { t: 'After all, tomorrow is another day.', s: '— Gone with the Wind' },
-    { t: 'I feel the need — the need for speed!', s: '— Top Gun' },
-    { t: 'Great Scott!', s: '— Back to the Future' },
-    { t: 'Adrian! Adriaaan!', s: '— Rocky' },
-    { t: 'You had me at hello.', s: '— Jerry Maguire' },
-    { t: 'I\'ll have what she\'s having.', s: '— When Harry Met Sally' },
-    { t: 'It\'s alive! It\'s alive!', s: '— Frankenstein' },
-    { t: 'Get to the chopper!', s: '— Predator' },
-    { t: 'Why don\'t you make like a tree and get out of here?', s: '— Back to the Future' },
-    { t: 'With great power comes great responsibility.', s: '— Spider-Man' },
-    // Top Gun
-    { t: 'Talk to me, Goose.', s: '— Top Gun' },
-    { t: 'You can be my wingman anytime.', s: '— Top Gun' },
-    { t: 'Your ego is writing checks your body can\'t cash.', s: '— Top Gun' },
-    { t: 'Take me to bed or lose me forever.', s: '— Top Gun' },
-    { t: 'Don\'t think. Just do it.', s: '— Top Gun: Maverick' },
-    { t: 'The end is inevitable, Maverick. Your kind is headed for extinction.', s: '— Top Gun: Maverick' },
-    // Pitch Perfect
-    { t: 'Aca-scuse me?', s: '— Pitch Perfect' },
-    { t: 'Aca-awesome.', s: '— Pitch Perfect' },
-    { t: 'Aca-believe it.', s: '— Pitch Perfect' },
-    // Scent of a Woman
-    { t: 'Hoo-ah.', s: '— Scent of a Woman' },
-    { t: 'I\'m just getting warmed up.', s: '— Scent of a Woman' },
-    { t: 'No mistakes in the tango, Donna. Not like life. If you make a mistake, get all tangled up, just tango on.', s: '— Scent of a Woman' },
-    // Forrest Gump
-    { t: 'Stupid is as stupid does.', s: '— Forrest Gump' },
-    { t: 'I may not be a smart man, but I know what love is.', s: '— Forrest Gump' },
-    { t: 'Jenny and me was like peas and carrots.', s: '— Forrest Gump' },
-    { t: 'Bubba was my best good friend.', s: '— Forrest Gump' },
-    { t: 'My mama always said you\'ve got to put the past behind you before you can move on.', s: '— Forrest Gump' },
-    { t: 'You have to do the best with what God gave you.', s: '— Forrest Gump' },
-    { t: 'I just felt like running.', s: '— Forrest Gump' },
-    { t: 'Mama always said you can tell a lot about a person by their shoes.', s: '— Forrest Gump' },
-    { t: 'I don\'t know if we each have a destiny, or if we\'re all just floatin\' around accidental-like on a breeze. Maybe it\'s both.', s: '— Forrest Gump' },
-    { t: 'Anyway, that\'s all I have to say about that.', s: '— Forrest Gump' },
-    { t: 'But you ain\'t got no legs, Lieutenant Dan.', s: '— Forrest Gump' },
-    // The Wolf of Wall Street
-    { t: 'I\'m not f***ing leaving! The show goes on!', s: '— The Wolf of Wall Street' },
-    { t: 'Sell me this pen.', s: '— The Wolf of Wall Street' },
-    // Jürgen Klopp
-    { t: 'I\'m the Normal One.', s: '— Jürgen Klopp' },
-    { t: 'Life is too short not to celebrate nice moments.', s: '— Jürgen Klopp' },
-    { t: 'We have to change from doubters to believers.', s: '— Jürgen Klopp' },
-    { t: 'Anyone can have a good day, but you have to perform on a bad day.', s: '— Jürgen Klopp' },
-    { t: 'Giving your absolute everything is your guarantee you get anything.', s: '— Jürgen Klopp' },
-    // Good Will Hunting
-    { t: 'It\'s not your fault.', s: '— Good Will Hunting' },
-    { t: 'I gotta go see about a girl.', s: '— Good Will Hunting' }
+    { t: 'Ég er komin í orlof og ég ætla að njóta þess!', s: '— Stella í Orlofi' },
+    { t: 'Þetta er MITT orlof!', s: '— Stella í Orlofi' },
+    { t: 'Ég er ekki að fara neitt. Ég er í orlofi.', s: '— Stella í Orlofi' },
+    { t: 'Mér er alveg sama. Ég er í orlofi.', s: '— Stella í Orlofi' },
+    { t: 'Ég ætla bara að slappa af.', s: '— Stella í Orlofi' },
+    { t: 'Hvað er að frétta? Ég er í orlofi!', s: '— Stella í Orlofi' },
+    { t: 'Ég hef aldrei verið svona afslöppuð.', s: '— Stella í Orlofi' },
+    { t: 'Þetta verður besti dagurinn í lífi mínu.', s: '— Stella í Orlofi' },
+    { t: 'Maður þarf bara stundum að komast burt.', s: '— Stella í Orlofi' },
+    { t: 'Ég er búin að skilja þetta allt saman.', s: '— Stella í Orlofi' },
+    { t: 'Engin vinna. Bara orlof.', s: '— Stella í Orlofi' },
+    { t: 'Ég ætla ekki að hugsa um neitt.', s: '— Stella í Orlofi' },
+    { t: 'Þetta er paradís!', s: '— Stella í Orlofi' },
+    { t: 'Ég á skilið þetta.', s: '— Stella í Orlofi' },
+    { t: 'Allt í lagi, ég er komin aftur.', s: '— Stella í Orlofi' }
   ];
   function pickQuote() {
     const q = movieQuotes[Math.floor(Math.random() * movieQuotes.length)];
@@ -5180,29 +5116,28 @@
         ${needsReview ? `<div class="needs-review-badge">${needsReviewMsg}</div>` : ''}
         ${orphanActive ? `<div class="orphan-badge">⚠ Enginn bílstjóri skráður — beiðnin er í stöðu "${statusLabel[job.status]}" en engum bílstjóra úthlutað. Engum bílstjóra birtist þessi beiðni.<br/><button type="button" onclick="resetOrphanToNew('${job.id}')">Setja aftur í bið</button></div>` : ''}
         ${missingGeo ? `<div class="missing-geo-badge"><span>📍 Vantar maps staðsetningu</span><button type="button" onclick="openGeoOnlyFix('${job.id}')">Laga</button></div>` : ''}
-        <div class="job-header">
-          <div>
-            <div style="display:flex;align-items:baseline;gap:0.3rem;flex-wrap:wrap;">
-              <span class="job-title" style="font-size:1rem;font-weight:800;">${job.jobType === 'annad-type' ? `<span class="annad-tag">${job.jobTypeLabel}</span>` : (job.jobTypeLabel || ({ sekja: 'Taka gám', losa: 'Losa gám', skipta: 'Skipta gám', fara: 'Vantar gám', 'taka-kar': 'Taka kar', 'losa-kar': 'Losa kar', 'skipta-kari': 'Skipta kari', 'vantar-kar': 'Vantar kar' }[job.jobType]) || '—')}</span>
-              ${job.company ? `<span style="color:var(--mid);font-size:0.85rem;">·</span><span style="font-size:1rem;font-weight:800;color:#555;">${escHtml(job.company)}</span>` : ''}
-            </div>
-            ${futureDayLabel(job.date) ? `<div class="job-date-future">${futureDayLabel(job.date)}</div>` : ''}
-            <div style="display:flex;align-items:center;gap:0.5rem;margin-top:0.3rem;">
-              <span style="font-size:0.9rem;font-weight:600;color:var(--ink);">${(job.where || '—').replace(/,\s*\d{3}\s+\w.*$/, '')}</span>
-              ${job.where ? `<button class="copy-btn" onclick="openInMaps(${job.lat != null ? job.lat : 'null'}, ${job.lng != null ? job.lng : 'null'}, '${(job.where || '').replace(/'/g, "\\'")}')">📍 Opna í kortum</button>` : ''}
-            </div>
-            <div class="job-dates">
-              <div class="job-date-line"><span class="job-date-label">Sent út</span> ${fmtDateTime(job.createdAt)}</div>
-              ${job.status === 'done' && job.completedAt ? `<div class="job-date-line"><span class="job-date-label job-date-done">Klárað</span> ${fmtDateTime(job.completedAt)}</div>` : ''}
-            </div>
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:0.4rem;flex-wrap:wrap;">
+          <div style="display:flex;align-items:baseline;gap:0.3rem;flex-wrap:wrap;min-width:0;">
+            <span class="job-title" style="font-size:1rem;font-weight:800;">${job.jobType === 'annad-type' ? `<span class="annad-tag">${job.jobTypeLabel}</span>` : (job.jobTypeLabel || ({ sekja: 'Taka gám', losa: 'Losa gám', skipta: 'Skipta gám', fara: 'Vantar gám', 'taka-kar': 'Taka kar', 'losa-kar': 'Losa kar', 'skipta-kari': 'Skipta kari', 'vantar-kar': 'Vantar kar' }[job.jobType]) || '—')}</span>
+            ${job.company ? `<span style="color:var(--mid);font-size:0.85rem;">·</span><span style="font-size:1rem;font-weight:800;color:#555;">${escHtml(job.company)}</span>` : ''}
           </div>
-          <div style="text-align:right;flex-shrink:0;">${job.seq ? `<div class="beidni-num">#${job.seq}</div>` : ''}<span class="status-badge ${statusBadge[job.status]}">${statusLabel[job.status]}</span>${(() => {
+          <div style="display:flex;align-items:center;gap:0.35rem;flex-shrink:0;">${job.seq ? `<span class="beidni-num" style="font-size:0.72rem;">#${job.seq}</span>` : ''}<span class="status-badge ${statusBadge[job.status]}">${statusLabel[job.status]}</span></div>
+        </div>
+        ${futureDayLabel(job.date) ? `<div class="job-date-future">${futureDayLabel(job.date)}</div>` : ''}
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-top:0.25rem;">
+          <span style="font-size:0.9rem;font-weight:600;color:var(--ink);">${(job.where || '—').replace(/,\s*\d{3}\s+\w.*$/, '')}</span>
+          ${job.where ? `<button class="copy-btn" onclick="openInMaps(${job.lat != null ? job.lat : 'null'}, ${job.lng != null ? job.lng : 'null'}, '${(job.where || '').replace(/'/g, "\\'")}')">📍 Opna í kortum</button>` : ''}
+        </div>
+        <div class="job-dates">
+          <div class="job-date-line"><span class="job-date-label">Sent út</span> ${fmtDateTime(job.createdAt)}</div>
+          ${job.status === 'done' && job.completedAt ? `<div class="job-date-line"><span class="job-date-label job-date-done">Klárað</span> ${fmtDateTime(job.completedAt)}</div>` : ''}
+        </div>
+        ${(() => {
             const isRealDriver = job.driverLabel && job.driverLabel !== 'Allir bílstjórar' && job.driverLabel !== 'All drivers' && job.driverLabel !== '—';
             if (!isRealDriver) return '';
             if (!['accepted','onway','delayed','done'].includes(job.status)) return '';
             return `<div class="accepted-by st-${job.status}">👤 ${escHtml(job.driverLabel)}</div>`;
-          })()}</div>
-        </div>
+          })()}
         ${job.phone ? `<div class="dir-contact-line"><span class="dcl-icon">👤</span>${job.contact && job.contact !== '—' && job.contact !== '-' ? `<span class="dcl-name">${escHtml(job.contact)}</span><span class="dcl-sep">·</span>` : ''}<a class="dcl-phone" href="tel:${job.phone}">${job.phone}</a></div>` : (job.contact && job.contact !== '—' && job.contact !== '-' ? `<div class="dir-contact-line"><span class="dcl-icon">👤</span><span class="dcl-name">${escHtml(job.contact)}</span></div>` : '')}
         <div class="dir-tags-row"><div class="dir-tag"><span class="dt-lbl">Efni (valfrjálst)</span>${job.materialLabel ? (job.material === 'annad' ? `<span class="annad-tag">${escHtml(job.materialLabel)}</span>` : escHtml(job.materialLabel)) : '—'}</div><div class="dir-tag"><span class="dt-lbl">Tækjaþörf (valfrjálst)</span>${job.equipmentLabel ? (job.equipment === 'annad-equip' ? `<span class="annad-tag">${escHtml(job.equipmentLabel)}</span>` : escHtml(job.equipmentLabel)) : 'Gámabíll'}</div></div>
         <hr class="job-divider"/>
