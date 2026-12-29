@@ -5203,7 +5203,7 @@
             return `<div class="accepted-by st-${job.status}">👤 ${escHtml(job.driverLabel)}</div>`;
           })()}</div>
         </div>
-        ${(job.contact || job.phone) ? `<div class="dir-contact-line"><span class="dcl-icon">👤</span>${job.contact ? `<span class="dcl-name">${escHtml(job.contact)}</span>` : ''}${job.contact && job.phone ? '<span class="dcl-sep">·</span>' : ''}${job.phone ? `<a class="dcl-phone" href="tel:${job.phone}">${job.phone}</a>` : ''}</div>` : ''}
+        ${job.phone ? `<div class="dir-contact-line"><span class="dcl-icon">👤</span>${job.contact && job.contact !== '—' && job.contact !== '-' ? `<span class="dcl-name">${escHtml(job.contact)}</span><span class="dcl-sep">·</span>` : ''}<a class="dcl-phone" href="tel:${job.phone}">${job.phone}</a></div>` : (job.contact && job.contact !== '—' && job.contact !== '-' ? `<div class="dir-contact-line"><span class="dcl-icon">👤</span><span class="dcl-name">${escHtml(job.contact)}</span></div>` : '')}
         <div class="dir-tags-row"><div class="dir-tag"><span class="dt-lbl">Efni (valfrjálst)</span>${job.materialLabel ? (job.material === 'annad' ? `<span class="annad-tag">${escHtml(job.materialLabel)}</span>` : escHtml(job.materialLabel)) : '—'}</div><div class="dir-tag"><span class="dt-lbl">Tækjaþörf (valfrjálst)</span>${job.equipmentLabel ? (job.equipment === 'annad-equip' ? `<span class="annad-tag">${escHtml(job.equipmentLabel)}</span>` : escHtml(job.equipmentLabel)) : 'Gámabíll'}</div></div>
         <hr class="job-divider"/>
         <div class="job-detail" style="align-items:center;">
