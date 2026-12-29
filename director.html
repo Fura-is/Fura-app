@@ -496,27 +496,17 @@
     }
     [data-theme="dark"] .mixed-section-divider { background: rgba(196,98,26,0.15); }
     .fyr-more-btn:hover { border-color: var(--rust); color: var(--rust); }
-    .job-row { display: grid; grid-template-columns: 65px 1fr; gap: 0.6rem; align-items: start; margin-bottom: 0.75rem; }
-    .job-row-side { padding-top: 1.5rem; text-align: right; }
+    .job-row { margin-bottom: 0.75rem; }
     .job-row-card { min-width: 0; }
     .job-row-card .job-card { margin-bottom: 0; }
-    .job-day-since { font-size: 0.72rem; font-weight: 700; color: var(--rust); letter-spacing: 0.02em; text-transform: uppercase; line-height: 1.25; white-space: nowrap; }
+    .job-row-date { display: flex; align-items: baseline; gap: 0.4rem; padding: 0 0.15rem 0.25rem; }
+    .job-day-since { font-size: 0.7rem; font-weight: 700; color: var(--rust); letter-spacing: 0.02em; text-transform: uppercase; line-height: 1.25; white-space: nowrap; }
     /* Þröngir skjáir: dagsetningar-merki á vinstri jaðri er orku-sóandi í 375px
        víddinni. Fella það í stakkli ofan á kortinu í staðinn, þar sem lesandi
        byrjar hvort sem er á. Á grid-kortum (2-3 dálka) sem eru innan við 450px
        hvert (á meðalstórum skjáum í 2-dálka) virkar þetta líka vel. */
     @media (max-width: 700px) {
-      .job-row { grid-template-columns: 1fr; gap: 0.15rem; }
-      .job-row-side { padding-top: 0; text-align: left; padding-left: 0.3rem; }
-      .job-row-side:empty { display: none; }
       .job-day-since { font-size: 0.68rem; }
-    }
-    /* Innan í grid-kortum (2-3 dálka layout á stórum skjám) er hvert kort oft
-       <500px vítt — sama stíll þar: dagsetningin ofan á. */
-    @media (min-width: 1100px) {
-      #active-jobs-list .job-row, #done-jobs-list .job-row { grid-template-columns: 1fr; gap: 0.15rem; }
-      #active-jobs-list .job-row-side, #done-jobs-list .job-row-side { padding-top: 0; text-align: left; padding-left: 0.3rem; }
-      #active-jobs-list .job-row-side:empty, #done-jobs-list .job-row-side:empty { display: none; }
     }
     .job-card.status-draft    { border-left-color: var(--muted); }
     .job-card.status-new      { border-left-color: var(--red);    box-shadow: 0 1px 6px rgba(192,57,43,0.15); }
@@ -903,7 +893,7 @@
         </div>
 
         <div class="form-group">
-          <label>Lýsing á efni</label>
+          <label>Lýsing á efni <span style="font-weight:400;color:var(--muted);font-size:0.82em;">(valfrjálst)</span></label>
           <div class="option-group" id="job-material-group">
             <button type="button" class="option-btn" onclick="selectMaterial(this, 'timbur')">Timbur</button>
             <button type="button" class="option-btn" onclick="selectMaterial(this, 'jarn')">Járn</button>
@@ -919,7 +909,7 @@
         </div>
 
         <div class="form-group">
-          <label>Tækjaþörf</label>
+          <label>Tækjaþörf <span style="font-weight:400;color:var(--muted);font-size:0.82em;">(valfrjálst)</span></label>
           <div class="option-group" id="job-equipment-group">
             <button type="button" class="option-btn" onclick="selectOption('job-equipment-group', this, 'stor-gamur')">Stór gámur</button>
             <button type="button" class="option-btn" onclick="selectOption('job-equipment-group', this, 'litill-gamur')">Lítill gámur</button>
@@ -4938,8 +4928,10 @@
 
   function wrapJobRow(job) {
     const day = job.status === 'new' ? relativeDayLabel(job.createdAt) : '';
+    const absDate = job.createdAt ? job.createdAt.slice(0, 10).split('-').reverse().join('.') : '';
+    const dateRow = day ? `<div class="job-row-date"><span class="job-day-since">${day}</span><span style="font-size:0.68rem;font-weight:600;color:var(--muted);">${absDate}</span></div>` : '';
     return `<div class="job-row">
-      <div class="job-row-side">${day ? `<div class="job-day-since">${day}</div>` : ''}</div>
+      ${dateRow}
       <div class="job-row-card">${jobCard(job)}</div>
     </div>`;
   }
