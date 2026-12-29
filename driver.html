@@ -415,9 +415,9 @@
     .job-contact-line .jcl-phone { font-size: 0.95rem; font-weight: 700; color: var(--rust); text-decoration: none; }
     .job-contact-line .jcl-icon { font-size: 0.82rem; color: var(--muted); }
     .job-contact-line .jcl-sep { color: var(--mid); font-size: 0.85rem; }
-    .job-tags-row { display: flex; gap: 0.35rem; margin-top: 0.55rem; flex-wrap: wrap; }
-    .job-tag { background: var(--warm); padding: 0.25rem 0.65rem; border-radius: 7px; font-size: 0.8rem; font-weight: 600; color: var(--ink); line-height: 1.4; }
-    .job-tag .jt-lbl { font-size: 0.55rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; display: block; font-weight: 700; }
+    .job-tags-row { display: flex; gap: 0.4rem; margin-top: 0.55rem; flex-wrap: wrap; }
+    .job-tag { background: var(--white); border: 1.5px solid var(--mid); padding: 0.3rem 0.7rem; border-radius: 8px; font-size: 0.82rem; font-weight: 700; color: var(--ink); line-height: 1.4; }
+    .job-tag .jt-lbl { font-size: 0.6rem; color: var(--rust); text-transform: uppercase; letter-spacing: 0.06em; display: block; font-weight: 800; }
     .job-image { width: 100%; border-radius: 8px; margin-top: 0.75rem; max-height: 220px; object-fit: cover; border: 1.5px solid var(--mid); display: block; }
 
     .copy-btn {
@@ -912,6 +912,7 @@
       label_athugasemd: 'Athugasemd',
       sertharf_label: 'Sérþarfir',
       'label_tækjaþörf': 'Tækjaþörf',
+      valfritt: 'valfrjálst',
       // Buttons
       btn_taka_vid: '✓ Taka við beiðni',
       btn_samthykkja: '✓ Samþykkja beiðni',
@@ -1114,6 +1115,7 @@
       label_athugasemd: 'Note',
       sertharf_label: 'Special requirements',
       'label_tækjaþörf': 'Equipment',
+      valfritt: 'optional',
       btn_taka_vid: '✓ Accept request',
       btn_samthykkja: '✓ Accept request',
       btn_a_leidinni: '🚛 On the way',
@@ -2477,7 +2479,7 @@
       : (statusTxt ? `<span class="status-badge ${statusBadgeClass[job.status]}" style="font-size:0.68rem;">${statusTxt}</span>` : '');
     const futureLbl = futureDayLabel(job.date);
     const efniVal = job.material === 'annad' ? (job.materialLabel || '') : (job.materialLabel || '');
-    const tækjaVal = job.equipment === 'annad-equip' ? (job.equipmentLabel || '') : (job.equipmentLabel || '');
+    const tækjaVal = job.equipment === 'annad-equip' ? (job.equipmentLabel || '') : (job.equipmentLabel || 'Gámabíll');
     const whereShort = (job.where || '').replace(/,\s*\d{3}\s+\w.*$/, '');
     const contactHtml = (job.contact || job.phone) ? `
         <div class="job-contact-line">
@@ -2486,11 +2488,11 @@
           ${job.contact && job.phone ? '<span class="jcl-sep">·</span>' : ''}
           ${job.phone ? `<a class="jcl-phone" href="tel:${job.phone}">${job.phone}</a>` : ''}
         </div>` : '';
-    const tagsHtml = (efniVal || tækjaVal) ? `
+    const tagsHtml = `
         <div class="job-tags-row">
-          ${efniVal ? `<div class="job-tag"><span class="jt-lbl">${t('label_efni')}</span>${job.material === 'annad' ? `<span class="annad-tag">${efniVal}</span>` : efniVal}</div>` : ''}
-          ${tækjaVal ? `<div class="job-tag"><span class="jt-lbl">${t('label_tækjaþörf')}</span>${job.equipment === 'annad-equip' ? `<span class="annad-tag">${tækjaVal}</span>` : tækjaVal}</div>` : ''}
-        </div>` : '';
+          <div class="job-tag"><span class="jt-lbl">${t('label_efni')} (${t('valfritt')})</span>${efniVal ? (job.material === 'annad' ? `<span class="annad-tag">${efniVal}</span>` : efniVal) : '—'}</div>
+          <div class="job-tag"><span class="jt-lbl">${t('label_tækjaþörf')} (${t('valfritt')})</span>${job.equipment === 'annad-equip' ? `<span class="annad-tag">${tækjaVal}</span>` : tækjaVal}</div>
+        </div>`;
     return `
       <div class="job-card ${cardClass}${isPriority ? ' priority' : ''}" style="padding:0.9rem 1rem;">
         ${isPriority ? `<div class="priority-badge">${t('priority_badge')}</div>` : ''}
