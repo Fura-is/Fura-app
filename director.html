@@ -5123,30 +5123,30 @@
           </div>
           <div style="display:flex;align-items:center;gap:0.35rem;flex-shrink:0;">${job.seq ? `<span class="beidni-num" style="font-size:0.72rem;">#${job.seq}</span>` : ''}<span class="status-badge ${statusBadge[job.status]}">${statusLabel[job.status]}</span></div>
         </div>
-        ${futureDayLabel(job.date) ? `<div class="job-date-future">${futureDayLabel(job.date)}</div>` : ''}
-        <div style="display:flex;align-items:center;gap:0.5rem;margin-top:0.25rem;">
-          <span style="font-size:0.9rem;font-weight:600;color:var(--ink);">${(job.where || '—').replace(/,\s*\d{3}\s+\w.*$/, '')}</span>
-          ${job.where ? `<button class="copy-btn" onclick="openInMaps(${job.lat != null ? job.lat : 'null'}, ${job.lng != null ? job.lng : 'null'}, '${(job.where || '').replace(/'/g, "\\'")}')">📍 Opna í kortum</button>` : ''}
-        </div>
-        <div class="job-dates">
-          <div class="job-date-line"><span class="job-date-label">Sent út</span> ${fmtDateTime(job.createdAt)}</div>
-          ${job.status === 'done' && job.completedAt ? `<div class="job-date-line"><span class="job-date-label job-date-done">Klárað</span> ${fmtDateTime(job.completedAt)}</div>` : ''}
-        </div>
-        ${(() => {
-            const isRealDriver = job.driverLabel && job.driverLabel !== 'Allir bílstjórar' && job.driverLabel !== 'All drivers' && job.driverLabel !== '—';
-            if (!isRealDriver) return '';
-            if (!['accepted','onway','delayed','done'].includes(job.status)) return '';
-            return `<div class="accepted-by st-${job.status}">👤 ${escHtml(job.driverLabel)}</div>`;
-          })()}
-        ${job.phone ? `<div class="dir-contact-line"><span class="dcl-icon">👤</span>${job.contact && job.contact !== '—' && job.contact !== '-' ? `<span class="dcl-name">${escHtml(job.contact)}</span><span class="dcl-sep">·</span>` : ''}<a class="dcl-phone" href="tel:${job.phone}">${job.phone}</a></div>` : (job.contact && job.contact !== '—' && job.contact !== '-' ? `<div class="dir-contact-line"><span class="dcl-icon">👤</span><span class="dcl-name">${escHtml(job.contact)}</span></div>` : '')}
-        <div class="dir-tags-row"><div class="dir-tag"><span class="dt-lbl">Efni (valfrjálst)</span>${job.materialLabel ? (job.material === 'annad' ? `<span class="annad-tag">${escHtml(job.materialLabel)}</span>` : escHtml(job.materialLabel)) : '—'}</div><div class="dir-tag"><span class="dt-lbl">Tækjaþörf (valfrjálst)</span>${job.equipmentLabel ? (job.equipment === 'annad-equip' ? `<span class="annad-tag">${escHtml(job.equipmentLabel)}</span>` : escHtml(job.equipmentLabel)) : 'Gámabíll'}</div></div>
-        <hr class="job-divider"/>
-        <div class="job-detail" style="align-items:center;">
-          <strong>Bílstjóri:</strong>
-          <div class="driver-status-row">
-            <span>${job.driverLabel || '—'}</span>
-            <span class="driver-tag ${driverTagClass[job.status]}">${driverTagText[job.status]}</span>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;margin-top:0.15rem;">
+          <div style="display:flex;align-items:center;gap:0.4rem;min-width:0;">
+            <span style="font-size:0.88rem;font-weight:600;color:var(--ink);">${(job.where || '—').replace(/,\s*\d{3}\s+\w.*$/, '')}</span>
+            ${job.where ? `<button class="copy-btn" onclick="openInMaps(${job.lat != null ? job.lat : 'null'}, ${job.lng != null ? job.lng : 'null'}, '${(job.where || '').replace(/'/g, "\\'")}')">📍</button>` : ''}
           </div>
+          <span style="font-size:0.68rem;color:var(--muted);white-space:nowrap;">${fmtDateTime(job.createdAt)}${job.status === 'done' && job.completedAt ? ` · ✓ ${fmtDateTime(job.completedAt)}` : ''}</span>
+        </div>
+        ${futureDayLabel(job.date) ? `<div class="job-date-future" style="margin-top:0.15rem;">${futureDayLabel(job.date)}</div>` : ''}
+        ${(() => {
+            const c = job.contact && job.contact.length > 1 && !/^[.\-—–_]$/.test(job.contact) ? job.contact : '';
+            const isRealDriver = job.driverLabel && job.driverLabel !== 'Allir bílstjórar' && job.driverLabel !== 'All drivers' && job.driverLabel !== '—';
+            const driverHtml = isRealDriver && ['accepted','onway','delayed','done'].includes(job.status)
+              ? `<div class="accepted-by st-${job.status}" style="margin-top:0.3rem;">👤 ${escHtml(job.driverLabel)}</div>` : '';
+            const contactParts = [];
+            if (c) contactParts.push(`<span style="font-size:0.88rem;color:var(--ink);">${escHtml(c)}</span>`);
+            if (job.phone) contactParts.push(`<a style="font-size:0.92rem;font-weight:700;color:var(--rust);text-decoration:none;" href="tel:${job.phone}">${job.phone}</a>`);
+            const contactHtml = contactParts.length ? `<div style="display:flex;align-items:center;gap:0.35rem;margin-top:0.35rem;padding-top:0.3rem;border-top:1px solid var(--mid);"><span style="font-size:0.82rem;color:var(--muted);">👤</span>${contactParts.join('<span style="color:var(--mid);font-size:0.8rem;">·</span>')}</div>` : '';
+            return driverHtml + contactHtml;
+          })()}
+        <div class="dir-tags-row" style="margin-top:0.35rem;"><div class="dir-tag"><span class="dt-lbl">Efni (valfrjálst)</span>${job.materialLabel ? (job.material === 'annad' ? `<span class="annad-tag">${escHtml(job.materialLabel)}</span>` : escHtml(job.materialLabel)) : '—'}</div><div class="dir-tag"><span class="dt-lbl">Tækjaþörf (valfrjálst)</span>${job.equipmentLabel ? (job.equipment === 'annad-equip' ? `<span class="annad-tag">${escHtml(job.equipmentLabel)}</span>` : escHtml(job.equipmentLabel)) : 'Gámabíll'}</div></div>
+        <div style="display:flex;align-items:center;gap:0.4rem;margin-top:0.35rem;font-size:0.82rem;">
+          <strong style="color:var(--ink);">Bílstjóri:</strong>
+          <span style="color:var(--muted);">${job.driverLabel || '—'}</span>
+          <span class="driver-tag ${driverTagClass[job.status]}">${driverTagText[job.status]}</span>
         </div>
         ${job.notes ? `<div class="director-note-box"><div class="director-note-label">📝 Athugasemd frá stjórnanda</div><div class="director-note-body">${escHtml(job.notes)}</div></div>` : ''}
         ${(() => { const cn = getCompanyNote(job.company, job.where); return cn ? `<div class="company-note-box"><div style="flex-shrink:0;">⚠️</div><div><div class="company-note-label">Sérþarfir${cn.where ? ' — ' + escHtml(cn.where) : ''}</div><div class="company-note-body">${escHtml(cn.note)}</div></div></div>` : ''; })()}
