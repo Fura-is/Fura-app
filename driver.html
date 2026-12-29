@@ -38,6 +38,12 @@
     [data-theme="dark"] .msg-pending { background: #4a3e1c; color: #e8c870; }
     [data-theme="dark"] .msg-success { background: #2a3a2e; color: #80c090; }
     [data-theme="dark"] .job-card { box-shadow: 0 2px 10px rgba(0,0,0,0.4); }
+    .company-note-box { margin-top: 0.5rem; padding: 0.5rem 0.7rem; background: #fef4e5; border-left: 3px solid #f39c12; border-radius: 6px; display: flex; align-items: flex-start; gap: 0.4rem; }
+    .company-note-label { font-size: 0.68rem; font-weight: 800; color: #8a5a2b; text-transform: uppercase; letter-spacing: 0.06em; }
+    .company-note-body { font-size: 0.82rem; color: var(--ink); line-height: 1.4; }
+    [data-theme="dark"] .company-note-box { background: #4a3a2a; border-left-color: #b87850; }
+    [data-theme="dark"] .company-note-label { color: #d4a878; }
+    [data-theme="dark"] .company-note-body { color: #e8d8c8; }
     .action-chip { background: var(--white); color: var(--muted); border: 1.5px solid var(--mid); border-radius: 16px; padding: 0.3rem 0.75rem; font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: all 0.15s; }
     .action-chip:hover { color: var(--ink); border-color: var(--muted); }
     .action-chip.active { background: var(--rust); color: #fff; border-color: var(--rust); }
@@ -48,8 +54,63 @@
     .sameining-banner-btn:hover { background: #d97706; }
     @keyframes lightbulbPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4); } 50% { box-shadow: 0 0 0 6px rgba(245, 158, 11, 0); } }
     .sameining-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 250; display: flex; align-items: center; justify-content: center; padding: 1rem; }
-    .sameining-modal-box { background: #fff; border-radius: 14px; padding: 1.25rem; max-width: 460px; width: 100%; max-height: 90vh; overflow-y: auto; }
+    .sameining-modal-box { background: #fff; border-radius: 14px; padding: 0; max-width: 460px; width: 100%; max-height: 90vh; overflow-y: auto; }
     .sameining-modal-map { width: 100%; height: 240px; border-radius: 8px; overflow: hidden; margin: 0.75rem 0; border: 1px solid var(--mid); }
+    .lj-card { border-radius: 12px; border: 1.5px solid #f59e0b; overflow: hidden; }
+    .lj-head { background: linear-gradient(135deg, #fef3c7, #fde68a); padding: 0.6rem 0.75rem; display: flex; align-items: center; justify-content: space-between; }
+    .lj-head-title { font-size: 0.85rem; font-weight: 700; color: #78350f; }
+    .lj-pill { font-size: 0.72rem; font-weight: 700; padding: 0.25rem 0.6rem; border-radius: 20px; background: #065f46; color: #fff; white-space: nowrap; }
+    .lj-map-area { height: 85px; background: #e9f5eb; position: relative; }
+    [data-theme="dark"] .lj-map-area { background: #1a2e1a; }
+    .lj-body { padding: 0.6rem 0.75rem 0; }
+    .lj-tl { position: relative; padding-left: 1.6rem; }
+    .lj-tl::before { content: ''; position: absolute; left: 0.6rem; top: 0.6rem; bottom: 0.6rem; width: 2px; background: var(--mid); border-radius: 1px; }
+    .lj-tl-step { position: relative; padding: 0.3rem 0; }
+    .lj-tl-dot { position: absolute; left: -1.6rem; top: 0.5rem; width: 1.25rem; height: 1.25rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.6rem; font-weight: 800; z-index: 1; }
+    .lj-dot-f { background: var(--ink); color: var(--white); }
+    .lj-dot-s { background: var(--rust); color: #fff; }
+    .lj-tl-box { background: var(--light); border-radius: 8px; padding: 0.45rem 2rem 0.45rem 0.6rem; position: relative; }
+    .lj-tl-remove { position: absolute; top: 0.35rem; right: 0.4rem; background: none; border: none; color: var(--muted); font-size: 0.85rem; cursor: pointer; padding: 0.1rem 0.3rem; border-radius: 4px; line-height: 1; opacity: 0.5; }
+    .lj-tl-remove:hover { opacity: 1; background: #fef2f2; color: #991b1b; }
+    .lj-tl-name { font-size: 0.82rem; font-weight: 700; color: var(--ink); }
+    .lj-tl-meta { font-size: 0.72rem; color: var(--muted); margin-top: 0.1rem; }
+    .lj-tl-km { font-size: 0.72rem; color: var(--rust); font-weight: 700; margin-top: 0.1rem; }
+    .lj-tl-box { cursor: pointer; transition: background 0.15s, box-shadow 0.15s; }
+    .lj-tl-box:active { background: var(--warm); }
+    .lj-tl-box.lj-expanded { box-shadow: 0 1px 4px rgba(0,0,0,0.08); background: var(--warm); }
+    .lj-tl-detail { display: none; margin-top: 0.35rem; margin-left: -0.6rem; }
+    .lj-tl-detail.open { display: block; animation: ljDetailIn 0.2s ease; }
+    .lj-tl-detail .job-card { margin-bottom: 0; }
+    @keyframes ljDetailIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+    .lj-cmp { display: flex; gap: 0.5rem; margin: 0.6rem 0; }
+    .lj-cmp-box { flex: 1; border-radius: 8px; padding: 0.5rem; text-align: center; }
+    .lj-cmp-off { background: #fef2f2; }
+    .lj-cmp-on { background: #ecfdf5; }
+    [data-theme="dark"] .lj-cmp-off { background: #2a1515; }
+    [data-theme="dark"] .lj-cmp-on { background: #0a2a1a; }
+    .lj-cmp-label { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    .lj-cmp-val { font-size: 1.1rem; font-weight: 800; margin-top: 0.15rem; }
+    .lj-cmp-off .lj-cmp-val { color: #991b1b; }
+    .lj-cmp-on .lj-cmp-val { color: #065f46; }
+    .lj-cmp-sub { font-size: 0.72rem; }
+    .lj-cmp-off .lj-cmp-sub { color: #991b1b; }
+    .lj-cmp-on .lj-cmp-sub { color: #065f46; }
+    .lj-actions { padding: 0 0.75rem 0.75rem; display: flex; gap: 0.5rem; }
+    .lj-btn { flex: 1; padding: 0.65rem; border-radius: 10px; font-size: 0.82rem; font-weight: 700; text-align: center; border: none; cursor: pointer; transition: all 0.12s; }
+    .lj-btn-go { background: var(--rust); color: #fff; box-shadow: 0 1px 4px rgba(196,98,26,0.3); }
+    .lj-btn-go:hover { background: #a84f12; box-shadow: 0 3px 10px rgba(196,98,26,0.35); transform: translateY(-1px); }
+    .lj-btn-go:active { transform: scale(0.96); box-shadow: none; }
+    .lj-btn-skip { background: var(--light); color: var(--muted); }
+    .lj-btn-skip:hover { background: var(--mid); transform: translateY(-1px); }
+    .lj-btn-skip:active { transform: scale(0.96); }
+    .lj-vehicle { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.75rem; border-top: 1px solid var(--mid); font-size: 0.8rem; color: var(--ink); }
+    .lj-vehicle-label { font-weight: 600; }
+    .lj-vehicle-toggle { display: flex; gap: 0.4rem; margin-left: auto; }
+    .lj-vehicle-opt { padding: 0.55rem 1.4rem; border-radius: 10px; border: 2px solid var(--mid); background: var(--white); font-size: 0.95rem; font-weight: 800; cursor: pointer; color: var(--muted); transition: all 0.15s; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    .lj-vehicle-opt:hover { border-color: var(--ink); color: var(--ink); }
+    .lj-vehicle-opt:active { transform: scale(0.9); }
+    .lj-vehicle-opt.active { background: var(--rust); color: #fff; border-color: var(--rust); box-shadow: 0 2px 6px rgba(180,83,9,0.3); transform: scale(1.05); }
+    .lj-gmaps { display: block; text-align: center; font-size: 0.78rem; color: var(--rust); margin: 0.3rem 0; text-decoration: none; }
     [data-theme="dark"] .copy-btn { background: var(--mid); color: var(--ink); }
     .recipient-tag { font-size:0.72rem; font-weight:800; padding:0.25rem 0.7rem; border-radius:20px; letter-spacing:0.04em; text-transform:uppercase; border:1.5px solid transparent; display:inline-block; }
     .recipient-all { background:#fff3cd; color:#856404; border-color:#f0d060; }
@@ -113,14 +174,63 @@
     .btn {
       display: inline-block; padding: 0.9rem 1.5rem; border-radius: 8px;
       font-size: 1rem; font-weight: 700; border: none; cursor: pointer;
-      transition: opacity 0.2s, transform 0.15s; text-align: center;
+      transition: background 0.15s, opacity 0.15s, transform 0.12s, box-shadow 0.15s; text-align: center;
     }
-    .btn:active { transform: scale(0.97); opacity: 0.9; }
+    .btn:hover { opacity: 0.92; transform: translateY(-1px); box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+    .btn:active { transform: scale(0.96); opacity: 0.85; box-shadow: none; }
     .btn-rust { background: var(--rust); color: #fff; }
+    .btn-rust:hover { background: #a84f12; }
     .btn-green { background: var(--green); color: #fff; }
+    .btn-green:hover { background: #3d6b44; }
     .btn-mid { background: var(--mid); color: var(--ink); }
     .btn-full { width: 100%; }
     .btn-sm { padding: 0.5rem 1rem; font-size: 0.85rem; }
+    /* Lítill, lágstemmdur hlekkur fyrir "Afturkalla" — ekki tag á aðaltakka svo
+       óvart-smellir fækka. Dauft á litinn, undirstrikun á hover. */
+    .btn-link-cancel { background: transparent; border: none; color: var(--muted); font-size: 0.78rem; font-weight: 700; padding: 0.3rem 0.5rem; cursor: pointer; text-decoration: none; letter-spacing: 0.02em; }
+    .btn-link-cancel:hover { color: var(--red); text-decoration: underline; }
+    .btn-link-cancel:active { opacity: 0.7; }
+    /* "Hvert næst?" ráðið — birtist efst á Útköllun þegar driver er laus og eru
+       opnar beiðnir sem hann má taka. Óbindandi meðmæli byggð á staðsetningu. */
+    .hvert-naest { background: linear-gradient(135deg, #fff3e0 0%, #ffe8d0 100%); border: 2px solid var(--rust); border-radius: 12px; padding: 0.9rem 1rem; margin-bottom: 1rem; }
+    .hvert-naest-header { font-size: 0.95rem; font-weight: 900; color: var(--rust); letter-spacing: 0.02em; display: flex; align-items: center; gap: 0.4rem; }
+    .hvert-naest-sub { font-size: 0.78rem; color: var(--ink); opacity: 0.75; margin-top: 0.2rem; margin-bottom: 0.7rem; }
+    /* Gám-ástand lína — segir driver hvort hann er með gám á bíl. Áhrif:
+       tíma-áætlun fyrir Setja/Skipta sleppir "fara í Fura fyrst" leggnum
+       ef hann er með tóman þegar. Kerfið giskar út frá síðustu beiðni en
+       driver getur smellt og leiðrétt ef rangt. Mjó lína svo hún tapi ekki
+       plássi af beiðnum fyrir neðan. */
+    .hvert-naest-haskar { display: flex; align-items: center; justify-content: space-between; padding: 0.35rem 0.1rem 0.5rem; margin-bottom: 0.4rem; border-bottom: 1px dashed var(--rust); cursor: pointer; user-select: none; }
+    .hvert-naest-haskar .haskar-state { font-size: 0.82rem; font-weight: 700; }
+    .hvert-naest-haskar.yes .haskar-state { color: var(--green); }
+    .hvert-naest-haskar.no  .haskar-state { color: var(--muted); }
+    .hvert-naest-haskar .haskar-hint { font-size: 0.68rem; color: var(--muted); }
+    .hvert-naest-item { margin-top: 0.7rem; display: flex; flex-direction: column; gap: 0.3rem; }
+    .hvert-naest-topmeta { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0 0.2rem; }
+    /* Mælingarn — fjarlægð + áætluð tímalengd. Aðskilið frá titil-línunni svo
+       aldrinn (sem er í efra hægra horni) rekist ekki ofan í þessar pillur. */
+    .hvert-naest-metrics { display: flex; gap: 0.4rem; margin-top: 0.1rem; }
+    .hvert-naest-dur { font-size: 0.88rem; font-weight: 800; color: var(--green); background: rgba(44,122,78,0.1); padding: 0.32rem 0.65rem; border-radius: 6px; }
+    /* Aldur beiðninnar — í efra hægra horni við hliðina á titli (ekki absolute),
+       svo hann yfirgnæfir ekki pillurnar á næstu línu fyrir neðan. */
+    .hvert-naest-age { font-size: 0.72rem; font-weight: 700; color: var(--muted); white-space: nowrap; margin-left: 0.4rem; flex-shrink: 0; }
+    .hvert-naest-age.aged { color: var(--red); font-weight: 800; }
+    /* Sundurliðun á tímaáætlun — falin sjálfgefið. Smellur á km/tíma-pilluna
+       opnar hana svo driver sjái hvernig talan var reiknuð. Undirstrikar
+       pillurnar léttilega svo driver sjái að þær séu smellanlegar. */
+    .hvert-naest-dist, .hvert-naest-dur { cursor: pointer; user-select: none; }
+    .hvert-naest-breakdown { display: none; font-size: 0.72rem; color: var(--muted); line-height: 1.35; font-style: italic; margin-top: -0.1rem; padding: 0.3rem 0.5rem; background: var(--warm); border-radius: 5px; }
+    .hvert-naest-item.show-breakdown .hvert-naest-breakdown { display: block; }
+    .hvert-naest-top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+    .hvert-naest-type { font-weight: 800; color: var(--ink); font-size: 0.95rem; }
+    .hvert-naest-dist { font-size: 0.88rem; font-weight: 800; color: var(--rust); background: rgba(196,98,26,0.12); padding: 0.32rem 0.65rem; border-radius: 6px; }
+    .hvert-naest-age { font-size: 0.72rem; font-weight: 700; color: var(--muted); margin-left: 0.3rem; }
+    .hvert-naest-age.aged { color: var(--red); font-weight: 800; }
+    .hvert-naest-where { font-size: 0.85rem; color: var(--ink); line-height: 1.3; }
+    .hvert-naest-actions { display: flex; gap: 0.4rem; margin-top: 0.4rem; }
+    .hvert-naest-gps-btn { margin-top: 0.7rem; width: 100%; background: var(--white); border: 1.5px dashed var(--rust); color: var(--rust); font-size: 0.82rem; font-weight: 700; padding: 0.55rem 0.75rem; border-radius: 8px; cursor: pointer; }
+    .hvert-naest-gps-btn:hover { background: rgba(196,98,26,0.08); }
+    .hvert-naest-empty { background: var(--white); border: 1px dashed var(--mid); border-radius: 9px; padding: 0.85rem 0.9rem; margin-top: 0.4rem; font-size: 0.86rem; color: var(--muted); text-align: center; line-height: 1.4; }
 
     .msg { font-size: 0.85rem; margin-top: 0.75rem; padding: 0.75rem 1rem; border-radius: 8px; display: none; }
     .msg-error { background: #fdecea; color: var(--red); }
@@ -159,10 +269,11 @@
       padding: 0.7rem 1.1rem; font-size: 0.875rem; font-weight: 600;
       background: none; border: none; cursor: pointer;
       color: var(--muted); border-bottom: 2.5px solid transparent;
-      margin-bottom: -2px; transition: color 0.2s; white-space: nowrap;
+      margin-bottom: -2px; transition: color 0.15s, transform 0.1s; white-space: nowrap;
       flex-shrink: 0; position: relative;
       -webkit-tap-highlight-color: transparent;
     }
+    .nav-tab:active { transform: scale(0.95); }
     .nav-tab.active { color: var(--rust); border-bottom-color: var(--rust); }
     .nav-badge {
       display: inline-block; background: var(--red); color: #fff;
@@ -170,6 +281,20 @@
       border-radius: 10px; margin-left: 0.3rem; vertical-align: middle;
     }
     .nav-badge.hidden { display: none; }
+
+    /* ── FILTER CHIPS ── */
+    .filter-bar { display: flex; gap: 0.4rem; padding: 0.5rem 0 0.7rem; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .filter-chip {
+      padding: 0.35rem 0.75rem; font-size: 0.78rem; font-weight: 700;
+      border: 1.5px solid var(--mid); border-radius: 20px; background: var(--white);
+      color: var(--muted); cursor: pointer; white-space: nowrap;
+      transition: all 0.12s; -webkit-tap-highlight-color: transparent;
+    }
+    .filter-chip:hover { border-color: var(--ink); transform: translateY(-1px); }
+    .filter-chip:active { transform: scale(0.93); }
+    .filter-chip.active { background: var(--rust); color: #fff; border-color: var(--rust); }
+    .filter-section-heading { font-size: 0.78rem; font-weight: 800; color: var(--rust); text-transform: uppercase; letter-spacing: 0.05em; padding: 0.5rem 0.2rem 0.3rem; }
+    .filter-dimmed { opacity: 0.45; }
 
     /* ── TAB PANELS ── */
     .tab-panel { display: none; padding: 1.25rem 1rem 3rem; }
@@ -273,17 +398,26 @@
     .job-compact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem 0.75rem; margin-top: 0.65rem; padding-top: 0.5rem; border-top: 1px solid var(--mid); }
     .job-compact-grid .jg-lbl { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; margin-bottom: 0.1rem; }
     .job-compact-grid .jg-val { font-size: 0.86rem; color: var(--ink); line-height: 1.2; word-break: break-word; }
-    .job-row { display: grid; grid-template-columns: 55px 1fr; gap: 0.5rem; align-items: start; margin-bottom: 1rem; }
-    .job-row-side { padding-top: 1.5rem; text-align: right; }
+    .job-row { margin-bottom: 1rem; }
     .job-row-card { min-width: 0; }
     .job-row-card .job-card { margin-bottom: 0; }
+    .job-row-date { display: flex; align-items: baseline; gap: 0.4rem; padding: 0 0.15rem 0.3rem; }
     .job-day-since { font-size: 0.7rem; font-weight: 700; color: var(--rust); letter-spacing: 0.02em; text-transform: uppercase; line-height: 1.25; white-space: nowrap; }
+    .job-day-abs { font-size: 0.68rem; font-weight: 600; color: var(--muted); white-space: nowrap; }
     @media (max-width: 500px) {
-      .job-row { grid-template-columns: 44px 1fr; gap: 0.35rem; }
       .job-day-since { font-size: 0.62rem; }
+      .job-day-abs { font-size: 0.6rem; }
     }
     .phone-link { color: var(--rust); text-decoration: none; font-weight: 700; font-size: 1rem; }
     .annad-tag { background: #fef3c7; color: #92400e; border: 1.5px solid #f59e0b; border-radius: 5px; padding: 0.15rem 0.5rem; font-weight: 700; font-size: 0.85rem; }
+    .job-contact-line { display: flex; align-items: center; gap: 0.4rem; margin-top: 0.55rem; padding-top: 0.45rem; border-top: 1px solid var(--mid); }
+    .job-contact-line .jcl-name { font-size: 0.88rem; color: var(--ink); }
+    .job-contact-line .jcl-phone { font-size: 0.95rem; font-weight: 700; color: var(--rust); text-decoration: none; }
+    .job-contact-line .jcl-icon { font-size: 0.82rem; color: var(--muted); }
+    .job-contact-line .jcl-sep { color: var(--mid); font-size: 0.85rem; }
+    .job-tags-row { display: flex; gap: 0.35rem; margin-top: 0.55rem; flex-wrap: wrap; }
+    .job-tag { background: var(--warm); padding: 0.25rem 0.65rem; border-radius: 7px; font-size: 0.8rem; font-weight: 600; color: var(--ink); line-height: 1.4; }
+    .job-tag .jt-lbl { font-size: 0.55rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; display: block; font-weight: 700; }
     .job-image { width: 100%; border-radius: 8px; margin-top: 0.75rem; max-height: 220px; object-fit: cover; border: 1.5px solid var(--mid); display: block; }
 
     .copy-btn {
@@ -325,14 +459,12 @@
     .extra-remove:hover { background: var(--red); color: #fff; }
     .kar-input-group { display: inline-flex; align-items: center; gap: 0.4rem; background: var(--white); border: 1.5px solid var(--mid); border-radius: 8px; padding: 0.55rem 0.9rem; cursor: text; }
     .kar-input-group:focus-within { border-color: var(--rust); }
-    .kar-input-group input[type="tel"] { border: none; outline: none; background: transparent; text-align: center; font-size: 1.4rem; font-weight: 700; color: var(--ink); padding: 0; -moz-appearance: textfield; }
-    .kar-input-group input[type="tel"]::placeholder { color: var(--mid); font-weight: 600; }
+    .kar-input-group input[type="tel"] { border: none; outline: none; background: transparent; text-align: center; font-size: 1.4rem; font-weight: 700; color: var(--ink); padding: 0; -moz-appearance: textfield; letter-spacing: 0.03em; width: 6em; }
+    .kar-input-group input[type="tel"]::placeholder { color: var(--mid); font-weight: 600; font-size: 1rem; letter-spacing: 0; }
     .kar-input-group input[type="tel"]::-webkit-outer-spin-button, .kar-input-group input[type="tel"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-    .kar-input-group input[id$="-a"] { width: 2.2em; }
-    .kar-input-group input[id$="-b"] { width: 3em; }
-    .kar-dash { font-size: 1.5rem; font-weight: 700; color: var(--ink); user-select: none; }
     .nei-btn { background: transparent; border: 1.5px solid var(--mid); color: var(--ink); padding: 0.4rem 1.1rem; border-radius: 7px; font-size: 0.95rem; font-weight: 700; cursor: pointer; transition: all 0.15s; }
-    .nei-btn:hover { background: var(--rust); border-color: var(--rust); color: #fff; }
+    .nei-btn:hover { background: var(--rust); border-color: var(--rust); color: #fff; transform: translateY(-1px); box-shadow: 0 2px 6px rgba(196,98,26,0.25); }
+    .nei-btn:active { transform: scale(0.95); box-shadow: none; }
     .status-actions { margin-top: 1rem; }
 
     .empty-state { text-align: center; padding: 4rem 1rem; color: var(--muted); }
@@ -427,6 +559,7 @@
         <span class="header-name" id="header-name"></span>
         <button class="lang-toggle" id="lang-toggle-btn" onclick="toggleLang()" aria-label="Language" title="Language">IS</button>
         <button class="theme-toggle" id="theme-toggle-btn" onclick="toggleTheme()" title="Skipta um þema" aria-label="Skipta um þema">🌙</button>
+        <button class="theme-toggle" onclick="location.reload()" title="Endurhlaða" aria-label="Endurhlaða">↻</button>
         <button class="logout-btn" id="logout-btn" onclick="doLogout()" data-lang-text="logout">Útskrá</button>
       </div>
     </div>
@@ -447,6 +580,7 @@
 
     <!-- Tab panels -->
     <div class="tab-panel active" id="panel-utkolun">
+      <div class="filter-bar" id="utkolun-filter"></div>
       <div class="card-grid" id="utkolun-list"></div>
     </div>
     <div class="tab-panel" id="panel-vinnsla">
@@ -465,10 +599,15 @@
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/11.8.1/firebase-app.js";
-  import { getFirestore, collection, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.8.1/firebase-firestore.js";
-  import { getAuth, signInAnonymously, onAuthStateChanged, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/11.8.1/firebase-auth.js";
+  import { getFirestore, collection, doc, setDoc, getDoc, updateDoc, deleteField, onSnapshot, runTransaction, connectFirestoreEmulator } from "https://www.gstatic.com/firebasejs/11.8.1/firebase-firestore.js";
+  import { getAuth, signInAnonymously, onAuthStateChanged, setPersistence, browserLocalPersistence, connectAuthEmulator } from "https://www.gstatic.com/firebasejs/11.8.1/firebase-auth.js";
 
-  const firebaseConfig = {
+  const _useEmulator = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  const firebaseConfig = _useEmulator ? {
+    apiKey: "fake-api-key",
+    authDomain: "localhost",
+    projectId: "demo-fura-test"
+  } : {
     apiKey: "AIzaSyAdDfbGWGnBHqCxfBQvay36JDXLTPA12SY",
     authDomain: "fura-app-d8efe.firebaseapp.com",
     projectId: "fura-app-d8efe",
@@ -480,6 +619,59 @@
   const fireApp = initializeApp(firebaseConfig);
   const db = getFirestore(fireApp);
   const auth = getAuth(fireApp);
+  if (_useEmulator) {
+    connectFirestoreEmulator(db, 'localhost', 8080);
+    connectAuthEmulator(auth, 'http://localhost:9099', { disableWarnings: true });
+  }
+
+  // ── Ljósaperan feature flag ──────────────────────────────────────
+  let _ljosaperanEnabled = false;
+  async function checkLjosaperanFlag() {
+    try {
+      const snap = await getDoc(doc(db, 'config', 'lightbulb'));
+      _ljosaperanEnabled = snap.exists() && snap.data().enabled === true;
+    } catch { _ljosaperanEnabled = false; }
+  }
+
+  // ── Auto-create driverBindings on login ──────────────────────────
+  async function ensureDriverBinding(approved) {
+    const user = auth.currentUser;
+    if (!user) return;
+    try {
+      const ref = doc(db, 'driverBindings', user.uid);
+      const snap = await getDoc(ref);
+      if (!snap.exists()) {
+        await setDoc(ref, { approvedId: approved.id, name: approved.name, createdAt: new Date().toISOString() });
+      }
+    } catch (e) { console.warn('driverBinding create failed', e); }
+  }
+
+  // ── Pending claim recovery ───────────────────────────────────────
+  function rememberClaim(groupKey, jobIds) {
+    try { localStorage.setItem('fura_pending_claim', JSON.stringify({ groupKey, jobIds, at: Date.now() })); } catch {}
+  }
+  function forgetClaim() {
+    try { localStorage.removeItem('fura_pending_claim'); } catch {}
+  }
+  async function restorePendingClaim() {
+    try {
+      const raw = localStorage.getItem('fura_pending_claim');
+      if (!raw) return;
+      const { groupKey, jobIds, at } = JSON.parse(raw);
+      if (Date.now() - at > 3600000) { forgetClaim(); return; }
+      const user = auth.currentUser;
+      if (!user) return;
+      const routeId = [...jobIds].sort().join('_');
+      const routeSnap = await getDoc(doc(db, `driverBindings/${user.uid}/acceptedRoutes/${routeId}`));
+      if (routeSnap.exists()) {
+        const rd = routeSnap.data();
+        if (rd.jobIds && rd.jobIds.length === jobIds.length && jobIds.every(id => rd.jobIds.includes(id))) {
+          forgetClaim();
+          showToast(_lang === 'en' ? '✓ Your group claim was confirmed' : '✓ Sameining staðfest eftir endurtengingu');
+        }
+      } else { forgetClaim(); }
+    } catch { forgetClaim(); }
+  }
 
   // Anonymous auth áður en við tengjumst Firestore (hertar reglur krefjast innskráningar).
   // Lífshringurinn er auth-driven (sjá onAuthStateChanged neðar) — ef signInAnonymously
@@ -498,9 +690,27 @@
   }
 
   // ── LOCAL CACHE ────────────────────────────────────────────────────────────
-  let appData = { jobs: [], driverRequests: [], approvedDrivers: [], containers: [] };
+  let appData = { jobs: [], driverRequests: [], approvedDrivers: [], containers: [], companyNotes: [] };
   function getData() { return appData; }
   function cleanObj(obj) { return JSON.parse(JSON.stringify(obj, (k,v) => v===undefined ? null : v)); }
+  function getCompanyNote(companyName, whereName) {
+    if (!companyName) return null;
+    const norm = companyName.trim().toLowerCase();
+    const whereNorm = (whereName || '').trim().toLowerCase();
+    const all = (appData.companyNotes || []).filter(cn => {
+      const cnNorm = cn.company.trim().toLowerCase();
+      return norm === cnNorm || norm.startsWith(cnNorm) || cnNorm.startsWith(norm);
+    });
+    if (!all.length) return null;
+    if (whereNorm) {
+      const locMatch = all.find(cn => {
+        const cnWhere = (cn.where || '').trim().toLowerCase();
+        return cnWhere && (whereNorm.includes(cnWhere) || cnWhere.includes(whereNorm));
+      });
+      if (locMatch) return locMatch;
+    }
+    return all.find(cn => !cn.where || !cn.where.trim()) || null;
+  }
   function fsErr(label) {
     return (e) => {
       console.error(label, e);
@@ -510,6 +720,7 @@
     };
   }
   async function fsSetJob(job) { const {id,...d}=job; await setDoc(doc(db,'jobs',id), cleanObj(d)).catch(fsErr('beiðni')); }
+  async function fsUpdateJob(id, fields) { await updateDoc(doc(db,'jobs',id), cleanObj(fields)).catch(fsErr('beiðni')); }
   async function fsSetRequest(req) { const {id,...d}=req; await setDoc(doc(db,'driverRequests',id), cleanObj(d)).catch(fsErr('beiðni um aðgang')); }
   function makeContainerKey(displayId, size) { return `${displayId}__${size || 'litill'}`; }
   async function fsSetContainer(c) {
@@ -551,6 +762,10 @@
         }
       }
     }, onErr('approvedDrivers')));
+    _activeUnsubs.push(onSnapshot(collection(db,'companyNotes'), snap => {
+      appData.companyNotes = snap.docs.map(d => ({id:d.id,...d.data()}));
+      if (currentDriverName) renderAll();
+    }, onErr('companyNotes')));
   }
 
   onAuthStateChanged(auth, (user) => {
@@ -565,6 +780,11 @@
     document.getElementById('header-name').textContent = name;
     applyLang();
     renderAll();
+    // Ljósaperan: binding + flag + pending claim recovery
+    const approved = (appData.approvedDrivers || []).find(r => r.name === name);
+    if (approved) ensureDriverBinding(approved);
+    checkLjosaperanFlag().then(() => { try { renderDriverHugmyndir(); } catch(_) {} });
+    restorePendingClaim();
   }
 
   // ── INVITE GATE ────────────────────────────────────────────────────────────
@@ -690,6 +910,7 @@
       label_kar_sett: 'Kar sett',
       label_mynd: 'Mynd',
       label_athugasemd: 'Athugasemd',
+      sertharf_label: 'Sérþarfir',
       'label_tækjaþörf': 'Tækjaþörf',
       // Buttons
       btn_taka_vid: '✓ Taka við beiðni',
@@ -700,6 +921,22 @@
       btn_sott: 'Sótt ✓',
       btn_vista_breyt: '✓ Vista breytingar',
       btn_haetta: 'Hætta við',
+      btn_cancel_accept: '✕ Cancel',
+      cancel_confirm_title: 'Cancel beiðni?',
+      cancel_confirm_body: 'Beiðnin verður opin fyrir aðra bílstjóra. Þetta er ekki það sama og að fresta — notaðu Fresta ef þú ætlar að halda áfram seinna.',
+      cancel_confirm_yes: 'Já, cancel',
+      cancel_confirm_no: 'Nei, hætta við',
+      toast_cancelled: 'Beiðni cancelluð — opin fyrir aðra',
+      hvert_naest_title: '💡 Hvert næst?',
+      hvert_naest_sub: 'Mælt með út frá staðsetningu þinni — óbindandi',
+      hvert_naest_from_base: 'frá Fura',
+      hvert_naest_from_last: 'frá síðustu beiðni',
+      hvert_naest_from_gps: 'frá þinni staðsetningu',
+      hvert_naest_from_active: 'eftir núverandi verkefni',
+      hvert_naest_use_gps: 'Nota mína staðsetningu',
+      hvert_naest_km: '{n} km',
+      hvert_naest_empty: 'Engar opnar beiðnir í bili.',
+      hvert_naest_no_coords: '{n} opnar beiðnir vantar staðsetningu — þær birtast hér þegar stjórnandi hefur sett hana.',
       btn_laga: '✏ Laga',
       btn_afrita: '📋 Afrita',
       btn_opna_kort: '📍 Opna í kortum',
@@ -875,6 +1112,7 @@
       label_kar_sett: 'Tub dropped off',
       label_mynd: 'Photo',
       label_athugasemd: 'Note',
+      sertharf_label: 'Special requirements',
       'label_tækjaþörf': 'Equipment',
       btn_taka_vid: '✓ Accept request',
       btn_samthykkja: '✓ Accept request',
@@ -884,6 +1122,22 @@
       btn_sott: 'Done ✓',
       btn_vista_breyt: '✓ Save changes',
       btn_haetta: 'Cancel',
+      btn_cancel_accept: '✕ Release',
+      cancel_confirm_title: 'Release this request?',
+      cancel_confirm_body: 'The request becomes open for other drivers. This is not the same as delaying — use Delay if you plan to continue later.',
+      cancel_confirm_yes: 'Yes, release',
+      cancel_confirm_no: 'No, keep it',
+      toast_cancelled: 'Released — now open for other drivers',
+      hvert_naest_title: '💡 Where next?',
+      hvert_naest_sub: 'Suggested based on your location — not binding',
+      hvert_naest_from_base: 'from Fura',
+      hvert_naest_from_last: 'from last job',
+      hvert_naest_from_gps: 'from your location',
+      hvert_naest_from_active: 'after current job',
+      hvert_naest_use_gps: 'Use my location',
+      hvert_naest_km: '{n} km',
+      hvert_naest_empty: 'No open requests right now.',
+      hvert_naest_no_coords: '{n} open requests are missing a location — they appear here once the director adds one.',
       btn_laga: '✏ Edit',
       btn_afrita: '📋 Copy',
       btn_opna_kort: '📍 Open in Maps',
@@ -995,11 +1249,12 @@
   // Build a localized "jobTypeLabel" from the stored machine jobType(s).
   // 'annad-type' isn't in the dict — fall back to whatever the director typed.
   function localizedJobTypeLabel(job) {
+    if (_lang === 'is') return job.jobTypeLabel || '—';
     const one = (jt, stored) => {
       if (!jt) return '';
       if (jt === 'annad-type') return stored || '';
       const key = 'jobtype_' + jt;
-      const v = (LANG[_lang] && LANG[_lang][key]) || (LANG.is && LANG.is[key]);
+      const v = LANG.en && LANG.en[key];
       return v || stored || '';
     };
     const stored = (job.jobTypeLabel || '').split(' + ');
@@ -1119,6 +1374,9 @@
     document.getElementById('header-name').textContent = approved.name;
     applyLang();
     renderAll();
+    // Ljósaperan: ensure driverBindings doc exists + check feature flag
+    ensureDriverBinding(approved);
+    checkLjosaperanFlag().then(() => { try { renderDriverHugmyndir(); } catch(_) {} });
   };
 
   window.doLogout = function() {
@@ -1141,6 +1399,16 @@
     document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
     document.getElementById('tab-' + tab).classList.add('active');
     document.getElementById('panel-' + tab).classList.add('active');
+    // Þegar driver opnar Hugmyndir — beiða um GPS staðsetningu ef ekki þegar
+    // reynt. Þetta kveikir á permission popup í fyrsta sinn og uppfærir cache
+    // í hvert sinn eftir það (silent ef þegar leyfi). Líka endurteikna strax
+    // svo flipinn birti eitthvað jafnvel þó Firestore hafi ekki sent nýja uppfærslu.
+    if (tab === 'hugmyndir') {
+      try { renderDriverHugmyndir(); } catch(_) {}
+      if (typeof requestGpsLocation === 'function' && _gpsPermissionState !== 'denied') {
+        requestGpsLocation();
+      }
+    }
   };
 
   function getNewJobs(d) {
@@ -1151,48 +1419,40 @@
     );
   }
 
-  // Kar-number tveggja-reita input: bandstrik alltaf sýnilegt, driver slær 5 tölur samfleytt.
-  // Auto-focus: að smella hvar sem er í hópinum → vinstri reit. Focus hoppar → hægri þegar
-  // vinstri er fullur (2 stafir), Backspace á tómum hægri fer aftur til vinstri.
+  // Kar-number single-field input: driver slær bara karnúmer eins og það stendur á karinu.
+  // Bandstrik birtist sjálfkrafa þegar 5 tölur eru komnar (26118 → 26-118). 3-stafa kör
+  // (ný kör án forskeytis) standa án bandstriks. Hidden input heldur sama id og áður svo
+  // snapshot/collector kóðinn breytist ekki.
   window.karInputHtml = function(id, initial) {
     initial = String(initial || '');
-    let left = '', right = '';
-    if (initial === 'Nei') { left = 'Nei'; right = ''; }
-    else if (initial.includes('-')) { const p = initial.split('-'); left = p[0]; right = p[1] || ''; }
-    else { left = initial; }
-    left = (left === 'Nei') ? 'Nei' : (left || '').replace(/\D/g, '').slice(0, 2);
-    right = (right || '').replace(/\D/g, '').slice(0, 3);
-    const combined = initial === 'Nei' ? 'Nei' : (left + (right ? '-' + right : ''));
-    return `<div class="kar-input-group" onclick="karGroupClick(event, '${id}')">
-      <input type="tel" id="${id}-a" maxlength="2" inputmode="numeric" pattern="[0-9]*" placeholder="00" value="${left}" oninput="karPartInput('${id}')" onkeydown="karPartKeydown(event,'${id}')" />
-      <span class="kar-dash">-</span>
-      <input type="tel" id="${id}-b" maxlength="3" inputmode="numeric" pattern="[0-9]*" placeholder="000" value="${right}" oninput="karPartInput('${id}')" onkeydown="karPartKeydown(event,'${id}')" />
-      <input type="hidden" id="${id}" value="${combined}" />
+    if (initial === 'Nei') return karNeiBadgeHtml(id);
+    // Hreinsa initial: digits-only, hámark 5, bætum við dash ef nákvæmlega 5 tölur
+    const digits = initial.replace(/\D/g, '').slice(0, 5);
+    const display = digits.length === 5 ? digits.slice(0, 2) + '-' + digits.slice(2) : digits;
+    return `<div class="kar-input-group">
+      <input type="tel" id="${id}-v" maxlength="6" inputmode="numeric" pattern="[0-9\\-]*" placeholder="karnúmer" value="${display}" oninput="karSingleInput('${id}')" />
+      <input type="hidden" id="${id}" value="${display}" />
     </div>`;
   };
-  window.karGroupClick = function(ev, id) {
-    // Clicking anywhere in the group (including the dash) focuses the appropriate field
-    if (ev.target.tagName === 'INPUT') return;
-    const a = document.getElementById(id + '-a');
-    const b = document.getElementById(id + '-b');
-    if (a && a.value.length < 2) a.focus();
-    else if (b) b.focus();
-  };
-  window.karPartInput = function(id) {
-    const a = document.getElementById(id + '-a');
-    const b = document.getElementById(id + '-b');
+  // Hjálparfall — sami pilli í markNei og karInputHtml. "data-nei" merkimiðinn
+  // leyfir okkur að þekkja ÓMERKT ástandið við snapshot.
+  function karNeiBadgeHtml(id) {
+    return `<div class="kar-input-group kar-nei" data-nei="1" style="padding:0;border:none;background:transparent;">
+      <div class="kar-nei-badge" style="display:flex;align-items:center;gap:0.5rem;padding:0.6rem 0.85rem;background:var(--rust);color:#fff;border-radius:8px;font-weight:800;font-size:1rem;letter-spacing:0.02em;flex:1;">
+        <span>✓ ÓMERKT</span>
+        <button type="button" style="margin-left:auto;background:rgba(255,255,255,0.22);border:none;color:#fff;padding:0.3rem 0.75rem;border-radius:6px;font-size:0.78rem;font-weight:700;cursor:pointer;" onclick="undoNei('${id}')">Breyta</button>
+      </div>
+      <input type="hidden" id="${id}" value="Nei" />
+    </div>`;
+  }
+  window.karSingleInput = function(id) {
+    const vEl = document.getElementById(id + '-v');
     const hid = document.getElementById(id);
-    if (!a || !b || !hid) return;
-    a.value = a.value.replace(/\D/g, '').slice(0, 2);
-    b.value = b.value.replace(/\D/g, '').slice(0, 3);
-    hid.value = (a.value || b.value) ? (a.value + (b.value ? '-' + b.value : '')) : '';
-    if (document.activeElement === a && a.value.length === 2) b.focus();
-  };
-  window.karPartKeydown = function(ev, id) {
-    if (ev.key !== 'Backspace') return;
-    const a = document.getElementById(id + '-a');
-    const b = document.getElementById(id + '-b');
-    if (document.activeElement === b && !b.value && a) { a.focus(); ev.preventDefault(); }
+    if (!vEl || !hid) return;
+    const digits = vEl.value.replace(/\D/g, '').slice(0, 5);
+    const formatted = digits.length === 5 ? digits.slice(0, 2) + '-' + digits.slice(2) : digits;
+    vEl.value = formatted;
+    hid.value = formatted;
   };
 
   function futureDayLabel(iso) {
@@ -1230,18 +1490,584 @@
     }
   }
 
+  /* ── "HVERT NÆST?" RÁÐGJÖF ──
+     Óbindandi meðmæli til bílstjórans eftir að hann klárar beiðni. Byggt bara á
+     staðsetningu — raðar opnum beiðnum sem hann má taka eftir fjarlægð frá
+     stöðu bílsins í dag. Enginn aukinn réttur — bara röðun á beiðnum sem hann
+     sér hvort sem er. */
+  const FURA_BASE = { lat: 64.0443643, lng: -21.9972741 }; // Hringhella 3
+  // Verkefni sem enda með bílstjóra á Hringhellu 3 — gámur/kar skilin eftir þar
+  const ENDS_AT_BASE = new Set(['sekja', 'taka-kar']);
+  const KAR_JOB_TYPES = ['taka-kar','losa-kar','skipta-kari','vantar-kar'];
+  // Greinir hvort beiðni sé kar-tengd. Styður "Annað"-beiðnir (annad-type)
+  // með því að leita að orðunum kar/kör/kari/körum í jobTypeLabel — annars
+  // myndu kar-beiðnir sem director skráir undir "Annað" birta "Gámanúmer" á
+  // völlum driver kláraflæðisins (raunverulegt bug sem bílstjórar lentu í).
+  function isKarJobType(jobType, jobTypeLabel) {
+    if (KAR_JOB_TYPES.includes(jobType)) return true;
+    if (jobType === 'annad-type' && jobTypeLabel && /\b(kar|kör)/i.test(String(jobTypeLabel))) return true;
+    return false;
+  }
+  function jobIsKar(job) {
+    if (!job) return false;
+    return isKarJobType(job.jobType, job.jobTypeLabel) || isKarJobType(job.jobType2, job.jobTypeLabel);
+  }
+  // Birta aldur beiðni í stuttu formi — "15 mín", "3 klst", "í gær", "2 d".
+  // Returnar object með .text og .aged (true ef eldri en 24 klst) svo hægt sé að
+  // lita gamlar beiðnir öðruvísi í listanum.
+  function relativeAgoShort(iso) {
+    if (!iso) return { text: '', aged: false };
+    const t0 = new Date(iso).getTime();
+    if (!isFinite(t0)) return { text: '', aged: false };
+    const diff = Date.now() - t0;
+    if (diff < 60000) return { text: _lang === 'en' ? 'just now' : 'rétt í þessu', aged: false };
+    const mins = Math.floor(diff / 60000);
+    if (mins < 60) return { text: `${mins} ${_lang === 'en' ? 'min' : 'mín'}`, aged: false };
+    const hrs = Math.floor(mins / 60);
+    if (hrs < 24) return { text: `${hrs} ${_lang === 'en' ? 'hr' : 'klst'}`, aged: false };
+    const days = Math.floor(hrs / 24);
+    if (days === 1) return { text: _lang === 'en' ? 'yesterday' : 'í gær', aged: true };
+    return { text: `${days} d`, aged: true };
+  }
+  function haversineKm(a, b) {
+    if (!a || !b || a.lat == null || b.lat == null) return Infinity;
+    const R = 6371;
+    const toRad = x => x * Math.PI / 180;
+    const dLat = toRad(b.lat - a.lat);
+    const dLng = toRad(b.lng - a.lng);
+    const lat1 = toRad(a.lat), lat2 = toRad(b.lat);
+    const s = Math.sin(dLat/2) ** 2 + Math.sin(dLng/2) ** 2 * Math.cos(lat1) * Math.cos(lat2);
+    return R * 2 * Math.atan2(Math.sqrt(s), Math.sqrt(1 - s));
+  }
+  // Áætla hversu lengi beiðni tekur frá samþykki til loka. Byggt á fjarlægð
+  // frá Hringhellu + mynstri jobType:
+  //   Taka   (sekja, taka-kar)       : Hringhella → staður → Hringhella        — 2 leiðir, 1 stopp
+  //   Setja  (fara, vantar-kar)      : Hringhella → staður → Hringhella (tómur) — 2 leiðir, 1 stopp
+  //   Skipta (skipta, skipta-kari)   : Hringhella → staður → Hringhella        — 2 leiðir, 1 stopp
+  //   Losa   (losa, losa-kar)        : Hringhella → staður → Hringhella → staður → Hringhella — 4 leiðir, 2 stopp
+  // Hraði: ~50 km/klst (blandað, höfuðborg+úthverfi). Stopp: 15 mín (upp/niðurferming).
+  // ── Raunverulegur akstur-tími úr OSRM (Open Source Routing Machine) ──
+  // OSRM gefur alvöru vegaleið milli punkta (ekki fuglaflug), svo tölurnar
+  // standast við raunverulegan akstur. Við sendum alla hnit saman í einni
+  // table-fyrirspurn og fáum N×N fylki af akstur-tíma í sekúndum.
+  // Caching: svarið er geymt 5 mín svo endurteknar rendur hiti ekki netinu.
+  const _osrmTableCache = new Map();
+  async function osrmTableDurations(points) {
+    const coords = points.map(p => p.lng.toFixed(5) + ',' + p.lat.toFixed(5)).join(';');
+    const cached = _osrmTableCache.get(coords);
+    if (cached && Date.now() - cached.t < 5 * 60 * 1000) return cached.d;
+    const url = 'https://router.project-osrm.org/table/v1/driving/' + coords;
+    try {
+      const resp = await fetch(url);
+      const data = await resp.json();
+      if (!data || data.code !== 'Ok' || !data.durations) return null;
+      _osrmTableCache.set(coords, { t: Date.now(), d: data.durations });
+      return data.durations;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  // Reiknar áætlaðan tíma + sundurliðaða lýsingu fyrir eina beiðni. Byggir
+  // á RAUNVERULEGRI stöðu driver (ekki alltaf Hringhellu). OSRM gefur rétta
+  // akstur-tímann milli punkta; magn multiplicar F↔L hringferðir.
+  function estimateJobDurationMin(job, startLoc) {
+    const out = estimateJobDuration(job, startLoc);
+    return out ? out.min : null;
+  }
+  // Giskar á hvort driver sé með tóman gám á bíl út frá síðustu beiðni:
+  //   Losa → "með gám" (kom með tóman til baka)
+  //   Taka/Setja/Skipta → "ekki með" (bíll tómur)
+  //   Enginn fyrri verkefni → "ekki með" (varfærið)
+  // Driver getur handvirkt leiðrétt (geymt í localStorage).
+  function inferDriverHasContainer(d) {
+    const mine = (d.jobs || [])
+      .filter(j => nameMatch(j.driverLabel, currentDriverName) && j.status === 'done' && j.completedAt)
+      .sort((a, b) => (b.completedAt || '').localeCompare(a.completedAt || ''));
+    if (!mine.length) return false;
+    const last = mine[0];
+    const LOSA = new Set(['losa', 'losa-kar']);
+    return LOSA.has(last.jobType) || LOSA.has(last.jobType2 || '');
+  }
+  function _driverContainerKey() { return 'driverHasContainer_' + (currentDriverName || ''); }
+  function getDriverHasContainer(d) {
+    try {
+      const o = localStorage.getItem(_driverContainerKey());
+      if (o === 'yes') return true;
+      if (o === 'no') return false;
+    } catch (_) {}
+    return inferDriverHasContainer(d);
+  }
+  window.toggleDriverHasContainer = function() {
+    const current = getDriverHasContainer(getData());
+    try { localStorage.setItem(_driverContainerKey(), current ? 'no' : 'yes'); } catch (_) {}
+    if (typeof renderAll === 'function') renderAll();
+  };
+
+  // Útreikningur með OSRM akstur-tíma (í mínútum).
+  //   dXL = akstur frá driver → staður
+  //   dXF = akstur frá driver → Fura
+  //   dLF = akstur milli staðar og Fura (eins í báðar áttir ~ 0 í mun)
+  //   hasContainer = driver með tóman gám á bíl → sleppa Fura-leggnum fyrir Setja/Skipta
+  function estimateJobDurationFromMinutes(job, dXL, dXF, dLF, hasContainer) {
+    if (job == null) return null;
+    const SERVICE_PER_VISIT = 8;
+    const LOSA_TYPES   = new Set(['losa', 'losa-kar']);
+    const SETJA_TYPES  = new Set(['fara', 'vantar-kar']);
+    const SKIPTA_TYPES = new Set(['skipta', 'skipta-kari']);
+    const types = [job.jobType, job.jobType2].filter(Boolean);
+    const isLosa   = types.some(t => LOSA_TYPES.has(t));
+    const isSkipta = !isLosa && types.some(t => SKIPTA_TYPES.has(t));
+    const isSetja  = !isLosa && !isSkipta && types.every(t => SETJA_TYPES.has(t));
+    const m1 = Math.max(1, (job.magn  != null ? job.magn  : 1));
+    const m2 = job.jobType2 ? Math.max(1, (job.magn2 != null ? job.magn2 : 1)) : 0;
+    const totalMagn = m1 + m2;
+    const placeName = job.company || job.where || 'staðurinn';
+    const placeShort = String(placeName).split(/[—·,]/)[0].trim().slice(0, 18);
+    let baseMin = 0, pathParts = [], visitsPerUnit = 1;
+    if (isLosa) {
+      baseMin = dXL + 2 * dLF; // X→L→F→L
+      visitsPerUnit = 2;
+      pathParts = ['Hér', placeShort, 'Fura', placeShort];
+    } else if (isSkipta) {
+      if (hasContainer) {
+        baseMin = dXL + dLF; // X→L→F (skila fullum eftir skipti)
+        pathParts = ['Hér', placeShort, 'Fura'];
+      } else {
+        baseMin = dXF + 2 * dLF; // X→F→L→F
+        pathParts = ['Hér', 'Fura', placeShort, 'Fura'];
+      }
+    } else if (isSetja) {
+      if (hasContainer) {
+        baseMin = dXL; // X→L (fer beint, bíllinn tómur eftir skil)
+        pathParts = ['Hér', placeShort];
+      } else {
+        baseMin = dXF + dLF; // X→F→L
+        pathParts = ['Hér', 'Fura', placeShort];
+      }
+    } else {
+      baseMin = dXL + dLF; // Taka: X→L→F — hasContainer breytir engu
+      pathParts = ['Hér', placeShort, 'Fura'];
+    }
+    // Hver auka-gámur/kar bætir við einu Fura↔staður-hring (2 × dLF mín)
+    const perExtra = 2 * dLF;
+    const extraMin = (totalMagn - 1) * perExtra;
+    const serviceMin = totalMagn * visitsPerUnit * SERVICE_PER_VISIT;
+    const min = Math.round(baseMin + extraMin + serviceMin);
+    const breakdown = pathParts.join(' → ')
+      + (totalMagn > 1 ? '  (' + totalMagn + '× magn)' : '')
+      + ' · ' + serviceMin + ' mín stopp';
+    return { min, breakdown };
+  }
+  function estimateJobDuration(job, startLoc) {
+    if (!job || job.lat == null || job.lng == null) return null;
+    const jobLoc = { lat: job.lat, lng: job.lng };
+    const start = startLoc || FURA_BASE;
+    const dStartToJob  = haversineKm(start, jobLoc);
+    const dStartToFura = haversineKm(start, FURA_BASE);
+    const dJobToFura   = haversineKm(FURA_BASE, jobLoc);
+    if (!isFinite(dStartToJob) || !isFinite(dJobToFura) || !isFinite(dStartToFura)) return null;
+    const MIN_PER_KM = 1.2; // 50 km/h
+    const SERVICE_PER_VISIT = 15;
+    // Eina ástæðan til að koma í Furu er að taka dót úr gám eða ná í tóman.
+    //   Taka   (sekja/taka-kar):      X → stað → Hringhella          — fer með fullan til að tæma
+    //   Setja  (fara/vantar-kar):     X → Hringhella → stað          — nær í tóman fyrst
+    //   Skipta (skipta/skipta-kari):  X → Hringhella → stað → Hringhella  — nær í tóman, skiptir, skilar fullum
+    //   Losa   (losa/losa-kar):       X → stað → Hringhella → stað   — fullur til tæmingar, kemur með tóman til baka
+    const LOSA_TYPES   = new Set(['losa', 'losa-kar']);
+    const SETJA_TYPES  = new Set(['fara', 'vantar-kar']);
+    const SKIPTA_TYPES = new Set(['skipta', 'skipta-kari']);
+    const TAKA_TYPES   = new Set(['sekja', 'taka-kar']);
+    const types = [job.jobType, job.jobType2].filter(Boolean);
+    const isLosa   = types.some(t => LOSA_TYPES.has(t));
+    const isSkipta = !isLosa && types.some(t => SKIPTA_TYPES.has(t));
+    const isSetja  = !isLosa && !isSkipta && types.every(t => SETJA_TYPES.has(t));
+    const isTaka   = !isLosa && !isSkipta && !isSetja; // fallback (eingöngu taka)
+    const m1 = Math.max(1, (job.magn  != null ? job.magn  : 1));
+    const m2 = job.jobType2 ? Math.max(1, (job.magn2 != null ? job.magn2 : 1)) : 0;
+    const totalMagn = m1 + m2;
+    let driveKm = 0;
+    let visits  = 1;
+    let pathParts = [];
+    const kmFmt = (k) => k < 1 ? k.toFixed(1) + ' km' : Math.round(k) + ' km';
+    const placeName = job.company || job.where || 'staðurinn';
+    const placeShort = String(placeName).split(/[—·,]/)[0].trim().slice(0, 18);
+    if (isLosa) {
+      driveKm = dStartToJob + totalMagn * 2 * dJobToFura;
+      visits = 2;
+      pathParts = ['Hér (' + kmFmt(dStartToJob) + ')', placeShort, 'Fura (' + kmFmt(dJobToFura) + ')', placeShort];
+    } else if (isSkipta) {
+      driveKm = dStartToFura + totalMagn * 2 * dJobToFura;
+      visits = 1;
+      pathParts = ['Hér (' + kmFmt(dStartToFura) + ')', 'Fura', placeShort + ' (' + kmFmt(dJobToFura) + ')', 'Fura'];
+    } else if (isSetja) {
+      driveKm = dStartToFura + dJobToFura;
+      visits = 1;
+      pathParts = ['Hér (' + kmFmt(dStartToFura) + ')', 'Fura', placeShort + ' (' + kmFmt(dJobToFura) + ')'];
+    } else {
+      driveKm = dStartToJob + totalMagn * dJobToFura;
+      visits = 1;
+      pathParts = ['Hér (' + kmFmt(dStartToJob) + ')', placeShort, 'Fura (' + kmFmt(dJobToFura) + ')'];
+    }
+    const stopMin = totalMagn * visits * SERVICE_PER_VISIT;
+    const min = Math.round(driveKm * MIN_PER_KM + stopMin);
+    const breakdown = pathParts.join(' → ') + ' · ' + stopMin + ' mín stopp';
+    return { min, breakdown, dStartToJob, dStartToFura, dJobToFura };
+  }
+  // Skýrt format: "~N mín" undir klukkustund, annars "~X klst Y mín" með
+  // rúnningu á 5 mín. Decimal-klst eins og "1.8 klst" var óskýrt (108 mín?
+  // 180 mín?) — betur að sýna bæði saman.
+  function fmtDurationShort(min) {
+    if (min == null) return '';
+    const rounded = Math.round(min / 5) * 5;
+    if (rounded < 60) return '~' + rounded + ' mín';
+    const h = Math.floor(rounded / 60);
+    const m = rounded - h * 60;
+    if (m === 0) return '~' + h + ' klst';
+    return '~' + h + ' klst ' + m + ' mín';
+  }
+  // Hvar ENDAR þessi beiðni? Byggir á jobType — ef sækja/taka-kar þá endar
+  // bíllinn á Hringhellu (skilar fullum gám/kari). Annars endar hann hjá
+  // viðskiptavininum (losun/skipti/setja fer frá Hringhellu → staðinn).
+  // Ljósaperan notar þetta til að stinga upp á beiðnum í kringum þann punkt,
+  // ekki bara staðsetningu beiðninnar.
+  function jobEndLocation(job) {
+    if (!job) return null;
+    const primEnds = ENDS_AT_BASE.has(job.jobType);
+    const secEnds = !job.jobType2 || ENDS_AT_BASE.has(job.jobType2);
+    if (primEnds && secEnds) return { loc: FURA_BASE, label: 'Fura' };
+    if (job.lat != null && job.lng != null) {
+      return { loc: { lat: job.lat, lng: job.lng }, label: job.company || job.where || null };
+    }
+    return null;
+  }
+  function getDriverCurrentLocation(d) {
+    // Ef driver er með virka beiðni → nota þar sem hann ENDAR eftir hana.
+    // Næsta verkefni byrjar þar, svo það er rétta viðmiðið fyrir plönun.
+    // (Fyrir sekja/taka-kar = Hringhella, annars = staðurinn hjá viðskiptavin.)
+    // Þetta er sett framar en GPS því GPS segir hvar driver er NÚNA, en
+    // næsta beiðni skiptir máli þar sem hann verður EFTIR núverandi verkefni.
+    const active = d.jobs
+      .filter(j => nameMatch(j.driverLabel, currentDriverName)
+                && (j.status === 'accepted' || j.status === 'onway' || j.status === 'delayed'));
+    if (active.length > 0) {
+      const end = jobEndLocation(active[0]);
+      if (end) return { loc: end.loc, basis: 'active', endLabel: end.label };
+    }
+    // Driver er laus — nýlegt GPS fix (yngra en 3 mín).
+    if (_lastGpsLoc && (Date.now() - _lastGpsLoc.timestamp) < 180000) {
+      return { loc: { lat: _lastGpsLoc.lat, lng: _lastGpsLoc.lng }, basis: 'gps' };
+    }
+    // Fallback: ágiska stöðu út frá síðustu kláraðri beiðni (með sömu
+    // enda-rökfræði og jobEndLocation).
+    const done = d.jobs
+      .filter(j => nameMatch(j.driverLabel, currentDriverName) && j.status === 'done' && j.completedAt)
+      .sort((a, b) => (b.completedAt || '').localeCompare(a.completedAt || ''));
+    if (!done.length) return { loc: FURA_BASE, basis: 'base' };
+    const lastEnd = jobEndLocation(done[0]);
+    if (!lastEnd) return { loc: FURA_BASE, basis: 'base' };
+    if (lastEnd.loc.lat === FURA_BASE.lat && lastEnd.loc.lng === FURA_BASE.lng) {
+      return { loc: FURA_BASE, basis: 'base' };
+    }
+    return { loc: lastEnd.loc, basis: 'last' };
+  }
+
+  // ── STAÐSETNING BÍLSTJÓRANS (GPS) ──
+  // Geymt í minni (ekki á diski) svo það hverfur þegar app lokast. Engin
+  // staðsetning er send á netþjón — hún er bara notuð til að raða beiðnum
+  // staðbundið í "Hvert næst?" ráðinu.
+  let _lastGpsLoc = null; // { lat, lng, timestamp }
+  let _gpsPermissionState = 'unknown'; // 'unknown' | 'granted' | 'denied' | 'unavailable'
+  function requestGpsLocation(options) {
+    options = options || {};
+    return new Promise(resolve => {
+      if (!navigator.geolocation) {
+        _gpsPermissionState = 'unavailable';
+        resolve(null);
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          _gpsPermissionState = 'granted';
+          _lastGpsLoc = { lat: pos.coords.latitude, lng: pos.coords.longitude, timestamp: Date.now() };
+          resolve(_lastGpsLoc);
+          // Endurteikna svo hvert-næst sýni nýju staðsetninguna strax
+          try { renderHvertNaest(getData()); } catch(_) {}
+        },
+        err => {
+          if (err && err.code === 1) _gpsPermissionState = 'denied';
+          else _gpsPermissionState = 'unavailable';
+          console.warn('gps', err && err.message);
+          resolve(null);
+        },
+        { enableHighAccuracy: false, timeout: options.timeout || 10000, maximumAge: options.maximumAge || 60000 }
+      );
+    });
+  }
+  // Virkja GPS takki fyrir driver ef hann hafnaði eða kveikti ekki á leyfinu
+  window.enableGpsForHvertNaest = function() {
+    requestGpsLocation({ timeout: 15000, maximumAge: 0 });
+  };
+  function buildHvertNaest(d) {
+    // Ljósaperan á alltaf að vera gagnleg — líka þegar driver er með virka
+    // beiðni. Þá notum við áfangastaðinn sem viðmið (sjá getDriverCurrentLocation)
+    // svo driver sjái hvað er nálægt þegar hann kemur á staðinn.
+    const current = getDriverCurrentLocation(d);
+    const { loc, basis, endLabel } = current;
+    const newJobs = getNewJobs(d);
+    const candidates = newJobs
+      .filter(j => j.lat != null && j.lng != null)
+      .map(j => ({ job: j, dist: haversineKm(loc, { lat: j.lat, lng: j.lng }) }))
+      .sort((a, b) => a.dist - b.dist)
+      .slice(0, 5);
+    const noCoordsCount = newJobs.filter(j => j.lat == null || j.lng == null).length;
+    return { items: candidates, basis, endLabel, noCoordsCount };
+  }
+  function renderHvertNaest(d) {
+    const wrap = document.getElementById('hvert-naest-wrap');
+    if (!wrap) return;
+    const rec = buildHvertNaest(d);
+    if (!rec) { wrap.innerHTML = ''; return; }
+    // Sækja driver's núverandi stöðu til að duration-áætlun miðist við hann
+    // (t.d. ef hann er í Grindavík eftir annað verkefni — ekki Hringhellu).
+    const current = getDriverCurrentLocation(d);
+    // Þegar basis = 'active' skellum við endaStaðnum aftan á labelið svo driver
+    // viti nákvæmlega hvað er viðmið ("eftir núverandi verkefni → Hringhella"
+    // eða t.d. "→ Stál og suða"). Þannig skilur hann af hverju ákveðin beiðni
+    // er sögð vera "0.2 km" í burtu þó hann sé lengra frá henni núna.
+    const basisLabel = rec.basis === 'gps'    ? t('hvert_naest_from_gps')
+                     : rec.basis === 'active' ? (t('hvert_naest_from_active') + (rec.endLabel ? ' → ' + escapeHtml(rec.endLabel) : ''))
+                     : rec.basis === 'base'   ? t('hvert_naest_from_base')
+                     :                          t('hvert_naest_from_last');
+    // Ef við erum ekki að nota GPS, bjóða driver að kveikja á því
+    const gpsOffer = rec.basis !== 'gps' && _gpsPermissionState !== 'unavailable'
+      ? `<button class="hvert-naest-gps-btn" onclick="enableGpsForHvertNaest()">📍 ${t('hvert_naest_use_gps')}</button>`
+      : '';
+    // Ef engar nálægar beiðnir — sýna samt kortið með útskýringu, aldrei fela
+    // alveg (þá heldur bílstjórinn að appið sé bilað).
+    if (!rec.items.length) {
+      // Alltaf sama skilaboð, óháð hvort einhverjar beiðnir vanti staðsetningu —
+      // bílstjórinn hefur ekkert með það að gera og orðar ætti ekki að koma
+      // sök á stjórnendur frá hans sjónarhorni.
+      wrap.innerHTML = `
+        <div class="hvert-naest">
+          <div class="hvert-naest-header">${t('hvert_naest_title')}</div>
+          <div class="hvert-naest-sub">${basisLabel}</div>
+          <div class="hvert-naest-empty">${t('hvert_naest_empty')}</div>
+          ${gpsOffer}
+        </div>`;
+      return;
+    }
+    const typeLabel = (j) => {
+      if (j.jobTypeLabel) return j.jobTypeLabel;
+      const labels = { sekja:'Taka gám', losa:'Losa gám', skipta:'Skipta gám', fara:'Vantar gám', 'taka-kar':'Taka kar', 'losa-kar':'Losa kar', 'skipta-kari':'Skipta kari', 'vantar-kar':'Vantar kar' };
+      return labels[j.jobType] || '—';
+    };
+    // Byggja á raunverulegri staðsetningu driver (ekki alltaf Hringhellu)
+    // svo setja frá Grindavík sé rétt mælt sem Grindavík → Hringhella → stað.
+    const startLocForDur = current && current.loc ? current.loc : null;
+    // Lesa "er driver með gám á bíl?" — áhrif á Setja/Skipta útreikninga.
+    const hasContainer = getDriverHasContainer(d);
+    const haskarCls = hasContainer ? 'yes' : 'no';
+    const haskarTxt = hasContainer ? '🚛 Með gám á bíl' : '🚛 Ekki með gám';
+    const haskarHtml = `<div class="hvert-naest-haskar ${haskarCls}" onclick="toggleDriverHasContainer()">
+      <span class="haskar-state">${haskarTxt}</span>
+      <span class="haskar-hint">↕ breyta</span>
+    </div>`;
+    const items = rec.items.map((it, idx) => {
+      const j = it.job;
+      const age = relativeAgoShort(j.createdAt);
+      const ageTopHtml = age.text
+        ? `<span class="hvert-naest-age${age.aged ? ' aged' : ''}">${age.text}</span>`
+        : '';
+      return `
+        <div class="hvert-naest-item" data-job-id="${j.id}">
+          <div class="hvert-naest-topmeta">
+            <div class="hvert-naest-metrics">
+              <span class="hvert-naest-dist" style="cursor:default;">⏳</span>
+            </div>
+            ${ageTopHtml}
+          </div>
+          <div class="hvert-naest-route-legs" id="hn-legs-${j.id}" style="margin:0.3rem 0 0.1rem;"></div>
+          ${jobCard(j)}
+        </div>`;
+    }).join('');
+    wrap.innerHTML = `
+      <div class="hvert-naest">
+        <div class="hvert-naest-header">${t('hvert_naest_title')}</div>
+        ${haskarHtml}
+        ${items}
+        ${gpsOffer}
+      </div>`;
+    hydrateHvertNaestRouteLegs(rec.items, current.loc);
+    // Tíma-pilla og OSRM köll tekin úr sambandi — notandi vildi fjarlægja þar
+    // til formúlan verður nógu nákvæm. Kóðinn stendur óbreyttur (hydrateHvertNaestDurations,
+    // estimateJobDurationFromMinutes, osrmTableDurations) ef við viljum endurvekja.
+  }
+
+  async function hydrateHvertNaestRouteLegs(items, startLoc) {
+    if (!items || !items.length) return;
+    const FURA = FURA_BASE;
+    const fName = 'Fura';
+    const loc = startLoc || FURA;
+    const locName = (loc.lat === FURA.lat && loc.lng === FURA.lng) ? fName : (_lang === 'en' ? 'You' : 'Þú');
+    const LOSA = new Set(['losa', 'losa-kar']);
+    const SETJA = new Set(['fara', 'vantar-kar']);
+    const TAKA = new Set(['sekja', 'taka-kar']);
+    const SKIPTA = new Set(['skipta', 'skipta-kari']);
+    for (const it of items) {
+      const j = it.job;
+      const co = { lat: j.lat, lng: j.lng };
+      const coName = (j.company || j.where || '—').split(/[—·,]/)[0].trim().slice(0, 20);
+      const jt = j.jobType || '';
+      let wps = [], labels = [];
+      if (LOSA.has(jt)) {
+        wps = [loc, co, FURA, co];
+        labels = [{ from: locName, to: coName }, { from: coName, to: fName }, { from: fName, to: coName }];
+      } else if (SETJA.has(jt)) {
+        if (loc.lat !== FURA.lat || loc.lng !== FURA.lng) {
+          wps = [loc, FURA, co];
+          labels = [{ from: locName, to: fName }, { from: fName, to: coName }];
+        } else {
+          wps = [FURA, co];
+          labels = [{ from: fName, to: coName }];
+        }
+      } else if (TAKA.has(jt) || SKIPTA.has(jt)) {
+        wps = [loc, co, FURA, co];
+        labels = [{ from: locName, to: coName }, { from: coName, to: fName }, { from: fName, to: coName }];
+      } else {
+        wps = [loc, co, FURA];
+        labels = [{ from: locName, to: coName }, { from: coName, to: fName }];
+      }
+      const coords = wps.map(p => `${p.lng},${p.lat}`).join(';');
+      try {
+        const r = await fetch(`https://router.project-osrm.org/route/v1/driving/${coords}?overview=false&steps=false`);
+        const d = await r.json();
+        if (!d || !d.routes || !d.routes[0]) continue;
+        const legs = d.routes[0].legs || [];
+        const el = document.getElementById('hn-legs-' + j.id);
+        const distEl = document.querySelector(`.hvert-naest-item[data-job-id="${j.id}"] .hvert-naest-dist`);
+        if (!el) continue;
+        const legData = legs.map((leg, i) => ({ km: leg.distance / 1000, label: labels[i] || { from: '?', to: '?' }, active: true }));
+        const uid = j.id.replace(/[^a-zA-Z0-9]/g, '');
+        const renderLegs = () => {
+          let html = '';
+          legData.forEach((ld, i) => {
+            const kmTxt = ld.km.toFixed(1);
+            const cls = ld.active ? '' : 'opacity:0.35;text-decoration:line-through;';
+            const btn = ld.active ? '✕' : '+';
+            const clr = ld.active ? 'var(--red)' : 'var(--green)';
+            html += `<div style="display:flex;align-items:center;gap:0.4rem;padding:0.2rem 0;font-size:0.82rem;color:var(--muted);${cls}">
+              <span onclick="window._hnToggle${uid}(${i})" style="cursor:pointer;color:${clr};font-size:0.8rem;font-weight:900;flex-shrink:0;width:18px;text-align:center;">${btn}</span>
+              <span style="flex:1;">📍 ${escapeHtml(ld.label.from)} → ${escapeHtml(ld.label.to)}</span>
+              <span style="font-weight:700;color:var(--ink);white-space:nowrap;">${kmTxt} km</span>
+            </div>`;
+          });
+          const totalKm = legData.filter(l => l.active).reduce((s, l) => s + l.km, 0);
+          html += `<div style="display:flex;justify-content:space-between;padding:0.2rem 0 0;font-size:0.85rem;font-weight:800;border-top:1.5px solid var(--mid);margin-top:0.2rem;padding-top:0.25rem;"><span>${_lang === 'en' ? 'Total' : 'Samtals'}</span><span>${totalKm.toFixed(1)} km</span></div>`;
+          el.innerHTML = html;
+          if (distEl) {
+            const kmN = totalKm < 1 ? totalKm.toFixed(1) : Math.round(totalKm);
+            distEl.textContent = t('hvert_naest_km', { n: kmN });
+          }
+        };
+        window['_hnToggle' + uid] = (i) => { legData[i].active = !legData[i].active; renderLegs(); };
+        renderLegs();
+      } catch (e) {
+        const el = document.getElementById('hn-legs-' + j.id);
+        if (el) el.innerHTML = '';
+        const distEl = document.querySelector(`.hvert-naest-item[data-job-id="${j.id}"] .hvert-naest-dist`);
+        if (distEl) {
+          const kmN = it.dist < 1 ? it.dist.toFixed(1) : Math.round(it.dist);
+          distEl.textContent = t('hvert_naest_km', { n: kmN });
+        }
+      }
+    }
+  }
+
+  async function hydrateHvertNaestDurations(items, startLoc, hasContainer) {
+    if (!items || !items.length || !startLoc) return;
+    // Byggja hnit-fylki: [X, Fura, L1, L2, …]
+    const points = [startLoc, FURA_BASE, ...items.map(it => ({ lat: it.job.lat, lng: it.job.lng }))];
+    const durations = await osrmTableDurations(points);
+    if (!durations) return;
+    const dXF_sec = durations[0][1];
+    items.forEach((it, idx) => {
+      const jIdx = 2 + idx;
+      const dXL_sec = durations[0][jIdx];
+      const dLF_sec = durations[1][jIdx];
+      if (dXL_sec == null || dLF_sec == null || dXF_sec == null) return;
+      const est = estimateJobDurationFromMinutes(
+        it.job,
+        dXL_sec / 60,
+        dXF_sec / 60,
+        dLF_sec / 60,
+        !!hasContainer
+      );
+      if (!est) return;
+      const el = document.querySelector('.hvert-naest-item[data-job-id="' + it.job.id + '"]');
+      if (!el) return;
+      const durSlot = el.querySelector('.hvert-naest-dur-slot');
+      const brEl = el.querySelector('.hvert-naest-breakdown');
+      if (durSlot) durSlot.innerHTML = '<span class="hvert-naest-dur">' + fmtDurationShort(est.min) + '</span>';
+      if (brEl) brEl.textContent = est.breakdown;
+    });
+  }
+
   /* ── RENDER ALL ── */
+  let _jobFilter = 'all';
+  window.setJobFilter = function(filter) {
+    if (_jobFilter === filter) filter = 'all';
+    _jobFilter = filter;
+    renderAll();
+    const list = document.getElementById('utkolun-list');
+    if (list) list.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  function buildFilterBar(jobs) {
+    const bar = document.getElementById('utkolun-filter');
+    if (!bar) return;
+    const counts = {};
+    let priorityCount = 0;
+    for (const j of jobs) {
+      if (j.priority) priorityCount++;
+      const jt = j.jobType || 'other';
+      counts[jt] = (counts[jt] || 0) + 1;
+    }
+    let html = `<button class="filter-chip${_jobFilter === 'all' ? ' active' : ''}" onclick="setJobFilter('all')">Allt</button>`;
+    if (priorityCount > 0) {
+      html += `<button class="filter-chip${_jobFilter === 'priority' ? ' active' : ''}" onclick="setJobFilter('priority')">🚨 ${priorityCount}</button>`;
+    }
+    const typeOrder = ['sekja','fara','losa','skipta','taka-kar','vantar-kar','losa-kar','skipta-kari'];
+    const sorted = Object.keys(counts).sort((a, b) => {
+      const ia = typeOrder.indexOf(a), ib = typeOrder.indexOf(b);
+      return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+    });
+    for (const jt of sorted) {
+      const rawLabel = t('jobtype_' + jt);
+      const label = (!rawLabel || rawLabel === 'jobtype_' + jt) ? (jt === 'annad-type' ? 'Annað' : jt) : rawLabel;
+      html += `<button class="filter-chip${_jobFilter === jt ? ' active' : ''}" onclick="setJobFilter('${jt}')">${label} ${counts[jt]}</button>`;
+    }
+    bar.innerHTML = html;
+  }
+
   function renderAll() {
     if (!currentDriverName) return;
+    refreshCachedPairs();
     const d = getData();
     const byNewest = (a, b) => (b.createdAt || '').localeCompare(a.createdAt || '');
 
     // Útköllun — new jobs not yet accepted; oldest first so longest-waiting are at top
     // Priority beiðnir birtast efst í sérflokki
     const byOldest = (a, b) => (a.createdAt || '').localeCompare(b.createdAt || '');
-    const newJobs = getNewJobs(d).sort(byOldest);
+    const allNewJobs = getNewJobs(d).sort(byOldest);
+    buildFilterBar(allNewJobs);
+    const matchFn = _jobFilter === 'priority' ? (j => !!j.priority) : (j => j.jobType === _jobFilter);
+    const newJobs = _jobFilter !== 'all'
+      ? [...allNewJobs.filter(matchFn), ...allNewJobs.filter(j => !matchFn(j))]
+      : allNewJobs;
     renderList('utkolun-list', newJobs, t('tab_utkolun'), '🔔', t('empty_utkolun'));
-    updatePriorityNavBadge(newJobs.filter(j => j.priority).length);
+    updatePriorityNavBadge(allNewJobs.filter(j => j.priority).length);
+    try { renderHvertNaest(d); } catch(e) { console.warn('hvert-naest', e); }
 
     // Í vinnslu — accepted, onway, or delayed
     const onwayJobs = d.jobs.filter(j =>
@@ -1256,7 +2082,7 @@
     renderList('klarud-list', doneJobs, t('tab_klarud'), '✅', t('empty_klarud'));
 
     // Badge stays until every new job has been acted on
-    updateBadge(newJobs.length);
+    updateBadge(allNewJobs.length);
     try { renderDriverHugmyndir(); } catch(e) { console.warn('hugmyndir', e); }
   }
 
@@ -1266,23 +2092,39 @@
       el.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><div class="icon">${icon}</div><p>${emptyMsg}</p></div>`;
       return;
     }
-    // Split into priority and normal — priority alltaf efst með sérstöku heiti
-    const priority = jobs.filter(j => j.priority);
-    const normal = jobs.filter(j => !j.priority);
-    const renderRow = (j) => {
+    const renderRow = (j, dimmed) => {
       const day = j.status === 'new' ? relativeDayLabel(j.createdAt) : '';
-      return `<div class="job-row">
-        <div class="job-row-side">${day ? `<div class="job-day-since">${day}</div>` : ''}</div>
+      const absDate = j.createdAt ? j.createdAt.slice(0, 10).split('-').reverse().join('.') : '';
+      const dateRow = day ? `<div class="job-row-date"><span class="job-day-since">${day}</span><span class="job-day-abs">${absDate}</span></div>` : '';
+      return `<div class="job-row${dimmed ? ' filter-dimmed' : ''}">
+        ${dateRow}
         <div class="job-row-card">${jobCard(j)}</div>
       </div>`;
     };
     let html = '';
-    if (priority.length > 0) {
-      html += `<div class="priority-section-heading">🚨 Forgangur <span class="count">${priority.length}</span></div>`;
-      html += priority.map(renderRow).join('');
-      if (normal.length > 0) html += `<div class="normal-section-heading">${t('priority_normal_section')}</div>`;
+    if (_jobFilter !== 'all' && containerId === 'utkolun-list') {
+      const matchFn = _jobFilter === 'priority' ? (j => !!j.priority) : (j => j.jobType === _jobFilter);
+      const matched = jobs.filter(matchFn);
+      const rest = jobs.filter(j => !matchFn(j));
+      const label = _jobFilter === 'priority' ? '🚨 Forgangur' : (t('jobtype_' + _jobFilter) || _jobFilter);
+      if (matched.length > 0) {
+        html += `<div class="filter-section-heading">${label} — ${matched.length}</div>`;
+        html += matched.map(j => renderRow(j, false)).join('');
+      }
+      if (rest.length > 0) {
+        html += `<div class="filter-section-heading" style="color:var(--muted);margin-top:0.5rem;">Annað — ${rest.length}</div>`;
+        html += rest.map(j => renderRow(j, true)).join('');
+      }
+    } else {
+      const priority = jobs.filter(j => j.priority);
+      const normal = jobs.filter(j => !j.priority);
+      if (priority.length > 0) {
+        html += `<div class="priority-section-heading">🚨 Forgangur <span class="count">${priority.length}</span></div>`;
+        html += priority.map(j => renderRow(j, false)).join('');
+        if (normal.length > 0) html += `<div class="normal-section-heading">${t('priority_normal_section')}</div>`;
+      }
+      html += normal.map(j => renderRow(j, false)).join('');
     }
-    html += normal.map(renderRow).join('');
     el.innerHTML = html;
   }
 
@@ -1308,7 +2150,8 @@
     const jobObj = d.jobs.find(j => j.id === jobId);
     const effectiveType = jobObj ? getEffectiveJobType(jobObj, jobType, suffix) : jobType;
     const changed = effectiveType !== jobType;
-    const isKar = ['taka-kar','losa-kar','skipta-kari','vantar-kar'].includes(effectiveType);
+    // Styður "Annað" sem er í raun kar + driver's handvirka override
+    const isKar = getEffectiveIsKar(jobObj, effectiveType, suffix);
     const isSkipta = effectiveType === 'skipta' || effectiveType === 'skipta-kari';
     const unitName = isKar ? 'karnúmer' : 'gámanúmer';
     const fields = {};
@@ -1357,14 +2200,41 @@
     renderAll();
   };
 
+  // Fyrir "Annað" beiðnir — driver velur sjálfur hvort hann sé að skrá gám-
+  // eða karnúmer. Þannig fær driver frelsi að ákveða þegar director gaf
+  // bara lýsingu en ekki fasta tegund. Override-ið trompar automat-greiningu
+  // úr jobTypeLabel (sem er góð default en ekki óskeikul).
+  const _actualUnitBySection = new Map();
+  function getEffectiveIsKar(job, jobType, suffix) {
+    if (!job) return isKarJobType(jobType, null);
+    const key = `${job.id}-${suffix}`;
+    const override = _actualUnitBySection.get(key);
+    if (override === 'kar') return true;
+    if (override === 'gam') return false;
+    return isKarJobType(jobType, job.jobTypeLabel);
+  }
+  window.setActualUnit = function(jobId, suffix, unit) {
+    const key = `${jobId}-${suffix}`;
+    snapshotJobInputs(jobId);
+    // Hreinsa líka action-override þegar unit breytist — gömul action-tegund
+    // er líklega ekki lengur viðeigandi (t.d. 'sekja' þegar skipt er yfir í kar).
+    _actualActionBySection.delete(key);
+    _actualUnitBySection.set(key, unit);
+    renderAll();
+  };
+
   function renderCompletionSection(job, jobType, suffix, numbers) {
     if (!jobType) return '';
     // Draga út raunverulegu aðgerðina (gæti verið breytt af driver)
     const effectiveType = getEffectiveJobType(job, jobType, suffix);
     const changed = effectiveType !== jobType;
-    const isKar = ['taka-kar','losa-kar','skipta-kari','vantar-kar'].includes(effectiveType);
-    const origIsKar = ['taka-kar','losa-kar','skipta-kari','vantar-kar'].includes(jobType);
+    // Styður "Annað" sem er í raun kar + driver's handvirka override
+    const isKar = getEffectiveIsKar(job, effectiveType, suffix);
+    const origIsKar = getEffectiveIsKar(job, jobType, suffix);
     const isSkipta = effectiveType === 'skipta' || effectiveType === 'skipta-kari';
+    // Fyrir "Annað" beiðnir — birta Gámur/Kar toggle svo driver geti valið sjálfur
+    const origJobType = suffix === '2' ? job.jobType2 : job.jobType;
+    const isAnnad = origJobType === 'annad-type';
     jobType = effectiveType;
     const unit = isKar ? t('unit_kari') : t('unit_gami');
     const unitLong = isKar ? t('unit_karnumer') : t('unit_gamanumer');
@@ -1386,17 +2256,28 @@
     const neiPrompt = isKar ? t('compl_nei_hint_kari') : t('compl_nei_hint_gami');
     const neiLbl = t('compl_nei');
     const inputPh = t('compl_input_placeholder');
-    const neiHint = `<div class="nei-hint">${neiPrompt} <button type="button" class="nei-btn" onclick="markNei('${idSingle}')">${neiLbl}</button></div>`;
-    const neiHintTekinn = `<div class="nei-hint">${neiPrompt} <button type="button" class="nei-btn" onclick="markNei('${idTekinn}')">${neiLbl}</button></div>`;
-    const neiHintSettur = `<div class="nei-hint">${neiPrompt} <button type="button" class="nei-btn" onclick="markNei('${idSettur}')">${neiLbl}</button></div>`;
+    // Fela "Nei" takkann ef gildi er þegar 'Nei' — ÓMERKT pillinn hefur eigin
+    // Breyta-takka svo tvöfaldur Nei-takki er óþarfi.
+    const neiHint = vSingle === 'Nei' ? '' : `<div class="nei-hint">${neiPrompt} <button type="button" class="nei-btn" onclick="markNei('${idSingle}')">${neiLbl}</button></div>`;
+    const neiHintTekinn = vTekinn === 'Nei' ? '' : `<div class="nei-hint">${neiPrompt} <button type="button" class="nei-btn" onclick="markNei('${idTekinn}')">${neiLbl}</button></div>`;
+    const neiHintSettur = vSettur === 'Nei' ? '' : `<div class="nei-hint">${neiPrompt} <button type="button" class="nei-btn" onclick="markNei('${idSettur}')">${neiLbl}</button></div>`;
 
     // Action chooser chips — driver má breyta aðgerðinni í praxis án að snerta beiðnina.
-    // Allir chip-arnir eiga við sama unit (gámur eða kar) — ekki hægt að breyta um unit.
+    // Unit chip-arnir (Gámur/Kar) birtast bara fyrir "Annað" beiðnir þar sem
+    // director gaf ekki fasta tegund — driver skráir þá sjálfur hvort hann
+    // sé að vinna með gám eða kar.
     const origTypeForSuffix = suffix === '2' ? job.jobType2 : job.jobType;
-    const actionOpts = origIsKar
+    const unitChooserHtml = isAnnad ? `
+      <div class="unit-chooser" style="display:flex;gap:0.3rem;align-items:center;margin-bottom:0.5rem;flex-wrap:wrap;">
+        <span style="font-size:0.78rem;color:var(--muted);font-weight:700;margin-right:0.2rem;">Hvers konar?</span>
+        <button type="button" class="action-chip${!isKar ? ' active' : ''}" onclick="setActualUnit('${job.id}','${suffix}','gam')">Gámur</button>
+        <button type="button" class="action-chip${isKar ? ' active' : ''}" onclick="setActualUnit('${job.id}','${suffix}','kar')">Kar</button>
+      </div>` : '';
+    const actionOpts = isKar
       ? [{v:'taka-kar',l:'Taka'},{v:'vantar-kar',l:'Setja'},{v:'losa-kar',l:'Losa'},{v:'skipta-kari',l:'Skipta'}]
       : [{v:'sekja',l:'Taka'},{v:'fara',l:'Setja'},{v:'losa',l:'Losa'},{v:'skipta',l:'Skipta'}];
     const chipsHtml = `
+      ${unitChooserHtml}
       <div class="action-chooser" style="display:flex;gap:0.3rem;flex-wrap:wrap;margin-bottom:0.6rem;">
         ${actionOpts.map(o => {
           const active = effectiveType === o.v;
@@ -1438,9 +2319,9 @@
     const recipientClass = isAll ? 'recipient-all' : 'recipient-you';
     const isDelaying = _delayingJobId === job.id;
     const isSkipta = job.jobType === 'skipta' || job.jobType === 'skipta-kari';
-    const KAR_TYPES_ALL = ['taka-kar','losa-kar','skipta-kari','vantar-kar'];
-    // Beiðni telst kar ef annaðhvort jobType eða jobType2 er kar — nær yfir blandaðar beiðnir
-    const isKar = KAR_TYPES_ALL.includes(job.jobType) || KAR_TYPES_ALL.includes(job.jobType2 || '');
+    // Beiðni telst kar ef annaðhvort jobType eða jobType2 er kar — styður líka
+    // "Annað"-beiðnir þar sem jobTypeLabel inniheldur orðin kar/kör (sjá jobIsKar)
+    const isKar = jobIsKar(job);
     const unitLong = isKar ? t('unit_karnumer') : t('unit_gamanumer');
     const unitShort = isKar ? (_lang === 'en' ? 'Tub' : 'Kar') : (_lang === 'en' ? 'Container' : 'Gám');
 
@@ -1482,13 +2363,15 @@
           <div class="delay-info-label">${t('delay_label')}</div>
           ${job.delayNote ? `<div style="font-size:0.9rem;color:var(--ink);margin-top:0.2rem;">${job.delayNote}</div>` : ''}
         </div>
-        <div class="status-actions" style="margin-top:0.75rem;"><button class="btn btn-rust btn-full" onclick="resumeJob('${job.id}')">${t('btn_halda_afram')}</button></div>`;
+        <div class="status-actions" style="margin-top:0.75rem;"><button class="btn btn-rust btn-full" onclick="resumeJob('${job.id}')">${t('btn_halda_afram')}</button></div>
+        <div style="margin-top:0.4rem;text-align:right;"><button class="btn-link-cancel" onclick="cancelAccept('${job.id}')">${t('btn_cancel_accept')}</button></div>`;
     } else if (job.status === 'accepted' && !isDelaying) {
       actionBlock = `
         <div class="status-actions" style="display:flex;gap:0.5rem;">
           <button class="btn btn-rust" style="flex:1;" onclick="markOnWay('${job.id}')">${t('btn_a_leidinni')}</button>
           <button class="btn btn-mid btn-sm" onclick="showDelayForm('${job.id}')">${t('btn_fresta')}</button>
-        </div>`;
+        </div>
+        <div style="margin-top:0.5rem;text-align:right;"><button class="btn-link-cancel" onclick="cancelAccept('${job.id}')">${t('btn_cancel_accept')}</button></div>`;
     } else if ((job.status === 'onway' && !isDelaying) || isFixingThis) {
       // Auka-gámar/kör — driver can add unexpected units on-site. Grúpa eftir
       // aðgerð (taka/setja/losa) svo driver sjái skipulag áður en Sótt.
@@ -1511,7 +2394,7 @@
             <div style="flex:1;">
               <div style="font-size:0.72rem;color:var(--muted);font-weight:700;margin-bottom:0.15rem;">${unitShortLbl}${efniTag}</div>
               ${eIsKar ? karInputHtml(inputId, effVal) : `<input type="text" id="${inputId}" placeholder="${extraPh}" value="${effVal}" />`}
-              <div class="nei-hint" style="margin-top:0.3rem;font-size:0.78rem;">${neiPrompt} <button type="button" class="nei-btn" style="padding:0.25rem 0.75rem;font-size:0.82rem;" onclick="markNei('${inputId}')">${t('compl_nei')}</button></div>
+              ${effVal === 'Nei' ? '' : `<div class="nei-hint" style="margin-top:0.3rem;font-size:0.78rem;">${neiPrompt} <button type="button" class="nei-btn" style="padding:0.25rem 0.75rem;font-size:0.82rem;" onclick="markNei('${inputId}')">${t('compl_nei')}</button></div>`}
             </div>
             <button class="extra-remove" onclick="removeExtra('${job.id}', ${e.key})" aria-label="×" style="margin-top:1.5rem;">×</button>
           </div>`;
@@ -1537,7 +2420,10 @@
       const submitLabel = isFixingThis ? t('btn_vista_breyt') : t('btn_sott');
       const extraBtns = isFixingThis
         ? `<div style="margin-top:0.5rem;"><button class="btn btn-outline btn-sm" onclick="cancelFixDone()">${t('btn_haetta')}</button></div>`
-        : `<div style="margin-top:0.5rem;"><button class="btn btn-mid btn-sm" onclick="showDelayForm('${job.id}')">${t('btn_fresta')}</button></div>`;
+        : `<div style="margin-top:0.5rem;display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+             <button class="btn btn-mid btn-sm" onclick="showDelayForm('${job.id}')">${t('btn_fresta')}</button>
+             <button class="btn-link-cancel" onclick="cancelAccept('${job.id}')">${t('btn_cancel_accept')}</button>
+           </div>`;
       // Primary + optional secondary number sections (mixed beiðnir have jobType2)
       const primaryNums = { containerNumber: job.containerNumber, containerNumberTekinn: job.containerNumberTekinn, containerNumberSettur: job.containerNumberSettur };
       const primarySection = renderCompletionSection(job, job.jobType, '', primaryNums);
@@ -1584,45 +2470,49 @@
         </div>
       </div>` : '';
 
-    const cls = (val) => val ? 'job-detail-filled' : 'job-detail-empty';
-    // Þjappað útlit (hugmynd A): heiti + fyrirtæki sama línu, 2-col grid fyrir
-    // sími/tengill/efni/tækjaþörf, athugasemd italic undir. Færri hr og þéttara
-    // vertical spacing. Core virkni óbreytt.
     const seqBadge = job.seq ? `#${job.seq}` : '';
     const statusTxt = statusLabel[job.status];
     const titleRight = seqBadge && statusTxt
       ? `<span class="status-badge ${statusBadgeClass[job.status]}" style="font-size:0.68rem;">${statusTxt} · ${seqBadge}</span>`
       : (statusTxt ? `<span class="status-badge ${statusBadgeClass[job.status]}" style="font-size:0.68rem;">${statusTxt}</span>` : '');
     const futureLbl = futureDayLabel(job.date);
-    const dateTxt = futureLbl ? `<span style="color:var(--rust);font-weight:700;font-size:0.72rem;">${futureLbl}</span>` : `<span style="color:var(--muted);font-size:0.72rem;">${job.date || ''}</span>`;
-    const effiTxt = job.material === 'annad' ? `<span class="annad-tag">${job.materialLabel || '—'}</span>` : (job.materialLabel || '—');
-    const tækjaTxt = job.equipment === 'annad-equip' ? `<span class="annad-tag">${job.equipmentLabel || '—'}</span>` : (job.equipmentLabel || '—');
+    const efniVal = job.material === 'annad' ? (job.materialLabel || '') : (job.materialLabel || '');
+    const tækjaVal = job.equipment === 'annad-equip' ? (job.equipmentLabel || '') : (job.equipmentLabel || '');
+    const whereShort = (job.where || '').replace(/,\s*\d{3}\s+\w.*$/, '');
+    const contactHtml = (job.contact || job.phone) ? `
+        <div class="job-contact-line">
+          <span class="jcl-icon">👤</span>
+          ${job.contact ? `<span class="jcl-name">${job.contact}</span>` : ''}
+          ${job.contact && job.phone ? '<span class="jcl-sep">·</span>' : ''}
+          ${job.phone ? `<a class="jcl-phone" href="tel:${job.phone}">${job.phone}</a>` : ''}
+        </div>` : '';
+    const tagsHtml = (efniVal || tækjaVal) ? `
+        <div class="job-tags-row">
+          ${efniVal ? `<div class="job-tag"><span class="jt-lbl">${t('label_efni')}</span>${job.material === 'annad' ? `<span class="annad-tag">${efniVal}</span>` : efniVal}</div>` : ''}
+          ${tækjaVal ? `<div class="job-tag"><span class="jt-lbl">${t('label_tækjaþörf')}</span>${job.equipment === 'annad-equip' ? `<span class="annad-tag">${tækjaVal}</span>` : tækjaVal}</div>` : ''}
+        </div>` : '';
     return `
       <div class="job-card ${cardClass}${isPriority ? ' priority' : ''}" style="padding:0.9rem 1rem;">
         ${isPriority ? `<div class="priority-badge">${t('priority_badge')}</div>` : ''}
-        <div style="display:flex;align-items:center;gap:0.4rem;margin-bottom:0.4rem;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.3rem;">
           <span class="recipient-tag ${recipientClass}" style="font-size:0.65rem;padding:0.15rem 0.5rem;">${recipientLabel}</span>
-          ${dateTxt}
-        </div>
-        ${sameiningBanner(job)}
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
-          <div style="min-width:0;flex:1;">
-            <div class="job-title" style="font-size:1rem;font-weight:800;">${localizedJobTypeLabel(job)}${job.company ? ` <span style="color:var(--muted);font-weight:500;font-size:0.88rem;">· ${job.company}</span>` : ''}</div>
-          </div>
           <div style="flex-shrink:0;">${titleRight}</div>
         </div>
-        <div style="display:flex;align-items:center;gap:0.5rem;margin-top:0.5rem;">
-          <span style="flex:1;font-size:0.9rem;${job.where ? '' : 'color:var(--muted);'}">${job.where || '—'}</span>
+        ${sameiningBanner(job)}
+        ${futureLbl ? `<div style="color:var(--rust);font-weight:700;font-size:0.72rem;margin-bottom:0.2rem;">${futureLbl}</div>` : ''}
+        <div style="display:flex;align-items:baseline;gap:0.3rem;flex-wrap:wrap;">
+          <span style="font-size:1rem;font-weight:800;color:var(--ink);">${localizedJobTypeLabel(job)}</span>
+          ${job.company ? `<span style="color:var(--mid);font-size:0.85rem;">·</span><span style="font-size:1rem;font-weight:800;color:#555;">${job.company}</span>` : ''}
+        </div>
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-top:0.3rem;">
+          <span style="flex:1;font-size:0.9rem;font-weight:600;${job.where ? 'color:var(--ink);' : 'color:var(--muted);'}">${whereShort || '—'}</span>
           ${job.where ? `<button class="copy-btn" onclick="openInMaps(${job.lat != null ? job.lat : 'null'}, ${job.lng != null ? job.lng : 'null'}, '${(job.where || '').replace(/'/g, "\\'")}')">${t('btn_opna_kort')}</button>` : ''}
         </div>
         ${job.locationExtra ? `<div style="font-size:0.78rem;color:var(--muted);margin-top:0.2rem;">${t('label_annad')}: ${job.locationExtra}</div>` : ''}
-        <div class="job-compact-grid">
-          <div><div class="jg-lbl">${t('label_simi')}</div><div class="jg-val">${job.phone ? `<a class="phone-link" href="tel:${job.phone}">${job.phone}</a>` : '—'}</div></div>
-          <div><div class="jg-lbl">${t('label_tengill')}</div><div class="jg-val">${job.contact || '—'}</div></div>
-          <div><div class="jg-lbl">${t('label_efni')}</div><div class="jg-val">${effiTxt}</div></div>
-          <div><div class="jg-lbl">${t('label_tækjaþörf')}</div><div class="jg-val">${tækjaTxt}</div></div>
-        </div>
+        ${contactHtml}
+        ${tagsHtml}
         ${job.notes ? `<div style="font-size:0.82rem;color:var(--ink);margin-top:0.5rem;font-style:italic;background:var(--warm);padding:0.4rem 0.6rem;border-radius:6px;border-left:3px solid var(--mid);">${job.notes}</div>` : ''}
+        ${(() => { const cn = getCompanyNote(job.company, job.where); return cn ? `<div class="company-note-box"><div style="flex-shrink:0;">⚠️</div><div><div class="company-note-label">${t('sertharf_label')}${cn.where ? ' — ' + cn.where.replace(/</g,'&lt;') : ''}</div><div class="company-note-body">${cn.note.replace(/</g,'&lt;')}</div></div></div>` : ''; })()}
         ${job.image ? `<img src="${job.image}" class="job-image" alt="${t('label_mynd')}" />` : ''}
         ${doneBlock}
         ${actionBlock}
@@ -1634,7 +2524,11 @@
     const d = getData();
     const job = d.jobs.find(j => j.id === id);
     if (!job) return;
-    await fsSetJob({ ...job, driver: currentDriverName.toLowerCase().replace(/\s+/g,'_'), driverLabel: currentDriverName, status: 'accepted' });
+    // Muna að þessi beiðni var upphaflega "Opið (Allir)" — svo ef driver gerir
+    // Cancel seinna getur hún farið aftur í 'Opið' en ekki haldið sér skráða á
+    // honum. Ef director skráði beiðnina á sérstakan einstakling frá upphafi
+    // (job.driver !== 'all'), þetta flag er aldrei sett.
+    await fsUpdateJob(job.id, { driver: currentDriverName.toLowerCase().replace(/\s+/g,'_'), driverLabel: currentDriverName, status: 'accepted', claimedFromOpen: true });
     window.switchTab('vinnsla');
     showToast(t('toast_claimed'));
   };
@@ -1643,7 +2537,7 @@
     const d = getData();
     const job = d.jobs.find(j => j.id === id);
     if (!job) return;
-    await fsSetJob({ ...job, status: 'accepted' });
+    await fsUpdateJob(job.id, { status: 'accepted' });
     window.switchTab('vinnsla');
     showToast(t('toast_accepted'));
   };
@@ -1652,7 +2546,7 @@
     const d = getData();
     const job = d.jobs.find(j => j.id === id);
     if (!job) return;
-    await fsSetJob({ ...job, status: 'onway' });
+    await fsUpdateJob(job.id, { status: 'onway' });
     window.switchTab('vinnsla');
     showToast(t('toast_onway'));
   };
@@ -1660,14 +2554,61 @@
   window.markNei = function(inputId) {
     const el = document.getElementById(inputId);
     if (!el) return;
+    // Kar single-field input: skipta út öllum hópnum fyrir "ÓMERKT ✓" pilla
+    // svo driver sjái strax að merking tók gildi.
+    const group = el.parentElement;
+    if (group && group.classList.contains('kar-input-group')) {
+      group.outerHTML = karNeiBadgeHtml(inputId);
+      return;
+    }
+    // Venjulegt (ekki-kar) input — bara setja 'Nei' sem value, sem sést í reitnum
     el.value = 'Nei';
-    // Kar two-part input: clear both parts so submit uses 'Nei' from hidden
-    const a = document.getElementById(inputId + '-a');
-    const b = document.getElementById(inputId + '-b');
-    if (a) { a.value = ''; a.blur(); }
-    if (b) b.value = '';
     try { el.focus(); el.blur(); } catch (_) {}
   };
+
+  // Hætta við ÓMERKT — endurheimtir venjulegu reitina. Fyrir kar: skipta pilla
+  // út fyrir karInputHtml. Fyrir venjuleg input: tæma 'Nei' úr value-inu.
+  window.undoNei = function(inputId) {
+    const el = document.getElementById(inputId);
+    if (!el) return;
+    clearPendingNeiForInput(inputId); // Varðveita breyting gegn næsta re-render
+    const group = el.parentElement;
+    if (group && group.classList.contains('kar-nei')) {
+      group.outerHTML = window.karInputHtml(inputId, '');
+      const vNew = document.getElementById(inputId + '-v');
+      if (vNew) try { vNew.focus(); } catch (_) {}
+      return;
+    }
+    if (el.value === 'Nei') el.value = '';
+    try { el.focus(); } catch (_) {}
+  };
+  function clearPendingNeiForInput(inputId) {
+    // Extras: inputId = "extra-num-${jobId}-${key}" — key getur innihaldið punkt
+    const extraMatch = inputId.match(/^extra-num-([^-]+)-(.+)$/);
+    if (extraMatch) {
+      const [, jobId, key] = extraMatch;
+      if (_pendingByJob[jobId]?.extras && _pendingByJob[jobId].extras[key] === 'Nei') {
+        delete _pendingByJob[jobId].extras[key];
+      }
+      return;
+    }
+    // Main-input: inputId er á forminu container[2?]-${jobId} eða container-{tekinn|settur}[2?]-${jobId}
+    for (const jobId of Object.keys(_pendingByJob)) {
+      const bucket = _pendingByJob[jobId];
+      if (bucket[inputId] === 'Nei') delete bucket[inputId];
+      // Aliasar sem renderCompletionSection flettir upp líka
+      const aliasMap = {
+        [`container-${jobId}`]: 'main',
+        [`container-tekinn-${jobId}`]: 'mainTekinn',
+        [`container-settur-${jobId}`]: 'mainSettur',
+        [`container2-${jobId}`]: 'main2',
+        [`container-tekinn2-${jobId}`]: 'main2Tekinn',
+        [`container-settur2-${jobId}`]: 'main2Settur',
+      };
+      const alias = aliasMap[inputId];
+      if (alias && bucket[alias] === 'Nei') delete bucket[alias];
+    }
+  }
 
   // ── RENTAL LINKING (mirrors director.html logic) ──────────────────────────
   const GAM_JOB_TYPES = ['sekja', 'losa', 'skipta', 'fara'];
@@ -2001,7 +2942,7 @@
     clearPendingForJob(id);
     await fsSetJob(updated);
     window.switchTab('klarud');
-    const anyKar = ['taka-kar','losa-kar','skipta-kari','vantar-kar'].includes(job.jobType) || ['taka-kar','losa-kar','skipta-kari','vantar-kar'].includes(job.jobType2 || '');
+    const anyKar = jobIsKar(job);
     showToast(anyKar ? t('toast_done_any') : t('toast_done_gami'));
   };
 
@@ -2165,7 +3106,7 @@
     const job = d.jobs.find(j => j.id === id);
     if (!job) return;
     _delayingJobId = null;
-    await fsSetJob({ ...job, status: 'delayed', delayNote: note || null });
+    await fsUpdateJob(job.id, { status: 'delayed', delayNote: note || null });
     showToast(t('toast_delay_saved'));
   };
 
@@ -2173,10 +3114,38 @@
     const d = getData();
     const job = d.jobs.find(j => j.id === id);
     if (!job) return;
-    const updated = { ...job, status: 'accepted' };
-    delete updated.delayNote; delete updated.delayImage;
-    await fsSetJob(updated);
+    await fsUpdateJob(job.id, { status: 'accepted', delayNote: deleteField(), delayImage: deleteField() });
     showToast(t('toast_resumed'));
+  };
+
+  // Cancel beiðni — hreint undo á samþykkt. Driver ýtti óvart á takkann og
+  // vill taka það til baka. Þetta er frábrugðið "Fresta" — fresta er fyrir töf
+  // á vinnu sem driver heldur áfram seinna.
+  //
+  // Tvö útkoma eftir hvernig beiðnin var upphaflega:
+  //   - "Opið (Allir)" sem driver tók við → fer aftur í 'Opið (Allir)'
+  //   - Director skráði á sérstakan bílstjóra → helst skráð á sama bílstjóra
+  //     en status fer aftur í 'new'. Driver sér hana í sínum lista og getur
+  //     tekið við aftur ef hann skipti um skoðun — ella bíður director sér að
+  //     úthlutuninni var hafnað.
+  window.cancelAccept = async function(id) {
+    const d = getData();
+    const job = d.jobs.find(j => j.id === id);
+    if (!job) return;
+    const title = t('cancel_confirm_title');
+    const body = t('cancel_confirm_body');
+    if (!window.confirm(title + '\n\n' + body)) return;
+    const fields = { status: 'new', delayNote: deleteField(), delayImage: deleteField() };
+    if (job.claimedFromOpen) {
+      fields.driver = 'all';
+      fields.driverLabel = _lang === 'en' ? 'All drivers' : 'Allir bílstjórar';
+      fields.claimedFromOpen = deleteField();
+    }
+    try { if (typeof clearPendingForJob === 'function') clearPendingForJob(id); } catch(_) {}
+    try { if (_extrasMap && _extrasMap[id]) delete _extrasMap[id]; } catch(_) {}
+    await fsUpdateJob(job.id, fields);
+    window.switchTab('utkolun');
+    showToast(t('toast_cancelled'));
   };
 
   // Opnar Google Maps með HNIT úr beiðninni ef þau eru til (öruggt — enginn
@@ -2269,15 +3238,13 @@
     upd('main2',       grab(`container2-${jobId}`));
     upd('main2Tekinn', grab(`container-tekinn2-${jobId}`));
     upd('main2Settur', grab(`container-settur2-${jobId}`));
-    // Kar-númer eru brotin niður í a + b (XX-XXX format) — líka úr aukareitum
+    // Kar-númer — hidden input (base id) er alltaf í samræmi við sýnilega reitinn
+    // (karSingleInput skrifar inn í hann við hvern ásláttur), svo við lesum beint.
+    // ÓMERKT ástand birtist sem hidden value = 'Nei'.
     for (const sfx of ['', '2']) {
       for (const base of [`container${sfx}-${jobId}`, `container-tekinn${sfx}-${jobId}`, `container-settur${sfx}-${jobId}`]) {
-        const aEl = document.getElementById(base + '-a');
-        const bEl = document.getElementById(base + '-b');
-        if (aEl && bEl) {
-          const combined = (aEl.value || '').trim() + ((bEl.value || '').trim() ? '-' + bEl.value.trim() : '');
-          if (combined.trim()) bucket[base] = combined;
-        }
+        const hid = document.getElementById(base);
+        if (hid && hid.value) bucket[base] = hid.value;
       }
     }
     // Snapshotta núverandi gildi í hverju aukagámur-input
@@ -2378,12 +3345,14 @@
   const DRV_FURA_BASE = { lat: 64.0443643, lng: -21.9972741 };
   const DRV_GAM_EQUIP = new Set(['stor-gamur', 'litill-gamur']);
   const DRV_KAR_TYPES = new Set(['taka-kar','losa-kar','skipta-kari','vantar-kar']);
+  const DRV_GAM_TYPES = new Set(['sekja', 'losa', 'skipta', 'fara']);
   function drvVehicleClass(job) {
     if (job.equipment === 'krani') return 'krani';
     if (job.equipment === 'pallbill') return 'pallbill';
     if (DRV_GAM_EQUIP.has(job.equipment)) return 'gamabill';
     if (job.equipment === 'trailer') return 'gamabill';
     if (DRV_KAR_TYPES.has(job.jobType) || DRV_KAR_TYPES.has(job.jobType2 || '')) return 'krani';
+    if (DRV_GAM_TYPES.has(job.jobType) || DRV_GAM_TYPES.has(job.jobType2 || '')) return 'gamabill';
     return null;
   }
   function drvKmBetween(a, b) {
@@ -2399,56 +3368,146 @@
     for (let i = 1; i < points.length; i++) km += drvKmBetween(points[i-1], points[i]);
     return { km, minutes: (km/40)*60 + (points.length-2)*8 };
   }
-  // Finna samþykktan partner fyrir þessa beiðni. Ef beiðnin er ekki í samþykktum
-  // hóp, skilum við null — bílstjóri sér engar sjálfvirkar tillögur beint.
-  function findPartnerFor(jobId) {
-    const d = getData();
-    const target = (d.jobs || []).find(j => j.id === jobId);
-    if (!target || !target.sameiningGroupId) return null;
-    const groupMembers = (d.jobs || []).filter(j => j.sameiningGroupId === target.sameiningGroupId && j.id !== jobId);
-    if (!groupMembers.length) return null;
-    // Flag check: driver matches group's chosen driver (or group is 'all')
-    const forMe = (target.sameiningGroupDriver === 'all' || !target.sameiningGroupDriver)
-               || nameMatch(target.sameiningGroupDriver, currentDriverName);
-    if (!forMe) return null;
-    // Pick first partner (v1 only pair groups — v2 may have 3+)
-    const partner = groupMembers[0];
-    return {
-      partner,
-      savingsMin: target.sameiningGroupSavingsMin || 0,
-      savingsKm: target.sameiningGroupSavingsKm || 0,
-      order: [target, partner]
-    };
+  // ── LJÓSAPERAN: Auto-detect combinable pairs (no director involvement) ──
+  // Separate: each job is a full round trip Fura→customer→Fura
+  // Combined: Fura → all customers in sequence → Fura (skip intermediate Fura visits)
+  // losa/losa-kar require a Fura detour mid-job (empty container) so they're excluded from combining.
+  function ljEstimateSeparate(jobs, FURA) {
+    let totalMin = 0, totalKm = 0;
+    for (const j of jobs) {
+      if (j.lat == null) return null;
+      const co = { lat: j.lat, lng: j.lng };
+      const pts = [FURA, co, FURA];
+      const r = drvMinutes(pts);
+      totalMin += r.minutes; totalKm += r.km;
+    }
+    return { minutes: totalMin, km: totalKm };
   }
 
-  // Return ONLY approved hugmyndir that this driver is eligible to see.
-  // Director must mark each pair with sameiningGroupId first — bílstjóri sér engar
-  // sjálfvirkar tillögur beint, bara það sem stjórnandi hefur samþykkt.
-  function computeDriverPairs() {
-    const d = getData();
-    const groups = {};
-    for (const j of (d.jobs || [])) {
-      if (!j.sameiningGroupId) continue;
-      if (j.status === 'archived' || j.status === 'done') continue;
-      const forMe = (j.sameiningGroupDriver === 'all' || !j.sameiningGroupDriver)
-                 || nameMatch(j.driverLabel, currentDriverName)
-                 || nameMatch(j.sameiningGroupDriver, currentDriverName);
-      if (!forMe) continue;
-      // Only unclaimed-yet or already-mine beiðnir
-      const openForMe = (j.status === 'new' && (!j.driver || j.driver === 'all'))
-                     || nameMatch(j.driverLabel, currentDriverName);
-      if (!openForMe) continue;
-      if (!groups[j.sameiningGroupId]) groups[j.sameiningGroupId] = { id: j.sameiningGroupId, orderIds: j.sameiningGroupOrder || [], jobs: [], savingsMin: j.sameiningGroupSavingsMin || 0, savingsKm: j.sameiningGroupSavingsKm || 0 };
-      groups[j.sameiningGroupId].jobs.push(j);
+  function ljEstimateCombined(jobs, FURA) {
+    const allPts = [FURA];
+    for (const j of jobs) {
+      if (j.lat == null) return null;
+      allPts.push({ lat: j.lat, lng: j.lng });
     }
-    return Object.values(groups).filter(g => g.jobs.length >= 2).map(g => {
-      const order = g.orderIds.map(id => g.jobs.find(j => j.id === id)).filter(Boolean);
-      return { ...g, order: order.length >= 2 ? order : g.jobs, vClass: drvVehicleClass(g.jobs[0]) };
-    });
+    allPts.push(FURA);
+    return drvMinutes(allPts);
   }
+
+  function findPartnerFor(jobId) {
+    if (!_ljosaperanEnabled) return null;
+    const pairs = computeDriverPairs();
+    for (const p of pairs) {
+      if (p.jobs.some(j => j.id === jobId)) {
+        const partner = p.jobs.find(j => j.id !== jobId);
+        return partner ? { partner, savingsMin: p.savingsMin, savingsKm: p.savingsKm, order: p.order } : null;
+      }
+    }
+    return null;
+  }
+
+  // Auto-detect combinable open jobs — no director involvement needed.
+  function computeDriverPairs() {
+    if (!_ljosaperanEnabled) return [];
+    const d = getData();
+    const FURA = { lat: FURA_BASE.lat, lng: FURA_BASE.lng };
+    const LOSA_TYPES = new Set(['losa', 'losa-kar']);
+    const open = (d.jobs || []).filter(j =>
+      j.status === 'new' && (!j.driver || j.driver === 'all') &&
+      j.lat != null && j.lng != null &&
+      !LOSA_TYPES.has(j.jobType)
+    );
+    if (open.length < 2) return [];
+
+    const bundles = [];
+
+    // Try all pairs
+    for (let i = 0; i < open.length && i < 20; i++) {
+      for (let j = i + 1; j < open.length && j < 20; j++) {
+        const a = open[i], b = open[j];
+        const vA = drvVehicleClass(a), vB = drvVehicleClass(b);
+        if (vA !== vB || !vA) continue;
+
+        const sep = ljEstimateSeparate([a, b], FURA);
+        if (!sep) continue;
+
+        // Try both orderings, pick the better one
+        const cAB = ljEstimateCombined([a, b], FURA);
+        const cBA = ljEstimateCombined([b, a], FURA);
+        if (!cAB || !cBA) continue;
+        const best = cAB.minutes <= cBA.minutes ? { r: cAB, order: [a, b] } : { r: cBA, order: [b, a] };
+
+        const savingsMin = sep.minutes - best.r.minutes;
+        const savingsKm = sep.km - best.r.km;
+        const threshold = Math.max(5, sep.minutes * 0.10);
+        if (savingsMin < threshold) continue;
+
+        bundles.push({
+          id: a.id + '_' + b.id,
+          jobs: [a, b],
+          order: best.order,
+          savingsMin: Math.round(savingsMin),
+          savingsKm: Math.round(savingsKm * 10) / 10,
+          vClass: vA
+        });
+      }
+    }
+
+    // Try triples (only from unused pairs' jobs)
+    for (let i = 0; i < open.length && i < 15; i++) {
+      for (let j = i+1; j < open.length && j < 15; j++) {
+        for (let k = j+1; k < open.length && k < 15; k++) {
+          const a = open[i], b = open[j], c = open[k];
+          const vA = drvVehicleClass(a), vB = drvVehicleClass(b), vC = drvVehicleClass(c);
+          if (vA !== vB || vA !== vC || !vA) continue;
+
+          const sep = ljEstimateSeparate([a, b, c], FURA);
+          if (!sep) continue;
+
+          const perms = [[a,b,c],[a,c,b],[b,a,c],[b,c,a],[c,a,b],[c,b,a]];
+          let bestCombo = null;
+          for (const perm of perms) {
+            const r = ljEstimateCombined(perm, FURA);
+            if (r && (!bestCombo || r.minutes < bestCombo.r.minutes)) bestCombo = { r, order: perm };
+          }
+          if (!bestCombo) continue;
+
+          const savingsMin = sep.minutes - bestCombo.r.minutes;
+          const savingsKm = sep.km - bestCombo.r.km;
+          const threshold = Math.max(5, sep.minutes * 0.10);
+          if (savingsMin < threshold) continue;
+
+          bundles.push({
+            id: [a.id, b.id, c.id].sort().join('_'),
+            jobs: [a, b, c],
+            order: bestCombo.order,
+            savingsMin: Math.round(savingsMin),
+            savingsKm: Math.round(savingsKm * 10) / 10,
+            vClass: vA
+          });
+        }
+      }
+    }
+
+    // Sort by savings descending, deduplicate (prefer bigger savings)
+    bundles.sort((a, b) => b.savingsMin - a.savingsMin);
+    const result = [];
+    const usedIds = new Set();
+    for (const bundle of bundles) {
+      if (bundle.jobs.some(j => usedIds.has(j.id))) continue;
+      result.push(bundle);
+      bundle.jobs.forEach(j => usedIds.add(j.id));
+    }
+    return result;
+  }
+
+  // ── Cached pairs (recomputed on every renderAll) ──────────────────
+  let _cachedPairs = [];
+  function refreshCachedPairs() { _cachedPairs = computeDriverPairs(); }
 
   function renderDriverHugmyndir() {
-    const pairs = computeDriverPairs();
+    refreshCachedPairs();
+    const pairs = _cachedPairs;
     const badge = document.getElementById('hugmyndir-badge');
     if (badge) {
       if (pairs.length > 0) { badge.textContent = pairs.length > 9 ? '9+' : pairs.length; badge.classList.remove('hidden'); }
@@ -2456,66 +3515,206 @@
     }
     const list = document.getElementById('hugmyndir-list');
     if (!list) return;
+    if (!_ljosaperanEnabled) {
+      list.innerHTML = '';
+      return;
+    }
     if (!pairs.length) {
       list.innerHTML = `<div class="empty-state"><div class="icon">💡</div>${_lang === 'en' ? 'No ideas right now' : 'Engar hugmyndir í bili'}<br/><small style="font-size:0.8rem;margin-top:0.5rem;display:block;">${_lang === 'en' ? 'Ideas appear when two open requests pair up' : 'Hugmyndir birtast þegar tvær opnar beiðnir passa saman'}</small></div>`;
       return;
     }
+    const FURA = { lat: FURA_BASE.lat, lng: FURA_BASE.lng };
     list.innerHTML = pairs.map((p, i) => {
-      const vLabel = p.vClass === 'krani' ? '🏗 Krani'
-                   : p.vClass === 'pallbill' ? '🛻 Pallbíll'
-                   : '🚛 Gámabíll';
-      const stops = p.order.map((j, idx) => `
-        <div style="display:flex;gap:0.5rem;align-items:flex-start;padding:0.4rem 0;border-bottom:1px dashed var(--mid);">
-          <div style="background:var(--rust);color:#fff;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.75rem;flex-shrink:0;">${idx+1}</div>
-          <div style="flex:1;min-width:0;">
-            <div style="font-weight:700;font-size:0.9rem;">${escapeHtml(j.where || '—')}</div>
-            <div style="font-size:0.78rem;color:var(--muted);">${escapeHtml(localizedJobTypeLabel(j))} ${j.company ? '· ' + escapeHtml(j.company) : ''} <span style="opacity:0.6;">(#${j.seq || '—'})</span></div>
-          </div>
-        </div>`).join('');
       const n = p.order.length;
+      const jobIdsJson = JSON.stringify(p.order.map(j => j.id)).replace(/"/g, '&quot;');
+      const titleTxt = n === 2
+        ? (_lang === 'en' ? 'Combine 2 requests' : 'Sameina 2 beiðnir')
+        : (_lang === 'en' ? `Combine ${n} requests` : `Sameina ${n} beiðnir`);
       const btnTxt = n === 2
-        ? (_lang === 'en' ? '🗺 View & accept both' : '🗺 Skoða og taka báðar')
-        : (_lang === 'en' ? `🗺 View & accept all ${n}` : `🗺 Skoða og taka allar ${n}`);
-      return `
-        <div class="job-card" style="border-left:4px solid #f59e0b;">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.75rem;margin-bottom:0.6rem;">
-            <div>
-              <div style="font-weight:800;font-size:1.05rem;">💡 ${_lang === 'en' ? 'Idea' : 'Hugmynd'} #${i+1}</div>
-              <div style="font-size:0.8rem;color:var(--muted);margin-top:0.1rem;">${vLabel} · ${n} ${_lang === 'en' ? 'stops' : 'stopp'}</div>
-            </div>
-            <div style="background:#ecfdf5;border:1px solid #10b981;color:#065f46;font-weight:800;padding:0.4rem 0.65rem;border-radius:8px;font-size:0.78rem;white-space:nowrap;">${_lang === 'en' ? 'Saves' : 'Sparar'} ${(p.savingsMin || 0).toFixed(0)} ${_lang === 'en' ? 'min' : 'mín'}</div>
+        ? (_lang === 'en' ? '✓ Accept both' : '✓ Taka báðar')
+        : (_lang === 'en' ? `✓ Accept all ${n}` : `✓ Taka allar ${n}`);
+
+      const sep = ljEstimateSeparate(p.order, FURA);
+      const combo = ljEstimateCombined(p.order, FURA);
+      const sepKm = sep ? Math.round(sep.km) : '?';
+      const comboKm = combo ? Math.round(combo.km) : '?';
+
+      const kmPerLeg = [];
+      let prev = FURA;
+      for (const j of p.order) {
+        if (j.lat != null) {
+          kmPerLeg.push(Math.round(haversineKm(prev, { lat: j.lat, lng: j.lng }) * 10) / 10);
+          prev = { lat: j.lat, lng: j.lng };
+        } else {
+          kmPerLeg.push('?');
+        }
+      }
+      kmPerLeg.push(Math.round(haversineKm(prev, FURA) * 10) / 10);
+
+      const timeline = p.order.map((j, idx) => {
+        const detailId = `lj-detail-${i}-${idx}`;
+        return `
+        <div class="lj-tl-step">
+          <div class="lj-tl-dot lj-dot-s">${idx+1}</div>
+          <div class="lj-tl-box" onclick="_ljToggleDetail('${detailId}',this)">
+            <button class="lj-tl-remove" title="Fjarlægja" onclick="event.stopPropagation();_ljRemoveFromPair(${i},${idx})">✕</button>
+            <div class="lj-tl-name">${escapeHtml(j.where || '—')}</div>
+            <div class="lj-tl-meta">${escapeHtml(localizedJobTypeLabel(j))} ${j.company ? '· ' + escapeHtml(j.company) : ''} · #${j.seq || '—'}</div>
+            <div class="lj-tl-km">${kmPerLeg[idx]} km →</div>
           </div>
-          <div style="margin:0.3rem 0 0.6rem;">${stops}</div>
-          <button class="btn btn-rust btn-full" onclick="openSameiningModal('${p.id}')">${btnTxt}</button>
+          <div class="lj-tl-detail" id="${detailId}">${jobCard(j)}</div>
+        </div>`;
+      }).join('');
+
+      const gmapsWaypoints = [FURA, ...p.order.filter(j => j.lat != null), FURA]
+        .map(pt => `${pt.lat},${pt.lng}`).join('/');
+      const gmapsUrl = 'https://www.google.com/maps/dir/' + gmapsWaypoints;
+
+      const mapSvg = _ljBuildMapSvg(p.order, FURA, kmPerLeg);
+
+      return `
+        <div class="lj-card">
+          <div class="lj-head">
+            <div class="lj-head-title">💡 ${titleTxt}</div>
+            <div class="lj-pill">-${p.savingsKm} km</div>
+          </div>
+          <div class="lj-map-area">${mapSvg}</div>
+          <div class="lj-body">
+            <div class="lj-tl">
+              <div class="lj-tl-step">
+                <div class="lj-tl-dot lj-dot-f">F</div>
+                <div class="lj-tl-box">
+                  <div class="lj-tl-name">Fura</div>
+                  <div class="lj-tl-meta">Hafnarfjörður</div>
+                </div>
+              </div>
+              ${timeline}
+              <div class="lj-tl-step">
+                <div class="lj-tl-dot lj-dot-f">F</div>
+                <div class="lj-tl-box">
+                  <div class="lj-tl-name">Fura</div>
+                  <div class="lj-tl-km">${kmPerLeg[kmPerLeg.length - 1]} km →</div>
+                </div>
+              </div>
+            </div>
+            <div class="lj-cmp">
+              <div class="lj-cmp-box lj-cmp-off">
+                <div class="lj-cmp-label">${_lang === 'en' ? 'Without' : 'Án ljósaperu'}</div>
+                <div class="lj-cmp-val">${sepKm} km</div>
+                <div class="lj-cmp-sub">${n} ${_lang === 'en' ? 'separate trips' : 'aðskildar ferðir'}</div>
+              </div>
+              <div class="lj-cmp-box lj-cmp-on">
+                <div class="lj-cmp-label">${_lang === 'en' ? 'With lightbulb' : 'Með ljósaperu'}</div>
+                <div class="lj-cmp-val">${comboKm} km</div>
+                <div class="lj-cmp-sub">1 ${_lang === 'en' ? 'trip' : 'ferð'}</div>
+              </div>
+            </div>
+            <a class="lj-gmaps" href="${gmapsUrl}" target="_blank">${_lang === 'en' ? 'Open in Google Maps ↗' : 'Opna í Google Maps ↗'}</a>
+          </div>
+          <div class="lj-vehicle">
+            <span class="lj-vehicle-label">🚛 ${_lang === 'en' ? 'With container?' : 'Með gám?'}</span>
+            <div class="lj-vehicle-toggle">
+              <button class="lj-vehicle-opt" onclick="event.stopPropagation();_ljSetGam(this,true)">Já</button>
+              <button class="lj-vehicle-opt active" onclick="event.stopPropagation();_ljSetGam(this,false)">Nei</button>
+            </div>
+          </div>
+          <div class="lj-actions">
+            <button class="lj-btn lj-btn-skip" onclick="event.stopPropagation()">✕ ${_lang === 'en' ? 'Skip' : 'Sleppa'}</button>
+            <button class="lj-btn lj-btn-go" onclick="openSameiningModal(${jobIdsJson})">${btnTxt}</button>
+          </div>
         </div>`;
     }).join('');
   }
 
-  // Called from jobCard — returns HTML banner if this job has a sameining partner
+  function _ljToggleDetail(id, boxEl) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const isOpen = el.classList.contains('open');
+    document.querySelectorAll('.lj-tl-detail.open').forEach(d => { d.classList.remove('open'); });
+    document.querySelectorAll('.lj-tl-box.lj-expanded').forEach(b => { b.classList.remove('lj-expanded'); });
+    if (!isOpen) { el.classList.add('open'); boxEl.classList.add('lj-expanded'); }
+  }
+
+  function _ljRemoveFromPair(pairIdx, jobIdx) {
+    const pair = _cachedPairs[pairIdx];
+    if (!pair || pair.order.length <= 2) return;
+    pair.order.splice(jobIdx, 1);
+    renderDriverHugmyndir();
+  }
+
+  let _ljGamChoice = false;
+  function _ljSetGam(btn, val) {
+    _ljGamChoice = val;
+    const toggle = btn.closest('.lj-vehicle-toggle');
+    toggle.querySelectorAll('.lj-vehicle-opt').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const card = btn.closest('.lj-vehicle');
+    if (card) {
+      const label = card.querySelector('.lj-vehicle-label');
+      if (label) {
+        label.style.transition = 'transform 0.15s';
+        label.style.transform = 'scale(1.08)';
+        setTimeout(() => { label.style.transform = ''; }, 150);
+      }
+    }
+  }
+
+  function _ljBuildMapSvg(order, FURA, kmPerLeg) {
+    const pts = [FURA, ...order.filter(j => j.lat != null), FURA];
+    if (pts.length < 3) return '';
+    const lats = pts.map(p => p.lat), lngs = pts.map(p => p.lng);
+    const minLat = Math.min(...lats), maxLat = Math.max(...lats);
+    const minLng = Math.min(...lngs), maxLng = Math.max(...lngs);
+    const padLat = (maxLat - minLat) * 0.25 || 0.01;
+    const padLng = (maxLng - minLng) * 0.25 || 0.01;
+    const W = 340, H = 130, M = 20;
+    function px(lat, lng) {
+      const x = M + ((lng - (minLng - padLng)) / ((maxLng + padLng) - (minLng - padLng))) * (W - 2 * M);
+      const y = M + (1 - ((lat - (minLat - padLat)) / ((maxLat + padLat) - (minLat - padLat)))) * (H - 2 * M);
+      return [Math.round(x), Math.round(y)];
+    }
+    const furaXY = px(FURA.lat, FURA.lng);
+    const stopXYs = order.filter(j => j.lat != null).map(j => px(j.lat, j.lng));
+    const allXY = [furaXY, ...stopXYs, furaXY];
+    const pathD = allXY.map((p, i) => (i === 0 ? 'M' : 'L') + p[0] + ',' + p[1]).join(' ');
+    let markers = `<circle cx="${furaXY[0]}" cy="${furaXY[1]}" r="5" fill="#1a1512"/>`;
+    markers += `<text x="${furaXY[0]}" y="${furaXY[1] - 8}" text-anchor="middle" fill="#1a1512" style="font-size:9px;font-weight:700;">Fura</text>`;
+    stopXYs.forEach((xy, i) => {
+      const j = order.filter(j => j.lat != null)[i];
+      markers += `<circle cx="${xy[0]}" cy="${xy[1]}" r="4" fill="#c4621a"/>`;
+      markers += `<circle cx="${xy[0]}" cy="${xy[1]}" r="7" fill="none" stroke="#c4621a" stroke-width="1" opacity="0.3"/>`;
+      const label = `${i+1}. ${escapeHtml((j.where || '').split(',')[0])}`;
+      markers += `<text x="${xy[0]}" y="${xy[1] - 10}" text-anchor="middle" fill="#78350f" style="font-size:8px;font-weight:700;">${label}</text>`;
+    });
+    for (let i = 0; i < allXY.length - 1; i++) {
+      const mx = Math.round((allXY[i][0] + allXY[i+1][0]) / 2);
+      const my = Math.round((allXY[i][1] + allXY[i+1][1]) / 2);
+      const km = kmPerLeg[i] != null ? kmPerLeg[i] : '';
+      if (km) markers += `<text x="${mx}" y="${my - 4}" text-anchor="middle" fill="#c4621a" style="font-size:7px;font-weight:700;">${km} km</text>`;
+    }
+    return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:100%;"><rect width="${W}" height="${H}" fill="#e9f5eb"/><path d="${pathD}" stroke="#c4621a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>${markers}</svg>`;
+  }
+
   function sameiningBanner(job) {
-    // Only "new" and "all" beiðnir get banners (not already-claimed)
+    if (!_ljosaperanEnabled) return '';
     if (job.status !== 'new' && job.status) return '';
     if (job.driver && job.driver !== 'all') return '';
-    if (!job.sameiningGroupId) return '';
-    const d = getData();
-    const members = (d.jobs || []).filter(j => j.sameiningGroupId === job.sameiningGroupId && j.id !== job.id);
-    if (!members.length) return '';
-    const forMe = (job.sameiningGroupDriver === 'all' || !job.sameiningGroupDriver)
-               || nameMatch(job.sameiningGroupDriver, currentDriverName);
-    if (!forMe) return '';
-    const n = members.length;
+    if (job.lat == null) return '';
+    const pair = _cachedPairs.find(p => p.jobs.some(j => j.id === job.id));
+    if (!pair) return '';
+    const others = pair.jobs.filter(j => j.id !== job.id);
+    const n = others.length;
     const label = n === 1
-      ? (_lang === 'en' ? `Combines with #${members[0].seq || '—'} · ${members[0].where || ''}` : `Passar við #${members[0].seq || '—'} · ${members[0].where || ''}`)
+      ? (_lang === 'en' ? `Combines with #${others[0].seq || '—'} · ${others[0].where || ''}` : `Passar við #${others[0].seq || '—'} · ${others[0].where || ''}`)
       : (_lang === 'en' ? `Combines with ${n} other requests` : `Passar við ${n} aðrar beiðnir`);
-    const savingsMin = job.sameiningGroupSavingsMin || 0;
-    const savingsKm = job.sameiningGroupSavingsKm || 0;
+    const jobIdsJson = JSON.stringify(pair.order.map(j => j.id)).replace(/"/g, '&quot;');
     return `
       <div class="sameining-banner">
         <div class="sameining-banner-text">
           💡 ${escapeHtml(label)}
-          <small>${_lang === 'en' ? 'Saves' : 'Sparar'} ${savingsMin} ${_lang === 'en' ? 'min' : 'mín'} · ${savingsKm} km</small>
+          <small>${_lang === 'en' ? 'Saves' : 'Sparar'} ${pair.savingsKm} km</small>
         </div>
-        <button type="button" class="sameining-banner-btn" onclick="openSameiningModal('${job.sameiningGroupId}')">${_lang === 'en' ? 'View' : 'Skoða'}</button>
+        <button type="button" class="sameining-banner-btn" onclick="openSameiningModal(${jobIdsJson})">${_lang === 'en' ? 'View' : 'Skoða'}</button>
       </div>`;
   }
 
@@ -2524,55 +3723,115 @@
   }
 
   let _sameiningMap = null;
-  // Opens hugmynd modal fyrir heilan hóp (2-4 beiðnir) með sameiningGroupId sem key.
-  window.openSameiningModal = function(groupId) {
+  window.openSameiningModal = function(jobIds) {
     const d = getData();
-    const members = (d.jobs || []).filter(j => j.sameiningGroupId === groupId);
-    if (members.length < 2) { showToast(_lang === 'en' ? 'Group no longer available' : 'Hópur ekki lengur í boði'); return; }
-    const orderIds = members[0].sameiningGroupOrder || members.map(m => m.id);
-    const ordered = orderIds.map(id => members.find(m => m.id === id)).filter(Boolean);
-    const first = ordered[0];
-    const savingsMin = first.sameiningGroupSavingsMin || 0;
-    const savingsKm = first.sameiningGroupSavingsKm || 0;
+    const ordered = jobIds.map(id => (d.jobs || []).find(j => j.id === id)).filter(Boolean);
+    if (ordered.length < 2) { showToast(_lang === 'en' ? 'Group no longer available' : 'Hópur ekki lengur í boði'); return; }
+
+    const FURA = { lat: FURA_BASE.lat, lng: FURA_BASE.lng };
+    const sep = ljEstimateSeparate(ordered, FURA);
+    const combo = ljEstimateCombined(ordered, FURA);
+    const savingsKm = (sep && combo) ? Math.round((sep.km - combo.km) * 10) / 10 : 0;
+    const sepKm = sep ? Math.round(sep.km) : '?';
+    const comboKm = combo ? Math.round(combo.km) : '?';
+
     const n = ordered.length;
     const titleTxt = _lang === 'en' ? `Combine ${n} requests` : `Sameina ${n} beiðnir`;
     const btnTxt = n === 2
       ? (_lang === 'en' ? '✓ Accept both' : '✓ Taka báðar')
       : (_lang === 'en' ? `✓ Accept all ${n}` : `✓ Taka allar ${n}`);
 
+    const kmPerLeg = [];
+    let prev = FURA;
+    for (const j of ordered) {
+      if (j.lat != null) {
+        kmPerLeg.push(Math.round(haversineKm(prev, { lat: j.lat, lng: j.lng }) * 10) / 10);
+        prev = { lat: j.lat, lng: j.lng };
+      } else {
+        kmPerLeg.push('?');
+      }
+    }
+    kmPerLeg.push(Math.round(haversineKm(prev, FURA) * 10) / 10);
+
     const existing = document.getElementById('sameining-modal');
     if (existing) existing.remove();
     const modal = document.createElement('div');
     modal.id = 'sameining-modal';
     modal.className = 'sameining-modal';
+    const jobIdsJson = JSON.stringify(jobIds).replace(/"/g, '&quot;');
+
+    const timeline = ordered.map((j, i) => `
+      <div class="lj-tl-step">
+        <div class="lj-tl-dot lj-dot-s">${i+1}</div>
+        <div class="lj-tl-box">
+          <div class="lj-tl-name">${escapeHtml(j.where || '—')}</div>
+          <div class="lj-tl-meta">${escapeHtml(localizedJobTypeLabel(j))} ${j.company ? '· ' + escapeHtml(j.company) : ''} · #${j.seq || '—'}</div>
+          <div class="lj-tl-km">${kmPerLeg[i]} km →</div>
+        </div>
+      </div>`).join('');
+
     modal.innerHTML = `
       <div class="sameining-modal-box">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
-          <h3 style="margin:0;font-size:1.1rem;">💡 ${titleTxt}</h3>
-          <button type="button" style="background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--muted);" onclick="closeSameiningModal()">×</button>
-        </div>
-        <div style="background:#ecfdf5;border:1px solid #10b981;color:#065f46;font-weight:800;padding:0.5rem 0.75rem;border-radius:8px;font-size:0.85rem;margin-bottom:0.5rem;">
-          ${_lang === 'en' ? 'Saves' : 'Sparar'} ${savingsMin} ${_lang === 'en' ? 'min' : 'mín'} · ${savingsKm} km
-        </div>
-        ${ordered.map((j, i) => `
-          <div style="display:flex;gap:0.5rem;align-items:flex-start;padding:0.5rem 0;border-bottom:1px dashed var(--mid);">
-            <div style="background:var(--rust);color:#fff;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.75rem;flex-shrink:0;">${i+1}</div>
-            <div style="flex:1;min-width:0;">
-              <div style="font-weight:700;">${escapeHtml(j.where || '—')}</div>
-              <div style="font-size:0.78rem;color:var(--muted);">${escapeHtml(localizedJobTypeLabel(j))} ${j.company ? '· '+escapeHtml(j.company) : ''} <span style="opacity:0.6;">(#${j.seq || '—'})</span></div>
+        <div class="lj-card">
+          <div class="lj-head">
+            <div class="lj-head-title">💡 ${titleTxt}</div>
+            <div style="display:flex;align-items:center;gap:0.5rem;">
+              <div class="lj-pill">-${savingsKm} km</div>
+              <button type="button" style="background:none;border:none;font-size:1.3rem;cursor:pointer;color:#78350f;line-height:1;" onclick="closeSameiningModal()">✕</button>
             </div>
           </div>
-        `).join('')}
-        <div class="sameining-modal-map" id="sameining-modal-map"></div>
-        <button class="btn btn-rust btn-full" style="margin-top:0.5rem;" onclick="claimGroup('${groupId}')">${btnTxt}</button>
-        <button class="btn btn-outline btn-full btn-sm" style="margin-top:0.5rem;" onclick="closeSameiningModal()">${_lang === 'en' ? 'Cancel' : 'Hætta við'}</button>
+          <div class="sameining-modal-map" id="sameining-modal-map"></div>
+          <div class="lj-body">
+            <div class="lj-tl">
+              <div class="lj-tl-step">
+                <div class="lj-tl-dot lj-dot-f">F</div>
+                <div class="lj-tl-box">
+                  <div class="lj-tl-name">Fura</div>
+                  <div class="lj-tl-meta">Hafnarfjörður</div>
+                </div>
+              </div>
+              ${timeline}
+              <div class="lj-tl-step">
+                <div class="lj-tl-dot lj-dot-f">F</div>
+                <div class="lj-tl-box">
+                  <div class="lj-tl-name">Fura</div>
+                  <div class="lj-tl-km">${kmPerLeg[kmPerLeg.length - 1]} km →</div>
+                </div>
+              </div>
+            </div>
+            <div class="lj-cmp">
+              <div class="lj-cmp-box lj-cmp-off">
+                <div class="lj-cmp-label">${_lang === 'en' ? 'Without' : 'Án ljósaperu'}</div>
+                <div class="lj-cmp-val">${sepKm} km</div>
+                <div class="lj-cmp-sub">${n} ${_lang === 'en' ? 'separate trips' : 'aðskildar ferðir'}</div>
+              </div>
+              <div class="lj-cmp-box lj-cmp-on">
+                <div class="lj-cmp-label">${_lang === 'en' ? 'With lightbulb' : 'Með ljósaperu'}</div>
+                <div class="lj-cmp-val">${comboKm} km</div>
+                <div class="lj-cmp-sub">1 ${_lang === 'en' ? 'trip' : 'ferð'}</div>
+              </div>
+            </div>
+            ${ordered.some(j => j.lat != null) ? `
+              <a href="https://www.google.com/maps/dir/${[FURA_BASE, ...ordered.filter(j=>j.lat!=null), FURA_BASE].map(p=>`${p.lat},${p.lng}`).join('/')}" target="_blank" rel="noopener" style="display:block;text-align:center;font-size:0.78rem;color:var(--rust);margin:0.3rem 0;">
+                ${_lang === 'en' ? 'Open in Google Maps' : 'Opna í Google Maps'} ↗
+              </a>` : ''}
+          </div>
+          <div class="lj-actions">
+            <button class="lj-btn lj-btn-skip" onclick="closeSameiningModal()">✕ ${_lang === 'en' ? 'Cancel' : 'Hætta við'}</button>
+            <button class="lj-btn lj-btn-go" id="sameining-claim-btn" onclick="claimGroup(${jobIdsJson})">${btnTxt}</button>
+          </div>
+        </div>
       </div>`;
     document.body.appendChild(modal);
     modal.addEventListener('click', e => { if (e.target === modal) closeSameiningModal(); });
-    // Init map
     setTimeout(() => {
       const el = document.getElementById('sameining-modal-map');
       if (!el || !window.L) return;
+      const hasCoords = ordered.some(j => j.lat != null);
+      if (!hasCoords) {
+        el.innerHTML = `<div style="padding:1rem;text-align:center;color:var(--muted);font-size:0.85rem;">${_lang === 'en' ? 'Coordinates missing' : 'Hnit vantar'}</div>`;
+        return;
+      }
       _sameiningMap = L.map(el).setView([DRV_FURA_BASE.lat, DRV_FURA_BASE.lng], 11);
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OSM', maxZoom: 18 }).addTo(_sameiningMap);
       L.circleMarker([DRV_FURA_BASE.lat, DRV_FURA_BASE.lng], { radius: 6, color: '#1a1512', fillColor:'#fff', fillOpacity:1, weight:2 })
@@ -2580,21 +3839,21 @@
       ordered.forEach((j, i) => {
         if (j.lat != null) L.marker([j.lat, j.lng]).bindPopup(`<b>${i+1}.</b> ${escapeHtml(j.where || '')}`).addTo(_sameiningMap);
       });
-      const points = [DRV_FURA_BASE, ...ordered.filter(j => j.lat != null).map(j=>({lat:j.lat,lng:j.lng})), DRV_FURA_BASE];
-      const coords = points.map(p=>`${p.lng},${p.lat}`).join(';');
-      fetch(`https://router.project-osrm.org/route/v1/driving/${coords}?overview=full&geometries=geojson`)
+      const allPts = [{ lat: DRV_FURA_BASE.lat, lng: DRV_FURA_BASE.lng }, ...ordered.filter(j => j.lat != null), { lat: DRV_FURA_BASE.lat, lng: DRV_FURA_BASE.lng }];
+      const coords = allPts.map(p => `${p.lng},${p.lat}`).join(';');
+      fetch(`https://router.project-osrm.org/route/v1/driving/${coords}?overview=full&geometries=geojson&steps=false`)
         .then(r => r.json()).then(d => {
           if (d && d.routes && d.routes[0]) {
             L.geoJSON(d.routes[0].geometry, { style: { color: '#c4621a', weight: 4 } }).addTo(_sameiningMap);
             const latlngs = d.routes[0].geometry.coordinates.map(c => [c[1], c[0]]);
             _sameiningMap.fitBounds(L.latLngBounds(latlngs), { padding: [25, 25] });
           } else {
-            const latlngs = points.map(p => [p.lat, p.lng]);
+            const latlngs = allPts.map(p => [p.lat, p.lng]);
             L.polyline(latlngs, { color: '#c4621a', weight: 3, dashArray: '6,8' }).addTo(_sameiningMap);
             _sameiningMap.fitBounds(L.latLngBounds(latlngs), { padding: [25, 25] });
           }
-        }).catch(()=>{
-          const latlngs = points.map(p => [p.lat, p.lng]);
+        }).catch(() => {
+          const latlngs = allPts.map(p => [p.lat, p.lng]);
           L.polyline(latlngs, { color: '#c4621a', weight: 3, dashArray: '6,8' }).addTo(_sameiningMap);
           _sameiningMap.fitBounds(L.latLngBounds(latlngs), { padding: [25, 25] });
         });
@@ -2606,21 +3865,75 @@
     const m = document.getElementById('sameining-modal');
     if (m) m.remove();
   };
-  // Úthlutar bílstjóra á ALLA beiðnir hóps (2-4 beiðnir).
-  window.claimGroup = async function(groupId) {
-    const d = getData();
-    const members = (d.jobs || []).filter(j => j.sameiningGroupId === groupId);
-    if (!members.length) return;
-    const slug = currentDriverName.toLowerCase().replace(/\s+/g,'_');
-    for (const m of members) {
-      await fsSetJob({ ...m, driver: slug, driverLabel: currentDriverName, status: 'accepted' });
+  // Atomic group claim via Firestore transaction — all-or-nothing.
+  window.claimGroup = async function(jobIds) {
+    if (!Array.isArray(jobIds) || jobIds.length < 2 || jobIds.length > 3) return;
+    if (new Set(jobIds).size !== jobIds.length) return;
+    if (jobIds.some(id => typeof id !== 'string' || !id || id.includes('/'))) return;
+    const user = auth.currentUser;
+    if (!user) { showToast(_lang === 'en' ? 'Not logged in' : 'Ekki innskráð/ur', 'error'); return; }
+    const btn = document.getElementById('sameining-claim-btn');
+    if (btn) { btn.disabled = true; btn.textContent = _lang === 'en' ? 'Claiming...' : 'Tek við...'; }
+    const routeKey = [...jobIds].sort().join('_');
+    rememberClaim(routeKey, jobIds);
+    try {
+      const groupTag = jobIds.join(',');
+      await runTransaction(db, async (tx) => {
+        const bindRef = doc(db, 'driverBindings', user.uid);
+        const bindSnap = await tx.get(bindRef);
+        if (!bindSnap.exists()) throw { code: 'not-approved', message: 'No driver binding' };
+        const bind = bindSnap.data();
+        if (!bind.approvedId) throw { code: 'not-approved', message: 'Missing approvedId' };
+        const approvedRef = doc(db, 'approvedDrivers', bind.approvedId);
+        const approvedSnap = await tx.get(approvedRef);
+        if (!approvedSnap.exists()) throw { code: 'not-approved', message: 'Approved record missing' };
+        const approvedData = approvedSnap.data();
+        if (approvedData.disabled) throw { code: 'not-approved', message: 'Driver disabled' };
+        const driverSlug = (approvedData.name || '').toLowerCase().replace(/\s+/g, '_');
+        const driverLabel = approvedData.name || driverSlug;
+
+        const jobRefs = jobIds.map(id => doc(db, 'jobs', id));
+        const jobSnaps = await Promise.all(jobRefs.map(r => tx.get(r)));
+        const routeStops = [];
+        for (let i = 0; i < jobSnaps.length; i++) {
+          if (!jobSnaps[i].exists()) throw { code: 'not-found', message: `Job ${jobIds[i]} missing` };
+          const d = jobSnaps[i].data();
+          if (d.status !== 'new' || (d.driver && d.driver !== 'all'))
+            throw { code: 'already-taken', message: `Job ${jobIds[i]} already taken` };
+          routeStops.push({ jobId: jobIds[i], where: d.where || '', lat: d.lat || null, lng: d.lng || null, jobType: d.jobType || '' });
+        }
+        const now = new Date().toISOString();
+        for (const ref of jobRefs) {
+          tx.update(ref, {
+            driver: driverSlug, driverLabel: driverLabel,
+            status: 'accepted',
+            ljosaperanGroup: groupTag, ljosaperanAt: now,
+            driverHasGam: _ljGamChoice
+          });
+        }
+        const routeId = [...jobIds].sort().join('_');
+        tx.set(doc(db, `driverBindings/${user.uid}/acceptedRoutes/${routeId}`), {
+          jobIds, routeStops, claimedAt: now, driverName: driverLabel, driverHasGam: _ljGamChoice
+        });
+      });
+      forgetClaim();
+      closeSameiningModal();
+      window.switchTab('vinnsla');
+      showToast(_lang === 'en' ? `✓ You took all ${jobIds.length}` : `✓ Þú tókst við öllum ${jobIds.length}`);
+    } catch (err) {
+      const code = err.code || '';
+      if (code === 'already-taken' || code === 'not-found') {
+        forgetClaim();
+        showToast(_lang === 'en' ? 'One or more requests were already taken' : 'Ein eða fleiri beiðnir voru þegar teknar', 'error');
+      } else if (code === 'not-approved') {
+        forgetClaim();
+        showToast(_lang === 'en' ? 'Your account is not approved' : 'Reikningurinn þinn er ekki samþykktur', 'error');
+      } else {
+        showToast(_lang === 'en' ? 'Connection error — will retry when back online' : 'Tengivilla — reyni aftur þegar nettenging kemst á', 'error');
+      }
+      if (btn) { btn.disabled = false; btn.textContent = _lang === 'en' ? 'Try again' : 'Reyna aftur'; }
     }
-    closeSameiningModal();
-    window.switchTab('vinnsla');
-    const n = members.length;
-    showToast(_lang === 'en' ? `✓ You took all ${n}` : `✓ Þú tókst við öllum ${n}`);
   };
-  // Backward-compat: ef eitthvað gamalt kall notar claimBoth
   window.claimBoth = window.claimGroup;
 </script>
 
@@ -2663,5 +3976,6 @@
     </div>
   </div>
 </div>
+
 </body>
 </html>

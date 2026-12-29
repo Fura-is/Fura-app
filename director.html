@@ -82,6 +82,17 @@
     .container-card.status-heima { border-left-color: var(--green); opacity: 0.85; }
     .container-card.status-utleigu { border-left-color: var(--rust); }
     .container-card.status-unknown { border-left-color: var(--yellow); }
+    /* Drift-flögg: ef gámur/kar er úti í óþarflega langan tíma þá sé director
+       strax þegar hann rúllar yfir listann. Gult (60+ d) = áminning, rautt
+       (180+ d) = alvarleg drift-hætta. Kortið fær þykkari border og flaggið
+       stendur upp úr rétt við hliðina á Úti-pillanum. */
+    .container-card.drift-yellow { border-left-color: #c68a1e; border-left-width: 6px; background: #fdf7e7; }
+    .container-card.drift-red    { border-left-color: var(--red);  border-left-width: 6px; background: #fdecea; }
+    [data-theme="dark"] .container-card.drift-yellow { background: #3a2f1a; }
+    [data-theme="dark"] .container-card.drift-red    { background: #3a2523; }
+    .drift-flag { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.68rem; font-weight: 900; padding: 0.22rem 0.55rem; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.06em; margin-left: 0.4rem; white-space: nowrap; }
+    .drift-flag.drift-yellow { background: #c68a1e; color: #fff; }
+    .drift-flag.drift-red    { background: var(--red); color: #fff; }
     .container-row1 { display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; }
     .container-num { font-size: 1.05rem; font-weight: 900; color: var(--ink); letter-spacing: -0.01em; }
     .container-size-tag { font-size: 0.65rem; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 4px; background: var(--mid); color: var(--ink); text-transform: uppercase; letter-spacing: 0.05em; }
@@ -173,14 +184,18 @@
     .form-group { margin-bottom: 1rem; text-align: left; }
     /* Autocomplete dropdown — reuses recent beiðnir combos */
     .autocomplete-wrap { position: relative; }
-    .autocomplete-dropdown { position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 60; background: var(--white); border: 1.5px solid var(--mid); border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.12); max-height: 320px; overflow-y: auto; }
+    .autocomplete-dropdown { position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 60; background: var(--white); border: 1.5px solid var(--mid); border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.12); max-height: 360px; overflow-y: auto; }
     .ac-option { display: flex; align-items: stretch; padding: 0; border-bottom: 1px solid var(--mid); cursor: pointer; transition: background 0.1s; }
     .ac-option:last-child { border-bottom: none; }
     .ac-option:hover, .ac-option.ac-active { background: var(--warm); }
-    .ac-option-body { flex: 1; padding: 0.6rem 0.75rem; min-width: 0; }
-    .ac-option-title { font-size: 0.95rem; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .ac-option-sub { font-size: 0.78rem; color: var(--muted); margin-top: 0.15rem; line-height: 1.35; }
-    .ac-option-sub span { color: var(--ink); }
+    .ac-option-body { flex: 1; padding: 0.4rem 0.6rem; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.5rem; }
+    .ac-option-company { font-size: 0.88rem; font-weight: 700; color: var(--ink); }
+    .ac-option-company.ac-dupe { font-weight: 500; color: var(--muted); }
+    .ac-option-sep { color: var(--muted); font-size: 0.78rem; }
+    .ac-option-where { font-size: 0.88rem; font-weight: 700; color: var(--rust); }
+    .ac-option-where-empty { color: var(--muted); font-style: italic; font-weight: 500; font-size: 0.78rem; }
+    .ac-option-meta { font-size: 0.76rem; color: var(--muted); }
+    .ac-option-date { font-size: 0.7rem; color: var(--muted); opacity: 0.75; margin-left: auto; }
     .ac-option-x { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; width: 1.75rem; color: var(--muted); font-size: 1rem; opacity: 0.5; border-left: 1px solid var(--mid); transition: all 0.15s; }
     .ac-option-x:hover { opacity: 1; color: var(--red); background: #fee; }
     .ac-empty { padding: 0.75rem; text-align: center; color: var(--muted); font-size: 0.85rem; }
@@ -193,20 +208,26 @@
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
     @media (max-width: 480px) { .form-row { grid-template-columns: 1fr; } }
 
-    .btn { display: inline-block; padding: 0.8rem 1.5rem; border-radius: 6px; font-size: 0.95rem; font-weight: 700; border: none; cursor: pointer; transition: opacity 0.2s, transform 0.15s; text-align: center; }
-    .btn:hover { opacity: 0.88; transform: translateY(-1px); }
-    .btn:active { transform: translateY(0); }
+    .btn { display: inline-block; padding: 0.8rem 1.5rem; border-radius: 6px; font-size: 0.95rem; font-weight: 700; border: none; cursor: pointer; transition: background 0.15s, opacity 0.15s, transform 0.12s, box-shadow 0.15s; text-align: center; }
+    .btn:hover { opacity: 0.92; transform: translateY(-1px); box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+    .btn:active { transform: scale(0.96); opacity: 0.85; box-shadow: none; }
     .btn-rust { background: var(--rust); color: #fff; }
+    .btn-rust:hover { background: #a84f12; }
     .btn-green { background: var(--green); color: #fff; }
+    .btn-green:hover { background: #3d6b44; }
     .btn-ink { background: var(--dark-surface); color: #fff; }
     .btn-red { background: var(--red); color: #fff; }
+    .btn-red:hover { background: #a93226; }
     .btn-outline { background: transparent; border: 1.5px solid var(--mid); color: var(--ink); }
+    .btn-outline:hover { border-color: var(--ink); background: var(--warm); }
     .btn-full { width: 100%; }
     .btn-sm { padding: 0.45rem 0.9rem; font-size: 0.8rem; }
 
     .option-group { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.25rem; }
-    .option-btn { padding: 0.5rem 1rem; border-radius: 6px; border: 1.5px solid var(--mid); background: var(--white); color: var(--ink); font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: all 0.15s; }
-    .option-btn.selected { background: var(--rust); border-color: var(--rust); color: #fff; }
+    .option-btn { padding: 0.5rem 1rem; border-radius: 6px; border: 1.5px solid var(--mid); background: var(--white); color: var(--ink); font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: all 0.12s; }
+    .option-btn:hover { border-color: var(--ink); transform: translateY(-1px); }
+    .option-btn:active { transform: scale(0.95); }
+    .option-btn.selected { background: var(--rust); border-color: var(--rust); color: #fff; box-shadow: 0 1px 4px rgba(196,98,26,0.25); }
     .option-btn.annad-btn { font-size: 0.75rem; padding: 0.35rem 0.75rem; border-color: #e8c84a; color: #7a6200; background: #fef9e0; }
     .option-btn.annad-btn.selected { background: #e8c84a; border-color: #e8c84a; color: #3a2e00; }
     /* Job-type group: 4 cols of gam/kar pairs + Annad on the right spanning both rows */
@@ -233,7 +254,42 @@
     .logout-btn { font-size: 0.75rem; color: rgba(255,255,255,0.4); background: none; border: none; cursor: pointer; padding: 0.3rem 0.6rem; border-radius: 4px; transition: color 0.2s; }
     .logout-btn:hover { color: #fff; }
 
-    main { padding: 1.5rem 1rem 5rem; max-width: 700px; margin: 0 auto; }
+    main { padding: 1.5rem 1rem 5rem; max-width: 1600px; margin: 0 auto; }
+    /* Hvaða paneli (eyðublöð o.s.frv.) halda þéttri miðju-dálki — bara lesta-tölvan
+       breikkar út á breiðum skjám. */
+    .form-card { max-width: 740px; margin-left: auto; margin-right: auto; }
+    /* Heading línur og onboarding-skilaboð innan á breiðum lista vilja líka halda
+       sig þar sem augað leitar — miðja, ekki jaðri. */
+    #tab-jobs > .section-heading, #tab-jobs > .reconcile-banner { max-width: 1600px; }
+    /* Ganga beiðna-listann sem grid — 1 dálkur á síma, 2 á laptop, 3 á stórum
+       skrifstofuskjá. Heading-rows span allar dálka með grid-column: 1 / -1. */
+    #active-jobs-list, #done-jobs-list { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
+    #active-jobs-list .priority-section-heading, #active-jobs-list .normal-section-heading,
+    #done-jobs-list  .priority-section-heading, #done-jobs-list  .normal-section-heading {
+      grid-column: 1 / -1; margin-top: 0.3rem; margin-bottom: 0;
+    }
+    #active-jobs-list .empty-state, #done-jobs-list .empty-state { grid-column: 1 / -1; }
+    @media (min-width: 1100px) {
+      #active-jobs-list, #done-jobs-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1500px) {
+      #active-jobs-list, #done-jobs-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    /* Director getur handstillt dálkafjölda á breiðum skjám. Override kemur innan
+       media query (>=1100px) svo á síma/spjaldtölvu er alltaf 1 dálkur hvað sem
+       geymsla segir — ekki troða 3 kortum í 375px vídd. */
+    @media (min-width: 1100px) {
+      #active-jobs-list.cols-1, #done-jobs-list.cols-1 { grid-template-columns: 1fr; }
+      #active-jobs-list.cols-2, #done-jobs-list.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #active-jobs-list.cols-3, #done-jobs-list.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .cols-toggle { display: none; margin-left: auto; gap: 0.2rem; }
+    @media (min-width: 1100px) { .cols-toggle { display: inline-flex; } }
+    .cols-toggle button { background: transparent; border: 1px solid var(--mid); padding: 0.3rem 0.45rem; cursor: pointer; border-radius: 5px; display: inline-flex; align-items: center; gap: 2px; min-height: 26px; }
+    .cols-toggle button:hover { border-color: var(--rust); }
+    .cols-toggle button.active { background: var(--rust); border-color: var(--rust); }
+    .cols-glyph { display: inline-block; width: 3px; height: 13px; background: var(--muted); border-radius: 1px; }
+    .cols-toggle button.active .cols-glyph { background: #fff; }
 
     .tabs { display: flex; flex-wrap: nowrap; gap: 0.2rem; margin-bottom: 1.5rem; border-bottom: 2px solid var(--mid); position: sticky; top: 56px; background: var(--warm); z-index: 40; padding: 0.65rem 1.25rem 0; margin-left: calc(-50vw + 50%); margin-right: calc(-50vw + 50%); box-shadow: 0 2px 10px rgba(0,0,0,0.05); overflow-x: auto; justify-content: center; -webkit-overflow-scrolling: touch; }
     .tabs::-webkit-scrollbar { display: none; }
@@ -267,13 +323,21 @@
     .idea-empty-icon { font-size: 2.5rem; margin-bottom: 0.5rem; opacity: 0.5; }
     .tab-btn { padding: 0.75rem 1.05rem; font-size: 0.97rem; font-weight: 700; background: none; border: none; cursor: pointer; color: var(--muted); border-bottom: 3px solid transparent; margin-bottom: -2px; transition: all 0.18s ease; white-space: nowrap; border-radius: 7px 7px 0 0; display: inline-flex; align-items: center; gap: 0.4rem; flex-shrink: 0; }
     .tab-btn:hover { color: var(--ink); background: rgba(196, 98, 26, 0.07); }
+    .tab-btn:active { transform: scale(0.96); }
     .tab-btn.active { color: var(--rust); border-bottom-color: var(--rust); border-bottom-width: 4px; background: rgba(196, 98, 26, 0.09); }
     .tab-btn.tab-primary, .tab-btn.tab-secondary { font-size: inherit; font-weight: inherit; padding: inherit; opacity: 1; }
     .tab-btn .badge { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 0.45rem; border-radius: 11px; font-size: 0.72rem; font-weight: 800; background: var(--red); color: #fff; margin-left: 0.1rem; }
     .tab-btn .badge.hidden { display: none; }
     @media (max-width: 760px) {
-      .tab-btn { padding: 0.6rem 0.75rem; font-size: 0.88rem; gap: 0.3rem; }
-      .tab-btn .badge { min-width: 20px; height: 20px; font-size: 0.68rem; }
+      .tab-btn { padding: 0.5rem 0.55rem; font-size: 0.8rem; gap: 0.25rem; }
+      .tab-btn .badge { min-width: 18px; height: 18px; font-size: 0.65rem; padding: 0 0.35rem; }
+    }
+    /* Mjög þröngt (síma-breidd): þétta tabbarinn enn meira svo fleiri flipar
+       sjáist án að þurfa að skrolla hliðarlega. Styttar emoji+text, þétt bil. */
+    @media (max-width: 480px) {
+      .tabs { padding: 0.4rem 0.5rem 0; gap: 0.1rem; }
+      .tab-btn { padding: 0.45rem 0.45rem; font-size: 0.76rem; }
+      .tab-btn .badge { min-width: 16px; height: 16px; font-size: 0.62rem; padding: 0 0.3rem; }
     }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
@@ -282,10 +346,53 @@
     .tab-panel.edit-mode-active .form-card { max-width: 640px; margin: 0 auto; max-height: calc(100vh - 3rem); overflow-y: auto; }
     @media (max-width: 600px) { .tab-panel.edit-mode-active { padding: 0.75rem; } }
 
-    .section-heading { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.75rem; margin-top: 1.5rem; }
+    /* ── Mobile densification ─────────────────────────────────────
+       Þétta kort, form og breakdown-chips á síma, og líma "Virkar
+       beiðnir (N)" heading-ið undir tabbarinn svo samhengi hverfi
+       ekki í löngum lista. */
+    @media (max-width: 760px) {
+      main { padding: 1rem 0.75rem 5rem; }
+      .form-card { padding: 1rem 1rem; margin-bottom: 1rem; }
+      .form-card h3 { margin-bottom: 0.85rem; }
+      .job-card { padding: 0.85rem 0.9rem; margin-bottom: 0.5rem; border-left-width: 5px; }
+      #active-jobs-list, #done-jobs-list { gap: 0.5rem; }
+      .jobtype-breakdown { gap: 0.28rem; margin-top: 0.1rem; margin-bottom: 0.6rem; }
+      .jobtype-chip { font-size: 0.68rem; padding: 0.18rem 0.45rem; border-radius: 5px; }
+      .jobtype-chip .n { font-size: 0.64rem; min-width: 16px; height: 14px; padding: 0 0.25rem; }
+      .section-heading:has(#cols-toggle) {
+        position: sticky;
+        top: 100px;
+        z-index: 30;
+        background: var(--warm);
+        margin: 0 0 0.45rem 0;
+        padding: 0.5rem 0 0.4rem 0;
+      }
+    }
+    @media (max-width: 480px) {
+      main { padding: 0.75rem 0.6rem 5rem; }
+      .form-card { padding: 0.9rem 0.85rem; }
+      .job-card { padding: 0.75rem 0.8rem; }
+      .section-heading:has(#cols-toggle) { top: 94px; }
+    }
+
+    .section-heading { display: flex; align-items: center; gap: 0.6rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.75rem; margin-top: 1.5rem; }
     .section-heading .section-count { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 20px; padding: 0 0.45rem; margin-left: 0.5rem; background: var(--rust); color: #fff; border-radius: 10px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0; }
     .section-heading .section-count:empty { display: none; }
     .section-heading:first-child { margin-top: 0; }
+    /* Niðurbrot á virkum beiðnum eftir tegund — litlir pillar fyrir ofan listann */
+    .jobtype-breakdown { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: -0.3rem; margin-bottom: 0.9rem; }
+    .jobtype-breakdown:empty { display: none; }
+    .jobtype-chip { display: inline-flex; align-items: center; gap: 0.3rem; background: var(--white); border: 1px solid var(--mid); border-radius: 6px; padding: 0.25rem 0.55rem; font-size: 0.72rem; font-weight: 700; color: var(--ink); letter-spacing: 0.02em; cursor: pointer; transition: all 0.12s; -webkit-tap-highlight-color: transparent; }
+    .jobtype-chip:hover { border-color: var(--ink); transform: translateY(-1px); }
+    .jobtype-chip:active { transform: scale(0.93); }
+    .jobtype-chip.active { background: var(--rust); color: #fff; border-color: var(--rust); }
+    .jobtype-chip.active .n { background: #fff; color: var(--rust); }
+    .jobtype-chip .n { background: var(--rust); color: #fff; min-width: 18px; height: 16px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; font-size: 0.68rem; padding: 0 0.3rem; font-weight: 800; }
+    .jobtype-chip.kar .n { background: var(--brown, #78350f); }
+    .jobtype-chip.kar.active .n { background: #fff; color: var(--brown, #78350f); }
+    .dir-filter-dimmed { opacity: 0.4; }
+    .dir-filter-heading { font-size: 0.72rem; font-weight: 800; color: var(--rust); text-transform: uppercase; letter-spacing: 0.05em; padding: 0.4rem 0.2rem 0.2rem; }
+    .dir-filter-heading.rest { color: var(--muted); margin-top: 0.3rem; }
 
     .form-card { background: var(--white); border-radius: 10px; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
     .form-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 1.25rem; }
@@ -321,6 +428,19 @@
     .needs-review-badge { display: block; background: #fef1ee; color: var(--red); font-size: 0.82rem; font-weight: 800; padding: 0.45rem 0.75rem; border-radius: 6px; border: 1.5px solid var(--red); margin-bottom: 0.7rem; text-align: center; letter-spacing: 0.01em; }
     [data-theme="dark"] .needs-review-badge { background: #3a2523; }
     .job-card.needs-review { border-left-color: var(--red); }
+    /* Orphan badge: beiðni í samþykktri stöðu en enginn bílstjóri skráður.
+       Birtist bara á gögnum sem þegar eru brotin — nýjar beiðnir komast ekki
+       í þessa stöðu lengur (sjá doSend reset-logic). */
+    .orphan-badge { display: block; background: #fef1ee; color: var(--red); font-size: 0.82rem; font-weight: 800; padding: 0.55rem 0.75rem; border-radius: 6px; border: 1.5px solid var(--red); margin-bottom: 0.7rem; text-align: center; letter-spacing: 0.01em; line-height: 1.35; }
+    .orphan-badge button { display: inline-block; margin-top: 0.4rem; background: var(--red); color: #fff; border: none; padding: 0.35rem 0.8rem; border-radius: 5px; font-weight: 800; font-size: 0.78rem; cursor: pointer; }
+    .orphan-badge button:hover { background: #a63a1e; }
+    [data-theme="dark"] .orphan-badge { background: #3a2523; }
+    /* Vantar-staðsetningu merki: gult borði efst á beiðnikorti þegar lat/lng
+       eru ekki skráð. */
+    .missing-geo-badge { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; background: #fef7e0; color: #7a5a00; font-size: 0.78rem; font-weight: 700; padding: 0.45rem 0.7rem; border-radius: 6px; border: 1.5px solid #f0c030; margin-bottom: 0.65rem; }
+    .missing-geo-badge button { background: #c68a1e; color: #fff; border: none; padding: 0.3rem 0.65rem; border-radius: 5px; font-weight: 800; font-size: 0.72rem; cursor: pointer; white-space: nowrap; }
+    .missing-geo-badge button:hover { background: #a56e12; }
+    [data-theme="dark"] .missing-geo-badge { background: #3a2f1a; color: #d4b060; border-color: #7a5a00; }
     /* Sub-tabs inside main tabs */
     .sub-tabs { display: flex; gap: 0.5rem; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--mid); }
     .sub-tab-btn { padding: 0.55rem 1rem; font-size: 0.9rem; font-weight: 700; background: none; border: none; cursor: pointer; color: var(--muted); border-radius: 6px 6px 0 0; margin-bottom: -8px; transition: color 0.15s; border-bottom: 3px solid transparent; }
@@ -381,9 +501,22 @@
     .job-row-card { min-width: 0; }
     .job-row-card .job-card { margin-bottom: 0; }
     .job-day-since { font-size: 0.72rem; font-weight: 700; color: var(--rust); letter-spacing: 0.02em; text-transform: uppercase; line-height: 1.25; white-space: nowrap; }
+    /* Þröngir skjáir: dagsetningar-merki á vinstri jaðri er orku-sóandi í 375px
+       víddinni. Fella það í stakkli ofan á kortinu í staðinn, þar sem lesandi
+       byrjar hvort sem er á. Á grid-kortum (2-3 dálka) sem eru innan við 450px
+       hvert (á meðalstórum skjáum í 2-dálka) virkar þetta líka vel. */
     @media (max-width: 700px) {
-      .job-row { grid-template-columns: 50px 1fr; gap: 0.4rem; }
-      .job-day-since { font-size: 0.65rem; }
+      .job-row { grid-template-columns: 1fr; gap: 0.15rem; }
+      .job-row-side { padding-top: 0; text-align: left; padding-left: 0.3rem; }
+      .job-row-side:empty { display: none; }
+      .job-day-since { font-size: 0.68rem; }
+    }
+    /* Innan í grid-kortum (2-3 dálka layout á stórum skjám) er hvert kort oft
+       <500px vítt — sama stíll þar: dagsetningin ofan á. */
+    @media (min-width: 1100px) {
+      #active-jobs-list .job-row, #done-jobs-list .job-row { grid-template-columns: 1fr; gap: 0.15rem; }
+      #active-jobs-list .job-row-side, #done-jobs-list .job-row-side { padding-top: 0; text-align: left; padding-left: 0.3rem; }
+      #active-jobs-list .job-row-side:empty, #done-jobs-list .job-row-side:empty { display: none; }
     }
     .job-card.status-draft    { border-left-color: var(--muted); }
     .job-card.status-new      { border-left-color: var(--red);    box-shadow: 0 1px 6px rgba(192,57,43,0.15); }
@@ -418,6 +551,35 @@
     .director-note-body { font-size: 0.9rem; color: var(--ink); line-height: 1.45; white-space: pre-wrap; }
     [data-theme="dark"] .director-note-box { background: #1f3a55; }
     [data-theme="dark"] .director-note-body { color: #cfe2f5; }
+    /* Sérþarfir auto-fill notification on request form */
+    .cn-autofill-banner {
+      margin-top: 0.5rem; padding: 0.6rem 0.85rem; background: #fef4e5;
+      border: 2px solid var(--yellow); border-radius: 8px;
+      display: flex; align-items: flex-start; gap: 0.5rem;
+      animation: cnPulse 0.6s ease-out;
+    }
+    .cn-autofill-banner .cn-af-label { font-size: 0.72rem; font-weight: 800; color: #8a5a2b; text-transform: uppercase; letter-spacing: 0.06em; }
+    .cn-autofill-banner .cn-af-body { font-size: 0.85rem; color: var(--ink); line-height: 1.4; }
+    [data-theme="dark"] .cn-autofill-banner { background: #4a3a2a; border-color: #b8860b; }
+    [data-theme="dark"] .cn-autofill-banner .cn-af-label { color: #d4a878; }
+    @keyframes cnPulse {
+      0% { transform: scale(0.95); opacity: 0; box-shadow: 0 0 0 0 rgba(245,158,11,0.5); }
+      50% { transform: scale(1.02); box-shadow: 0 0 12px 4px rgba(245,158,11,0.3); }
+      100% { transform: scale(1); opacity: 1; box-shadow: none; }
+    }
+    /* Company-level sérþarfir note (yellow warning) */
+    .company-note-box { margin-top: 0.6rem; padding: 0.55rem 0.85rem; background: #fef4e5; border-left: 3px solid var(--yellow); border-radius: 6px; display: flex; align-items: flex-start; gap: 0.5rem; }
+    .company-note-label { font-size: 0.68rem; font-weight: 800; color: #8a5a2b; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.2rem; }
+    .company-note-body { font-size: 0.9rem; color: var(--ink); line-height: 1.45; }
+    [data-theme="dark"] .company-note-box { background: #4a3a2a; }
+    [data-theme="dark"] .company-note-label { color: #d4a878; }
+    [data-theme="dark"] .company-note-body { color: #e8d8c8; }
+    .cn-card { background: var(--white); border-radius: 8px; padding: 0.65rem 0.85rem; border: 1px solid var(--mid); display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.4rem; }
+    .cn-card-name { font-weight: 700; font-size: 0.9rem; color: var(--ink); }
+    .cn-card-note { font-size: 0.82rem; color: var(--muted); }
+    .cn-card-actions { margin-left: auto; display: flex; gap: 0.3rem; flex-shrink: 0; }
+    .cn-card-actions button { background: none; border: none; cursor: pointer; font-size: 0.85rem; padding: 0.2rem 0.4rem; color: var(--muted); border-radius: 4px; }
+    .cn-card-actions button:hover { background: var(--mid); color: var(--ink); }
     /* Driver-added completion note (rust, prominent) */
     .driver-note-box { margin-top: 0.6rem; padding: 0.55rem 0.85rem; background: #fdf2ec; border-left: 3px solid var(--rust); border-radius: 6px; }
     .driver-note-label { font-size: 0.68rem; font-weight: 800; color: var(--rust); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.2rem; }
@@ -466,9 +628,28 @@
     .driver-tag-onway    { background: #ddeeff; color: var(--blue); }
     .driver-tag-delayed  { background: #f5ede3; color: #5c3310; }
     .driver-tag-done     { background: #eaf4ec; color: var(--green); }
+    /* Greinilegt merki efst á kortinu sem segir hvaða bílstjóri hefur samþykkt
+       (eða er á leið/frestaði/kláraði). Birtist bara þegar driverLabel er alvöru
+       nafn, ekki "Allir bílstjórar". Litur eftir stöðu svo augað grípur strax. */
+    .accepted-by { display: inline-flex; align-items: center; gap: 0.3rem; margin-top: 0.4rem; padding: 0.3rem 0.6rem; border-radius: 6px; font-weight: 800; font-size: 0.82rem; white-space: nowrap; border: 1.5px solid transparent; }
+    .accepted-by.st-accepted { background: #eaf4ec; color: #065f46; border-color: #10b981; }
+    .accepted-by.st-onway    { background: #ddeeff; color: #0c4a6e; border-color: #3b82f6; }
+    .accepted-by.st-delayed  { background: #f5ede3; color: #5c3310; border-color: #c08a3e; }
+    .accepted-by.st-done     { background: #eaf4ec; color: #065f46; border-color: #10b981; opacity: 0.85; }
+    [data-theme="dark"] .accepted-by.st-accepted, [data-theme="dark"] .accepted-by.st-done { background: #2a3a2e; color: #a8d8b5; border-color: #10b981; }
+    [data-theme="dark"] .accepted-by.st-onway    { background: #1f3a55; color: #a0c8e8; border-color: #3b82f6; }
+    [data-theme="dark"] .accepted-by.st-delayed  { background: #4a3a2a; color: #d4a878; border-color: #c08a3e; }
     .job-detail { font-size: 0.875rem; color: var(--muted); margin-bottom: 0.4rem; display: flex; gap: 0.5rem; }
     .job-detail strong { color: var(--ink); min-width: 85px; flex-shrink: 0; }
     .job-divider { border: none; border-top: 1px solid var(--mid); margin: 0.75rem 0; }
+    .dir-contact-line { display: flex; align-items: center; gap: 0.4rem; margin-top: 0.55rem; padding-top: 0.45rem; border-top: 1px solid var(--mid); }
+    .dir-contact-line .dcl-icon { font-size: 0.82rem; color: var(--muted); }
+    .dir-contact-line .dcl-name { font-size: 0.88rem; color: var(--ink); }
+    .dir-contact-line .dcl-phone { font-size: 0.95rem; font-weight: 700; color: var(--rust); text-decoration: none; }
+    .dir-contact-line .dcl-sep { color: var(--mid); font-size: 0.85rem; }
+    .dir-tags-row { display: flex; gap: 0.35rem; margin-top: 0.55rem; flex-wrap: wrap; }
+    .dir-tag { background: var(--warm); padding: 0.25rem 0.65rem; border-radius: 7px; font-size: 0.8rem; font-weight: 600; color: var(--ink); line-height: 1.4; }
+    .dir-tag .dt-lbl { font-size: 0.55rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; display: block; font-weight: 700; }
     .job-actions { display: flex; gap: 0.5rem; margin-top: 0.75rem; flex-wrap: wrap; }
 
     /* REQUEST CARDS */
@@ -607,14 +788,24 @@
       <button class="tab-btn tab-primary" id="utleiga-tab-btn" onclick="switchTab('utleiga', this)">🚛 Gámar</button>
       <button class="tab-btn tab-primary" id="kor-tab-btn" onclick="switchTab('kor', this)">🛢 Kör</button>
       <button class="tab-btn tab-primary" id="fyrirtaeki-tab-btn" onclick="switchTab('fyrirtaeki', this)">🏢 Fyrirtæki</button>
-      <button class="tab-btn tab-primary" id="hugmyndir-tab-btn" onclick="switchTab('hugmyndir', this)" aria-label="Hugmyndir">💡 <span id="hugmyndir-badge" class="badge hidden" style="background:#f59e0b;">0</span></button>
+      <!-- Hugmyndavél fjarlægð úr útliti 2026-12-07 — færist aftur í hönnunarvinnu.
+           Kóðinn fyrir neðan (tab-hugmyndir) + renderHugmyndir() stendur óbreyttur
+           ef við viljum endurvekja. -->
       <button class="tab-btn tab-secondary" onclick="switchTab('geymsla', this)">🗄 Geymsla</button>
       <button class="tab-btn tab-secondary" id="requests-tab-btn" onclick="switchTab('requests', this)">Bílstjórar</button>
     </div>
 
     <!-- JOBS -->
     <div class="tab-panel active" id="tab-jobs">
-      <div class="section-heading">Virkar beiðnir <span id="active-jobs-count" class="section-count"></span></div>
+      <div class="section-heading">
+        Virkar beiðnir <span id="active-jobs-count" class="section-count"></span>
+        <div class="cols-toggle" id="cols-toggle" title="Hversu mörg kort í röð">
+          <button type="button" data-cols="1" onclick="setJobsCols(1)" aria-label="1 í röð"><span class="cols-glyph cols-1"></span></button>
+          <button type="button" data-cols="2" onclick="setJobsCols(2)" aria-label="2 í röð"><span class="cols-glyph cols-2"></span><span class="cols-glyph cols-2"></span></button>
+          <button type="button" data-cols="3" onclick="setJobsCols(3)" aria-label="3 í röð"><span class="cols-glyph cols-3"></span><span class="cols-glyph cols-3"></span><span class="cols-glyph cols-3"></span></button>
+        </div>
+      </div>
+      <div id="active-jobs-breakdown" class="jobtype-breakdown"></div>
       <div id="active-jobs-list"></div>
       <div class="section-heading">Lokið <span id="done-jobs-count" class="section-count"></span></div>
       <div id="done-jobs-list"></div>
@@ -628,7 +819,15 @@
 
         <div class="form-group">
           <label>Dagsetning</label>
-          <input type="date" id="job-date" style="font-size:1.2rem; padding: 1rem 1.1rem; font-weight:700; cursor:pointer;" />
+          <input type="date" id="job-date" style="font-size:1.2rem; padding: 1rem 1.1rem; font-weight:700; cursor:pointer;" onchange="window.renderJobDateQuickPicks && renderJobDateQuickPicks()" />
+          <div id="job-date-quick" style="display:flex; gap:0.4rem; margin-top:0.5rem; flex-wrap:wrap;"></div>
+        </div>
+
+        <div class="form-group priority-toggle-wrap">
+          <label class="priority-toggle">
+            <input type="checkbox" id="job-priority" />
+            <span class="priority-toggle-title">🚨 Merkja sem forgang</span>
+          </label>
         </div>
 
         <div class="form-group">
@@ -686,6 +885,23 @@
           </div>
         </div>
 
+        <div class="form-group" id="job-magn-wrap" style="display:none;">
+          <div id="magn-boxes" style="display:flex; gap:1rem; flex-wrap:wrap;">
+            <div id="magn-box-gam" style="display:none;">
+              <label>Magn gáma</label>
+              <input type="number" id="job-magn-gam" min="1" value="1" style="width: 90px; font-size: 1.3rem; font-weight: 700; text-align: center; padding: 0.7rem 0.5rem;" />
+            </div>
+            <div id="magn-box-kar" style="display:none;">
+              <label>Magn kara</label>
+              <input type="number" id="job-magn-kar" min="1" value="1" style="width: 90px; font-size: 1.3rem; font-weight: 700; text-align: center; padding: 0.7rem 0.5rem;" />
+            </div>
+            <div id="magn-box-annad" style="display:none;">
+              <label>Magn</label>
+              <input type="number" id="job-magn-annad" min="0" value="0" style="width: 90px; font-size: 1.3rem; font-weight: 700; text-align: center; padding: 0.7rem 0.5rem;" />
+            </div>
+          </div>
+        </div>
+
         <div class="form-group">
           <label>Lýsing á efni</label>
           <div class="option-group" id="job-material-group">
@@ -725,16 +941,10 @@
           <div id="no-drivers-msg" style="font-size:0.8rem;color:var(--muted);margin-top:0.5rem;display:none;">Engir samþykktir bílstjórar enn</div>
         </div>
 
+        <div id="cn-autofill-wrap"></div>
         <div class="form-group">
           <label>Athugasemdir (valkvæmt)</label>
           <textarea id="job-notes"></textarea>
-        </div>
-
-        <div class="form-group priority-toggle-wrap">
-          <label class="priority-toggle">
-            <input type="checkbox" id="job-priority" />
-            <span class="priority-toggle-title">🚨 Merkja sem forgang</span>
-          </label>
         </div>
 
         <div class="form-group">
@@ -791,7 +1001,7 @@
       </div>
       <div class="geymsla-filter-chips" role="group" aria-label="Hvað á að leita að">
         <button type="button" class="geymsla-chip active" data-scope="all" onclick="setGeymslaScope('all')">Allt</button>
-        <button type="button" class="geymsla-chip" data-scope="number" onclick="setGeymslaScope('number')">Gámanúmer</button>
+        <button type="button" class="geymsla-chip" data-scope="number" onclick="setGeymslaScope('number')">Gáma/karnúmer</button>
         <button type="button" class="geymsla-chip" data-scope="company" onclick="setGeymslaScope('company')">Fyrirtæki</button>
       </div>
       <div class="geymsla-date-row">
@@ -876,6 +1086,41 @@
 
     <!-- FYRIRTÆKI -->
     <div class="tab-panel" id="tab-fyrirtaeki">
+      <!-- Sérþarfir fyrirtækja -->
+      <div class="form-card" style="margin-bottom:1rem;padding:0;">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:0.65rem 0.85rem;cursor:pointer;" onclick="const b=document.getElementById('cn-body');b.hidden=!b.hidden;this.querySelector('.cn-arrow').textContent=b.hidden?'▸':'▾'">
+          <div style="font-weight:800;font-size:0.9rem;color:var(--ink);"><span class="cn-arrow">▸</span> ⚠ Sérþarfir fyrirtækja <span id="cn-count-badge" style="font-weight:600;font-size:0.78rem;color:var(--muted);"></span></div>
+        </div>
+        <div id="cn-body" hidden style="padding:0 0.85rem 0.65rem;">
+          <div style="display:flex;justify-content:flex-end;margin-bottom:0.4rem;"><button class="btn btn-rust btn-sm" onclick="openCompanyNoteForm()">+ Bæta við</button></div>
+          <div id="company-notes-list"></div>
+        </div>
+      </div>
+      <!-- Add/Edit company note form (hidden by default) -->
+      <div class="modal-overlay" id="cn-modal" style="display:none;" onclick="if(event.target===this)closeCnModal()">
+        <div class="modal-box" style="max-width:400px;">
+          <div class="modal-title" id="cn-modal-title">Bæta við sérþarfir</div>
+          <div class="form-group">
+            <label>Fyrirtæki</label>
+            <div class="autocomplete-wrap">
+              <input type="text" id="cn-company" placeholder="t.d. Norðurál" autocomplete="off" oninput="cnCompanyAc()" onfocus="cnCompanyAc()" />
+              <div class="autocomplete-dropdown" id="cn-company-dd" hidden></div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Staðsetning <span style="font-weight:400;color:var(--muted);font-size:0.78rem;">(tómt = gildir alls staðar)</span></label>
+            <input type="text" id="cn-where" placeholder="t.d. Holtagarðar" autocomplete="off" />
+          </div>
+          <div class="form-group">
+            <label>Athugasemd</label>
+            <textarea id="cn-note" rows="2" placeholder="t.d. Aðeins hreint ál"></textarea>
+          </div>
+          <div class="modal-actions">
+            <button class="btn btn-outline" onclick="closeCnModal()">Hætta við</button>
+            <button class="btn btn-rust" onclick="saveCompanyNote()">Vista</button>
+          </div>
+        </div>
+      </div>
       <div class="utleiga-toolbar">
         <div class="geymsla-search-wrap" style="flex:1;margin:0;">
           <span class="geymsla-search-icon">🔍</span>
@@ -1007,9 +1252,22 @@
   <div class="modal-box" style="max-width:480px;">
     <div class="modal-title" id="kar-modal-title">+ Bæta við kari</div>
     <div class="container-modal-body">
-      <div class="form-group">
-        <label>Karnúmer <small style="color:var(--muted);font-weight:400;">— XX-XXX (t.d. 26-118)</small></label>
-        <input type="text" id="km-id" placeholder="26-118" maxlength="6" inputmode="numeric" style="font-size:1.15rem;font-weight:700;letter-spacing:0.03em;" oninput="karModalFormat(this)" />
+      <div class="form-group" id="km-id-wrap">
+        <label>Karnúmer</label>
+        <input type="text" id="km-id" placeholder="karnúmer" maxlength="6" inputmode="numeric" style="font-size:1.15rem;font-weight:700;letter-spacing:0.03em;" oninput="karModalFormat(this)" />
+        <div style="margin-top:0.5rem;">
+          <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;font-weight:600;color:var(--ink);">
+            <input type="checkbox" id="km-unnumbered" onchange="toggleKmUnnumbered()" style="width:1.1rem;height:1.1rem;cursor:pointer;" />
+            <span>Ómerkt kar <small style="color:var(--muted);font-weight:400;">(ekkert karnúmer)</small></span>
+          </label>
+        </div>
+      </div>
+      <div class="form-group" id="km-unnumbered-badge" style="display:none;">
+        <label>Karnúmer</label>
+        <div style="display:flex;align-items:center;gap:0.6rem;padding:0.7rem 0.9rem;background:var(--rust);color:#fff;border-radius:8px;font-weight:800;font-size:1rem;letter-spacing:0.03em;">
+          <span>✓ ÓMERKT KAR</span>
+          <button type="button" style="margin-left:auto;background:rgba(255,255,255,0.22);border:none;color:#fff;padding:0.3rem 0.75rem;border-radius:6px;font-size:0.78rem;font-weight:700;cursor:pointer;" onclick="toggleKmUnnumbered(true)">Breyta</button>
+        </div>
       </div>
       <div class="form-group">
         <label>Staða</label>
@@ -1134,7 +1392,7 @@
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/11.8.1/firebase-app.js";
-  import { getFirestore, collection, doc, addDoc, setDoc, deleteDoc, onSnapshot, runTransaction, query, where, orderBy, getDocs } from "https://www.gstatic.com/firebasejs/11.8.1/firebase-firestore.js";
+  import { getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteField, deleteDoc, onSnapshot, runTransaction, query, where, orderBy, getDocs } from "https://www.gstatic.com/firebasejs/11.8.1/firebase-firestore.js";
   import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/11.8.1/firebase-auth.js";
 
   const firebaseConfig = {
@@ -1171,7 +1429,7 @@
   }
 
   // ── LOCAL CACHE (kept in sync by onSnapshot) ───────────────────────────────
-  let appData = { jobs: [], driverRequests: [], approvedDrivers: [], containers: [], kars: [] };
+  let appData = { jobs: [], driverRequests: [], approvedDrivers: [], containers: [], kars: [], companyNotes: [] };
   const _dismissedKeys = new Set();
   let _loggedIn = false;
 
@@ -1201,6 +1459,13 @@
       fsWriteAudit({ action: 'beidni_status_change', targetType: 'beidni', targetId: id, beforeStatus: oldJob.status, afterStatus: job.status, company: job.company || '', where: job.where || '', driverLabel: job.driverLabel || '', seq: job.seq || null });
     } else if (!oldJob) {
       fsWriteAudit({ action: 'beidni_created', targetType: 'beidni', targetId: id, afterStatus: job.status, company: job.company || '', where: job.where || '', driverLabel: job.driverLabel || '', seq: job.seq || null });
+    }
+  }
+  async function fsUpdateJob(id, fields) {
+    const oldJob = appData.jobs.find(x => x.id === id);
+    await updateDoc(doc(db,'jobs',id), cleanObj(fields)).catch(fsErr('beiðni'));
+    if (oldJob && fields.status && oldJob.status !== fields.status) {
+      fsWriteAudit({ action: 'beidni_status_change', targetType: 'beidni', targetId: id, beforeStatus: oldJob.status, afterStatus: fields.status, company: (oldJob.company || ''), where: (oldJob.where || ''), driverLabel: (fields.driverLabel || oldJob.driverLabel || ''), seq: oldJob.seq || null });
     }
   }
   async function fsDeleteJob(id) {
@@ -1262,6 +1527,13 @@
   }
   async function fsDeleteDismissedSuggestion(key) {
     await deleteDoc(doc(db,'dismissedSuggestions', key)).catch(() => {});
+  }
+  async function fsSetCompanyNote(cn) {
+    const {id,...d} = cn;
+    await setDoc(doc(db,'companyNotes',id), cleanObj(d)).catch(fsErr('sérþarfir'));
+  }
+  async function fsDeleteCompanyNote(id) {
+    await deleteDoc(doc(db,'companyNotes',id)).catch(fsErr('sérþarfir'));
   }
   // Audit log: every state change on a gám/kar/beiðni writes an entry here.
   // Docs are auto-IDed; 1-year retention enforced client-side (older entries not shown).
@@ -1347,6 +1619,24 @@
     });
   }
 
+  // ── BACKFILL SEQ ────────────────────────────────────────────────────────────
+  // Úthluta seq númer á allar beiðnir sem vantar það (eldri beiðnir eða mislukkuð úthlutun)
+  let _seqBackfillDone = false;
+  async function backfillMissingSeq() {
+    if (_seqBackfillDone) return;
+    _seqBackfillDone = true;
+    const missing = appData.jobs.filter(j => !j.seq && j.status !== 'archived');
+    if (!missing.length) return;
+    console.log('[seq backfill] ' + missing.length + ' beiðnir vantar númer');
+    for (const job of missing) {
+      try {
+        const num = await nextBeidniNumber();
+        await setDoc(doc(db, 'jobs', job.id), { seq: num }, { merge: true });
+        console.log('[seq backfill] #' + num + ' → ' + job.id);
+      } catch (e) { console.error('[seq backfill] failed for ' + job.id, e); }
+    }
+  }
+
   // ── REAL-TIME LISTENERS ────────────────────────────────────────────────────
   // Lífshringurinn er auth-driven (sjá onAuthStateChanged neðar): setupListeners
   // er kallað um leið og director er innskráður, teardown ef hann signar sig út.
@@ -1419,6 +1709,12 @@
       updateKorCount();
       updateReconcileBanner();
     }, onErr('kars')));
+    _activeUnsubs.push(onSnapshot(collection(db,'companyNotes'), snap => {
+      appData.companyNotes = snap.docs.map(d => ({id:d.id,...d.data()}));
+      if (!_loggedIn) return;
+      const active = document.querySelector('.tab-panel.active');
+      if (active && active.id==='tab-fyrirtaeki') renderFyrirtaeki();
+    }, onErr('companyNotes')));
   }
 
   // Auth-driven: setja upp listeners þegar director er innskráður, teardown annars.
@@ -1469,6 +1765,7 @@
     document.getElementById('login-screen').style.display = 'none';
     document.getElementById('app').style.display = 'block';
     document.getElementById('job-date').value = todayISO();
+    if (typeof window.renderJobDateQuickPicks === 'function') window.renderJobDateQuickPicks();
     _loggedIn = true;
     // Each of these is isolated — a failure in one must NOT stop the others.
     // This is critical because a broken helper (e.g. reconciliation) could
@@ -1480,6 +1777,7 @@
     safe('updateKorCount', updateKorCount);
     safe('updateReconcileBanner', updateReconcileBanner);
     safe('pruneOldAuditEntries', pruneOldAuditEntries);
+    setTimeout(() => backfillMissingSeq(), 2000);
   }
   // Firebase Auth-based login. Password er geymt hjá Firebase (hashad), engin
   // hardcoded samanburður í kóðanum lengur.
@@ -1887,6 +2185,116 @@
     if (moreWrap) moreWrap.style.display = 'none';
   };
 
+  // ── SÉRÞARFIR FYRIRTÆKJA ──────────────────────────────────────────────────
+  let _cnEditId = null;
+  function renderCompanyNotes() {
+    const el = document.getElementById('company-notes-list');
+    if (!el) return;
+    const notes = appData.companyNotes || [];
+    const badge = document.getElementById('cn-count-badge');
+    if (badge) badge.textContent = notes.length ? `(${notes.length})` : '';
+    if (notes.length === 0) {
+      el.innerHTML = '<div style="font-size:0.82rem;color:var(--muted);padding:0.3rem 0;">Enginn sérþarfir skráðar enn.</div>';
+      return;
+    }
+    el.innerHTML = notes.map(cn => `<div class="cn-card">
+      <div style="flex:1;min-width:0;">
+        <div class="cn-card-name">${escHtml(cn.company)}${cn.where ? ` <span style="font-weight:500;color:var(--muted);font-size:0.78rem;">— ${escHtml(cn.where)}</span>` : ' <span style="font-weight:500;color:var(--muted);font-size:0.72rem;">(allt)</span>'}</div>
+        <div class="cn-card-note">${escHtml(cn.note)}</div>
+      </div>
+      <div class="cn-card-actions">
+        <button onclick="editCompanyNote('${cn.id}')" title="Breyta">✏️</button>
+        <button onclick="deleteCompanyNote('${cn.id}')" title="Eyða">🗑</button>
+      </div>
+    </div>`).join('');
+  }
+  window.openCompanyNoteForm = function() {
+    _cnEditId = null;
+    document.getElementById('cn-modal-title').textContent = 'Bæta við sérþarfir';
+    document.getElementById('cn-company').value = '';
+    document.getElementById('cn-where').value = '';
+    document.getElementById('cn-note').value = '';
+    document.getElementById('cn-modal').style.display = 'flex';
+  };
+  window.closeCnModal = function() {
+    document.getElementById('cn-modal').style.display = 'none';
+  };
+  window.editCompanyNote = function(id) {
+    const cn = appData.companyNotes.find(x => x.id === id);
+    if (!cn) return;
+    _cnEditId = id;
+    document.getElementById('cn-modal-title').textContent = 'Breyta sérþarfir';
+    document.getElementById('cn-company').value = cn.company;
+    document.getElementById('cn-where').value = cn.where || '';
+    document.getElementById('cn-note').value = cn.note;
+    document.getElementById('cn-modal').style.display = 'flex';
+  };
+  window.saveCompanyNote = async function() {
+    const company = document.getElementById('cn-company').value.trim();
+    const where = document.getElementById('cn-where').value.trim();
+    const note = document.getElementById('cn-note').value.trim();
+    if (!company || !note) { showToast('Fylltu út fyrirtæki og athugasemd'); return; }
+    const id = _cnEditId || ('cn_' + Date.now());
+    await fsSetCompanyNote({ id, company, where, note });
+    closeCnModal();
+    showToast(_cnEditId ? 'Sérþarfir uppfærðar' : 'Sérþarfir vistaðar');
+  };
+  window.deleteCompanyNote = async function(id) {
+    if (!confirm('Eyða sérþarfir?')) return;
+    await fsDeleteCompanyNote(id);
+    showToast('Sérþarfir eyddar');
+  };
+  window.cnCompanyAc = function() {
+    const input = document.getElementById('cn-company');
+    const dd = document.getElementById('cn-company-dd');
+    if (!input || !dd) return;
+    const q = input.value.trim().toLowerCase();
+    const groups = collectCompanyGroups();
+    const names = groups.map(g => g.company);
+    const filtered = q ? names.filter(n => n.toLowerCase().includes(q)) : names;
+    if (filtered.length === 0) { dd.hidden = true; return; }
+    dd.hidden = false;
+    dd.innerHTML = filtered.slice(0, 12).map(name =>
+      `<div class="ac-option" onclick="cnPickCompany('${name.replace(/'/g, "\\'")}')">
+        <div class="ac-option-body"><span class="ac-option-company">${escHtml(name)}</span></div>
+      </div>`
+    ).join('');
+  };
+  window.cnPickCompany = function(name) {
+    document.getElementById('cn-company').value = name;
+    document.getElementById('cn-company-dd').hidden = true;
+  };
+  document.addEventListener('click', (e) => {
+    const dd = document.getElementById('cn-company-dd');
+    if (dd && !dd.hidden && !e.target.closest('#cn-company-dd') && e.target.id !== 'cn-company') dd.hidden = true;
+  });
+
+  function getCompanyNote(companyName, whereName) {
+    if (!companyName) return null;
+    const norm = companyName.trim().toLowerCase();
+    const whereNorm = (whereName || '').trim().toLowerCase();
+    const all = (appData.companyNotes || []).filter(cn => {
+      const cnNorm = cn.company.trim().toLowerCase();
+      return norm === cnNorm || norm.startsWith(cnNorm) || cnNorm.startsWith(norm);
+    });
+    if (!all.length) return null;
+    if (whereNorm) {
+      const locMatch = all.find(cn => {
+        const cnWhere = (cn.where || '').trim().toLowerCase();
+        return cnWhere && (whereNorm.includes(cnWhere) || cnWhere.includes(whereNorm));
+      });
+      if (locMatch) return locMatch;
+    }
+    return all.find(cn => !cn.where || !cn.where.trim()) || null;
+  }
+
+  // Patch renderFyrirtaeki to also render company notes
+  const _origRenderFyrirtaeki = window.renderFyrirtaeki;
+  window.renderFyrirtaeki = function() {
+    renderCompanyNotes();
+    _origRenderFyrirtaeki();
+  };
+
   function updateRequestsBadge() {
     const count = appData.driverRequests.length;
     const btn = document.getElementById('requests-tab-btn');
@@ -1985,6 +2393,14 @@
     else btn.innerHTML = '🛢 Kör';
   }
 
+  // Drift-áhætta út frá fjölda daga sem gámur/kar hefur verið úti. Þröskuldar:
+  // 60 d = gul áminning, 180 d = rautt drift-flagg. Birtist bara fyrir úti-stöðu.
+  function driftInfo(days) {
+    if (days == null || days < 100) return null;
+    if (days >= 200) return { level: 'red', label: days + ' d úti' };
+    return { level: 'yellow', label: days + ' d úti' };
+  }
+
   function sortKars(list) {
     return [...list].sort((a, b) => {
       const aNum = parseFloat(a.id);
@@ -2030,15 +2446,23 @@
     }
 
     const cardClass = isUtleigu ? 'status-utleigu' : 'status-heima';
+    const drift = isUtleigu ? driftInfo(days) : null;
+    const driftCls = drift ? ` drift-${drift.level}` : '';
+    const driftFlag = drift ? `<span class="drift-flag drift-${drift.level}">⚠ ${drift.label}</span>` : '';
+    const numLabel = k.unnumbered
+      ? `<span class="container-num" style="font-size:0.85rem;background:var(--rust);color:#fff;padding:0.3rem 0.6rem;border-radius:6px;letter-spacing:0.03em;">ÓMERKT</span>`
+      : `<span class="container-num">#${escHtml(k.id)}</span>`;
+    const auditId = k.unnumbered ? k._key : k.id;
     return `
-      <div class="container-card ${cardClass}">
+      <div class="container-card ${cardClass}${driftCls}">
         <div class="container-row1">
-          <span class="container-num">#${escHtml(k.id)}</span>
+          ${numLabel}
           ${statusTag}
+          ${driftFlag}
         </div>
         ${row2}
         <div class="container-actions">
-          <button class="btn btn-outline btn-sm" onclick="openAuditLog('kar', '${escHtml(k.id).replace(/'/g, "\\'")}')">📖 Saga</button>
+          <button class="btn btn-outline btn-sm" onclick="openAuditLog('kar', '${escHtml(auditId).replace(/'/g, "\\'")}')">📖 Saga</button>
           <button class="btn btn-outline btn-sm" onclick="editKar('${escHtml(k._key).replace(/'/g, "\\'")}')">Breyta</button>
           <button class="btn btn-red btn-sm" onclick="deleteKar('${escHtml(k._key).replace(/'/g, "\\'")}')">Eyða</button>
         </div>
@@ -2049,7 +2473,8 @@
     const k = appData.kars.find(x => x._key === key);
     if (!k) return;
     const extra = k.status === 'utleigu' ? '\n\nAthuga: karið er skráð í útleigu — eyðing hefur ekki áhrif á beiðnir sem eru þegar tengdar.' : '';
-    if (!confirm(`Eyða kari #${k.id} úr kerfinu?${extra}\n\nÞetta er ekki hægt að afturkalla.`)) return;
+    const label = k.unnumbered ? 'ómerktu kari' : `kari #${k.id}`;
+    if (!confirm(`Eyða ${label} úr kerfinu?${extra}\n\nÞetta er ekki hægt að afturkalla.`)) return;
     await fsDeleteKarByKey(key);
     showToast('Kar fjarlægt');
   };
@@ -2522,13 +2947,17 @@
     }
 
     const cardClass = isUtleigu ? 'status-utleigu' : 'status-heima';
+    const drift = isUtleigu ? driftInfo(days) : null;
+    const driftCls = drift ? ` drift-${drift.level}` : '';
+    const driftFlag = drift ? `<span class="drift-flag drift-${drift.level}">⚠ ${drift.label}</span>` : '';
     return `
-      <div class="container-card ${cardClass}">
+      <div class="container-card ${cardClass}${driftCls}">
         <div class="container-row1">
           <span class="container-num">#${escHtml(c.id)}</span>
           ${sizeTag}
           ${sergerdTag}
           ${statusTag}
+          ${driftFlag}
         </div>
         ${row2}
         <div class="container-actions">
@@ -2568,6 +2997,22 @@
     document.getElementById('cm-utleigu-fields').style.display = 'none';
     document.getElementById('cm-efni-other-wrap').style.display = 'none';
   }
+
+  window._addMissingContainer = async function(numStr, btnEl) {
+    const c = {
+      id: numStr,
+      size: 'litill',
+      status: 'heima',
+      company: '', where: '', efni: '', efniLabel: '', note: '',
+      _key: makeContainerKey(numStr, 'litill'),
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString()
+    };
+    await fsSetContainer(c);
+    showToast(`Gámur #${numStr} bætt við ✓`);
+    const warn = btnEl.closest('.rental-warning');
+    if (warn) warn.style.display = 'none';
+  };
 
   window.openContainerForm = function() {
     _editingContainerId = null;
@@ -2713,7 +3158,8 @@
   window.karModalFormat = function(el) {
     let v = el.value.replace(/\D/g, '');
     if (v.length > 5) v = v.slice(0, 5);
-    if (v.length > 2) v = v.slice(0, 2) + '-' + v.slice(2);
+    // Dash kemur aðeins þegar 5 tölur eru komnar (XX-XXX). 3-stafa kör standa án bandstriks.
+    if (v.length === 5) v = v.slice(0, 2) + '-' + v.slice(2);
     el.value = v;
   };
   window.kmPick = function(groupId, btn, value) {
@@ -2740,7 +3186,27 @@
     document.querySelectorAll('#kar-modal .option-btn').forEach(b => b.classList.remove('selected'));
     document.getElementById('km-utleigu-fields').style.display = 'none';
     document.getElementById('km-efni-other-wrap').style.display = 'none';
+    const unChk = document.getElementById('km-unnumbered');
+    if (unChk) unChk.checked = false;
+    document.getElementById('km-id-wrap').style.display = 'block';
+    document.getElementById('km-unnumbered-badge').style.display = 'none';
   }
+  // Toggle ómerkt-stöðu á kar form. Með explicit=true (frá "Breyta" takkanum í
+  // pillanum) slökkt á án þess að snerta checkbox state fyrst — svo smellurinn
+  // á pillann bakkar ekki aðeins hálfa leið.
+  window.toggleKmUnnumbered = function(forceOff) {
+    const chk = document.getElementById('km-unnumbered');
+    if (!chk) return;
+    if (forceOff === true) chk.checked = false;
+    const on = chk.checked;
+    document.getElementById('km-id-wrap').style.display = on ? 'none' : 'block';
+    document.getElementById('km-unnumbered-badge').style.display = on ? 'block' : 'none';
+    if (on) {
+      // Hreinsa km-id svo það trufli ekki validation
+      const idEl = document.getElementById('km-id');
+      if (idEl) idEl.value = '';
+    }
+  };
   window.openKarForm = function() {
     _editingKarId = null;
     kmResetForm();
@@ -2755,9 +3221,13 @@
     if (!k) return;
     _editingKarId = key;
     kmResetForm();
-    document.getElementById('kar-modal-title').textContent = 'Breyta kari #' + k.id;
-    document.getElementById('km-id').value = k.id || '';
-    document.getElementById('km-id').disabled = true; // number is the key
+    const isUn = !!k.unnumbered;
+    document.getElementById('kar-modal-title').textContent = isUn ? 'Breyta ómerktu kari' : ('Breyta kari #' + k.id);
+    document.getElementById('km-id').value = isUn ? '' : (k.id || '');
+    document.getElementById('km-id').disabled = !isUn; // number is the key (ómerkt má líka breyta ef vill endurmerkja)
+    const unChk = document.getElementById('km-unnumbered');
+    if (unChk) unChk.checked = isUn;
+    toggleKmUnnumbered();
     document.getElementById('km-company').value = k.company || '';
     document.getElementById('km-where').value = k.where || '';
     document.getElementById('km-contact').value = k.contact || '';
@@ -2782,19 +3252,34 @@
     document.getElementById('kar-modal').style.display = 'none';
   };
   window.saveKar = async function() {
+    const isUn = document.getElementById('km-unnumbered')?.checked;
     const id = document.getElementById('km-id').value.trim();
-    if (!id) { showToast('Sláðu inn karnúmer'); return; }
-    if (!/^\d{1,2}-\d{1,3}$/.test(id)) { showToast('Rangt format — á að vera XX-XXX (t.d. 26-118)'); return; }
-    if (!_editingKarId && appData.kars.some(k => k.id === id)) {
-      showToast(`Kar #${id} er þegar til`); return;
+    let keyToUse, idToStore;
+    if (isUn) {
+      // Ómerkt kar — gefa einstakt internal lykil. Ef við erum að breyta
+      // núverandi kari sem var áður ómerkt heldur hann sínum lykli; annars
+      // nýr auðkennir.
+      const existing = _editingKarId && appData.kars.find(x => x._key === _editingKarId);
+      if (existing && existing.unnumbered) keyToUse = existing._key;
+      else keyToUse = 'omerkt-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7);
+      idToStore = '';
+    } else {
+      if (!id) { showToast('Sláðu inn karnúmer eða merktu Ómerkt'); return; }
+      if (!/^(\d{1,2}-\d{1,3}|\d{3})$/.test(id)) { showToast('Rangt format — t.d. 26-118 eða 123'); return; }
+      // Duplicate check — líka ef við erum að umbreyta ómerktu í númerað
+      const other = appData.kars.find(k => k.id === id && k._key !== _editingKarId);
+      if (other) { showToast(`Kar #${id} er þegar til`); return; }
+      keyToUse = id;
+      idToStore = id;
     }
     const status = kmGetSelected('km-status-group') || 'heima';
     const efni = kmGetSelected('km-efni-group') || '';
     const efniLabel = efni === 'annad' ? document.getElementById('km-efni-other').value.trim() : '';
     const now = new Date().toISOString();
     const kar = {
-      _key: id,
-      id,
+      _key: keyToUse,
+      id: idToStore,
+      unnumbered: !!isUn,
       status,
       company: status === 'utleigu' ? document.getElementById('km-company').value.trim() : '',
       where: status === 'utleigu' ? document.getElementById('km-where').value.trim() : '',
@@ -2805,6 +3290,11 @@
       note: document.getElementById('km-note').value.trim(),
       updatedAt: now
     };
+    // Ef við breytum kari úr ómerktu í númerað (eða öfugt) þarf gamla færslan
+    // að hverfa úr Firestore — annars sitja tvö eftir.
+    if (_editingKarId && _editingKarId !== keyToUse) {
+      try { await fsDeleteKarByKey(_editingKarId); } catch(_) {}
+    }
     await fsSetKar(kar);
     showToast(_editingKarId ? 'Kar uppfært ✓' : 'Kar skráð ✓');
     closeKarForm();
@@ -2908,7 +3398,17 @@
 
     let html = '';
     if (warnings.length > 0) {
-      html += warnings.map(w => `<div class="rental-warning">⚠ ${escHtml(w)}</div>`).join('');
+      html += warnings.map(w => {
+        const nfMatch = w.match(/^Gámur #(\d+) er ekki skráður/);
+        if (nfMatch) {
+          const gNum = nfMatch[1];
+          return `<div class="rental-warning">⚠ ${escHtml(w)}<div style="margin-top:0.4rem;display:flex;gap:0.4rem;">
+            <button onclick="_addMissingContainer('${gNum}',this)" onmousedown="this.style.transform='scale(0.95)'" onmouseup="this.style.transform=''" onmouseleave="this.style.transform=''" style="font-size:0.75rem;padding:0.35rem 0.7rem;border-radius:8px;border:none;background:#2f5233;color:#fff;font-weight:700;cursor:pointer;transition:all 0.15s;box-shadow:0 1px 3px rgba(0,0,0,0.15);" onmouseover="this.style.background='#3d6b44'" onmouseout="this.style.background='#2f5233'">+ Bæta við gámi ${gNum}</button>
+            <button onclick="this.closest('.rental-warning').style.display='none'" onmousedown="this.style.transform='scale(0.95)'" onmouseup="this.style.transform=''" onmouseleave="this.style.transform=''" style="font-size:0.75rem;padding:0.35rem 0.7rem;border-radius:8px;border:1.5px solid var(--mid);background:var(--white);color:var(--muted);font-weight:700;cursor:pointer;transition:all 0.15s;" onmouseover="this.style.background='var(--warm)'" onmouseout="this.style.background='var(--white)'">Hunsa</button>
+          </div></div>`;
+        }
+        return `<div class="rental-warning">⚠ ${escHtml(w)}</div>`;
+      }).join('');
     }
     if (summaries.length > 0) {
       const items = summaries.map((s, i) => {
@@ -3620,7 +4120,60 @@
     // Show/hide the "Annað" text input
     const annadNowSelected = group.querySelector('.option-btn.selected[data-value="annad-type"]');
     document.getElementById('job-type-other-wrap').style.display = annadNowSelected ? 'block' : 'none';
+    // Sýna "Magn" reit þegar gám/kar tegund er valin — ekki fyrir Annað eða
+    // engin tegund. Magn skilar sér í titil beiðninnar (t.d. "Losa 3 gáma")
+    // og í duration-áætlun hjá bílstjóra.
+    updateMagnVisibility();
   };
+
+  // Birta rétta magn-reiti eftir því hvaða tegund er valin:
+  //   - gám tegund (ein eða fleiri) → "Magn gáma" reit
+  //   - kar tegund (ein eða fleiri) → "Magn kara" reit
+  //   - báðar valdar (gám+kar) → báðir reitir hlið við hlið
+  //   - Annað eitt sér → "Magn" reit með 0 default (á ekki við nema bílstjóri
+  //     bæti við gám/kari á staðnum með "+ Bæta við aukagámi/aukakari")
+  //   - ekkert valið → allir reitir faldir
+  const KAR_JOB_TYPES_DIR = new Set(['taka-kar','losa-kar','skipta-kari','vantar-kar']);
+  const GAM_JOB_TYPES_DIR = new Set(['sekja','losa','skipta','fara']);
+  function updateMagnVisibility() {
+    const group = document.getElementById('job-type-group');
+    if (!group) return;
+    const selected = [...group.querySelectorAll('.option-btn.selected')]
+      .map(b => b.dataset.value).filter(Boolean);
+    const hasGam = selected.some(v => GAM_JOB_TYPES_DIR.has(v));
+    const hasKar = selected.some(v => KAR_JOB_TYPES_DIR.has(v));
+    const hasAnnad = selected.includes('annad-type');
+    const wrap = document.getElementById('job-magn-wrap');
+    const gamBox = document.getElementById('magn-box-gam');
+    const karBox = document.getElementById('magn-box-kar');
+    const annadBox = document.getElementById('magn-box-annad');
+    if (gamBox)   gamBox.style.display   = hasGam ? 'block' : 'none';
+    if (karBox)   karBox.style.display   = hasKar ? 'block' : 'none';
+    if (annadBox) annadBox.style.display = (hasAnnad && !hasGam && !hasKar) ? 'block' : 'none';
+    if (wrap)     wrap.style.display     = (hasGam || hasKar || hasAnnad) ? 'block' : 'none';
+  }
+  // Byggir titill með magn-fjölda, með réttri íslenskri fallbeygjingu.
+  // "Taka gám" + 3 → "Taka 3 gáma" (þolfall flt), "Skipta kari" + 2 → "Skipta 2 körum" (þgf flt).
+  // Skilar null ef tegund er óþekkt eða annad-type.
+  function labelWithMagn(jobType, magn) {
+    if (!jobType || jobType === 'annad-type') return null;
+    const singles = {
+      sekja: 'Taka gám', losa: 'Losa gám', skipta: 'Skipta gám', fara: 'Vantar gám',
+      'taka-kar': 'Taka kar', 'losa-kar': 'Losa kar', 'skipta-kari': 'Skipta kari', 'vantar-kar': 'Vantar kar'
+    };
+    if (!magn || magn <= 1) return singles[jobType] || null;
+    const plurals = {
+      sekja:         'Taka ' + magn + ' gáma',
+      losa:          'Losa ' + magn + ' gáma',
+      skipta:        'Skipta ' + magn + ' gámum',
+      fara:          'Vantar ' + magn + ' gáma',
+      'taka-kar':    'Taka ' + magn + ' kör',
+      'losa-kar':    'Losa ' + magn + ' kör',
+      'skipta-kari': 'Skipta ' + magn + ' körum',
+      'vantar-kar':  'Vantar ' + magn + ' kör',
+    };
+    return plurals[jobType] || singles[jobType] || null;
+  }
 
   // Multi-toggle for material: allow Járn + Timbur together. "Annað" is exclusive.
   window.selectMaterial = function(btn, value) {
@@ -3724,6 +4277,39 @@
       extraContainersField = extras.filter(x => x.number);
     }
 
+    // Magn — les úr réttum reit eftir tegund. Gám-tegundir nota job-magn-gam,
+    // kar-tegundir nota job-magn-kar, annad-type notar job-magn-annad (default 0).
+    const readMagn = (id, def) => {
+      const el = document.getElementById(id);
+      const n = el ? parseInt(el.value, 10) : NaN;
+      return isFinite(n) && n >= 0 ? n : def;
+    };
+    const magnGam = readMagn('job-magn-gam', 1);
+    const magnKar = readMagn('job-magn-kar', 1);
+    const magnAnnad = readMagn('job-magn-annad', 0);
+    const magnFor = (jt) => {
+      if (!jt) return null;
+      if (KAR_JOB_TYPES_DIR.has(jt)) return magnKar;
+      if (GAM_JOB_TYPES_DIR.has(jt)) return magnGam;
+      if (jt === 'annad-type') return magnAnnad;
+      return 1;
+    };
+    const magn1 = magnFor(jobType);
+    const magn2 = magnFor(jobType2);
+    // Byggja titil með magn-fjölda (fyrsti og annar slottur). labelWithMagn
+    // skilar null fyrir annad-type — þá föllum við aftur á custom labelinn
+    // sem director skrifaði í "Annað" inntaksreitinn.
+    const label1 = (jobType && jobType !== 'annad-type')
+      ? (labelWithMagn(jobType, magn1) || jobTypeLabels[jobType])
+      : jobTypeLabels[jobType];
+    const label2 = jobType2
+      ? ((jobType2 !== 'annad-type')
+          ? (labelWithMagn(jobType2, magn2) || jobTypeLabels[jobType2])
+          : jobTypeLabels[jobType2])
+      : '';
+    // Fyrir eina magn-gildi til að vista (eldri kerfi notar job.magn), notum
+    // fyrsta slot. Ef bæði slot eru til geymum við líka magn2.
+    const effectiveMagn = magn1 != null ? magn1 : 1;
     const out = {
       date: document.getElementById('job-date').value,
       company: document.getElementById('job-company').value.trim(),
@@ -3732,8 +4318,10 @@
       lng: _jobLatLng ? _jobLatLng.lng : null,
       phone: document.getElementById('job-phone').value.trim(),
       contact: document.getElementById('job-contact').value.trim(),
-      jobType, jobTypeLabel: [jobTypeLabels[jobType], jobType2 ? jobTypeLabels[jobType2] : ''].filter(Boolean).join(' + '),
+      jobType, jobTypeLabel: [label1, label2].filter(Boolean).join(' + '),
       jobType2,
+      magn: effectiveMagn,
+      magn2: (magn2 != null ? magn2 : (jobType2 ? 1 : null)),
       material, materialLabel: [materialLabels[material], material2 ? materialLabels[material2] : ''].filter(Boolean).join(' + '),
       material2,
       equipment, equipmentLabel: equipmentLabels[equipment] || '',
@@ -3812,16 +4400,65 @@
     return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
   }
 
+  // Quick-pick date pills undir Dagsetning — svo stjórnandi geti smellt beint á
+  // "Í gær" eða "Fyrir 2 dögum" í stað þess að þurfa að opna native date picker
+  // (sem bregst oft þegar reynt er að slá inn tölur beint — 12 → 13 villan).
+  window.renderJobDateQuickPicks = function() {
+    const container = document.getElementById('job-date-quick');
+    if (!container) return;
+    const dateInput = document.getElementById('job-date');
+    const currentVal = dateInput ? dateInput.value : '';
+    const today = new Date();
+    today.setHours(0,0,0,0);
+    const weekdays = ['sun.','mán.','þri.','mið.','fim.','fös.','lau.'];
+    const picks = [];
+    for (let i = 0; i < 5; i++) {
+      const d = new Date(today);
+      d.setDate(d.getDate() - i);
+      const iso = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+      let label;
+      if (i === 0) label = 'Í dag';
+      else if (i === 1) label = 'Í gær';
+      else label = weekdays[d.getDay()] + ' ' + d.getDate() + '.';
+      picks.push({ iso, label });
+    }
+    // Ef dagsetning er lengra aftur í tímann en 4 dagar, bætum við því sem extra pilli
+    // svo notandi sjái að dagsetningin er valin.
+    if (currentVal && !picks.some(p => p.iso === currentVal)) {
+      const [y,m,day] = currentVal.split('-');
+      picks.push({ iso: currentVal, label: day + '.' + m + '. ' + y });
+    }
+    container.innerHTML = picks.map(p => {
+      const selected = p.iso === currentVal;
+      const style = selected
+        ? 'font-size:0.85rem; padding:0.4rem 0.8rem; background:var(--rust); color:#fff; border-color:var(--rust);'
+        : 'font-size:0.85rem; padding:0.4rem 0.8rem;';
+      return `<button type="button" class="btn btn-outline btn-sm" style="${style}" onclick="window.setJobDate('${p.iso}')">${p.label}</button>`;
+    }).join('');
+  };
+
+  window.setJobDate = function(iso) {
+    const el = document.getElementById('job-date');
+    if (el) el.value = iso;
+    window.renderJobDateQuickPicks();
+  };
+
   function clearForm() {
     ['job-company','job-where','job-phone','job-contact','job-notes','job-type-other','job-material-other','job-equipment-other','edit-gamanumer','edit-gamanumer-settur'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
     if (typeof markJobGeoDirty === 'function') markJobGeoDirty();
     document.getElementById('job-priority').checked = false;
     document.getElementById('job-date').value = todayISO();
+    if (typeof window.renderJobDateQuickPicks === 'function') window.renderJobDateQuickPicks();
     ['job-type-group','job-material-group','job-equipment-group','job-driver-group'].forEach(g =>
       document.querySelectorAll(`#${g} .option-btn`).forEach(b => { b.classList.remove('selected'); b.dataset.value = ''; })
     );
-    ['job-type-other-wrap','job-material-other-wrap','job-equipment-other-wrap','edit-gamanumer-wrap','edit-gamanumer-settur-wrap'].forEach(id => { const el = document.getElementById(id); if (el) el.style.display = 'none'; });
+    ['job-type-other-wrap','job-material-other-wrap','job-equipment-other-wrap','edit-gamanumer-wrap','edit-gamanumer-settur-wrap','job-magn-wrap','magn-box-gam','magn-box-kar','magn-box-annad'].forEach(id => { const el = document.getElementById(id); if (el) el.style.display = 'none'; });
+    const g = document.getElementById('job-magn-gam'); if (g) g.value = '1';
+    const k = document.getElementById('job-magn-kar'); if (k) k.value = '1';
+    const a = document.getElementById('job-magn-annad'); if (a) a.value = '0';
     clearImage();
+    const cnWrap = document.getElementById('cn-autofill-wrap');
+    if (cnWrap) cnWrap.innerHTML = '';
   }
 
   let _editingJobId = null;
@@ -3833,6 +4470,7 @@
     if (!job) return;
     const setVal = (elId, val) => { const el = document.getElementById(elId); if (el) el.value = val || ''; };
     setVal('job-date', job.date); setVal('job-company', job.company);
+    if (typeof window.renderJobDateQuickPicks === 'function') window.renderJobDateQuickPicks();
     setVal('job-where', job.where);
     setVal('job-phone', job.phone); setVal('job-contact', job.contact); setVal('job-notes', job.notes);
     // Restore saved coords if any
@@ -3854,6 +4492,24 @@
     };
     restoreOption('job-type-group', job.jobType, 'job-type-other-wrap', 'job-type-other', job.jobTypeLabel);
     if (job.jobType2) restoreOption('job-type-group', job.jobType2);
+    // Endurheimta magn úr vistaðri beiðni (eldri beiðnir eru án magn-reits → default 1)
+    // Setjum rétta magn-gildið í kassa eftir tegund fyrsta og annars slots.
+    const setMagnFor = (jt, magnVal) => {
+      if (!jt) return;
+      if (KAR_JOB_TYPES_DIR.has(jt)) {
+        const el = document.getElementById('job-magn-kar');
+        if (el) el.value = String(magnVal || 1);
+      } else if (GAM_JOB_TYPES_DIR.has(jt)) {
+        const el = document.getElementById('job-magn-gam');
+        if (el) el.value = String(magnVal || 1);
+      } else if (jt === 'annad-type') {
+        const el = document.getElementById('job-magn-annad');
+        if (el) el.value = String(magnVal != null ? magnVal : 0);
+      }
+    };
+    setMagnFor(job.jobType, job.magn);
+    setMagnFor(job.jobType2, job.magn2);
+    updateMagnVisibility();
     restoreOption('job-material-group', job.material, 'job-material-other-wrap', 'job-material-other', job.materialLabel);
     if (job.material2) restoreOption('job-material-group', job.material2);
     restoreOption('job-equipment-group', job.equipment, 'job-equipment-other-wrap', 'job-equipment-other', job.equipmentLabel);
@@ -3955,16 +4611,23 @@
     return [c.company||'', c.where||'', c.contact||'', c.phone||''].join('|').toLowerCase();
   }
   function acBuildCombos() {
-    const map = new Map(); // key → { company, where, contact, phone, lastUsed }
+    const map = new Map(); // key → { company, where, contact, phone, lat, lng, lastUsed }
     for (const j of appData.jobs) {
       if (!j.company && !j.where && !j.contact && !j.phone) continue;
-      const combo = { company: j.company||'', where: j.where||'', contact: j.contact||'', phone: j.phone||'' };
+      const combo = { company: j.company||'', where: j.where||'', contact: j.contact||'', phone: j.phone||'', lat: j.lat ?? null, lng: j.lng ?? null };
       const key = acCombosKey(combo);
       if (_dismissedKeys.has(key)) continue;
       const existing = map.get(key);
       const ts = j.createdAt || j.date || '';
       if (!existing || (ts > existing.lastUsed)) {
-        map.set(key, { ...combo, key, lastUsed: ts });
+        // Haltu í hnit úr eldri færslu ef nýjasta útgáfa staðarins vantar þau
+        const bestLat = combo.lat != null ? combo.lat : (existing ? existing.lat : null);
+        const bestLng = combo.lng != null ? combo.lng : (existing ? existing.lng : null);
+        map.set(key, { ...combo, lat: bestLat, lng: bestLng, key, lastUsed: ts });
+      } else if (combo.lat != null && combo.lng != null && existing.lat == null) {
+        // Nýrri færsla kom með hnit — færa þau yfir á núverandi combo
+        existing.lat = combo.lat;
+        existing.lng = combo.lng;
       }
     }
     return Array.from(map.values()).sort((a,b) => (b.lastUsed||'').localeCompare(a.lastUsed||''));
@@ -3996,16 +4659,46 @@
       return;
     }
     dropdown.hidden = false;
+    // Ein lína á hverri tillögu: fyrirtæki · staðsetning · tengiliður · sími · dagsetning.
+    // Staðsetning er feitletruð í rust-lit svo augað grípur strax hvað aðgreinir
+    // margar tillögur sem deila sama fyrirtæki. Fyrirtækis-nafnið er mýkt ef
+    // sama fyrirtæki kom í fyrri röð, svo endurtekningin dregur ekki athygli.
+    let prevCompanyLc = '';
     dropdown.innerHTML = combos.map((c, i) => {
-      const parts = [c.where, c.contact, c.phone].filter(Boolean);
-      const sub = parts.length ? parts.map(p => `<span>${acEsc(p)}</span>`).join(' · ') : '';
-      const title = c.company ? acEsc(c.company) : (c.where || c.contact || c.phone || '(án nafns)');
-      const date = c.lastUsed ? `<div class="ac-option-sub" style="margin-top:0.2rem;opacity:0.7;">Notað síðast ${acFmtDate(c.lastUsed)}</div>` : '';
+      const company = c.company ? acEsc(c.company) : '';
+      const where = c.where ? acEsc(c.where) : '';
+      const hasCompany = !!company;
+      const companyLc = (c.company || '').trim().toLowerCase();
+      const isDupe = hasCompany && companyLc && companyLc === prevCompanyLc;
+      prevCompanyLc = companyLc;
+      const companyHtml = hasCompany
+        ? `<span class="ac-option-company${isDupe ? ' ac-dupe' : ''}">${company}</span>`
+        : '';
+      const whereHtml = where
+        ? `<span class="ac-option-where">${where}</span>`
+        : (hasCompany ? `<span class="ac-option-where-empty">(engin staðsetning)</span>` : '');
+      // Falla aftur á where/contact/phone sem titill ef fyrirtæki vantar
+      const fallbackTitle = !hasCompany
+        ? `<span class="ac-option-company">${where || acEsc(c.contact || '') || acEsc(c.phone || '') || '(án nafns)'}</span>`
+        : '';
+      const metaParts = [];
+      if (c.contact) metaParts.push(acEsc(c.contact));
+      if (c.phone)   metaParts.push(acEsc(c.phone));
+      const metaHtml = metaParts.length
+        ? `<span class="ac-option-meta">${metaParts.join(' · ')}</span>`
+        : '';
+      const sep = `<span class="ac-option-sep">·</span>`;
+      const dateHtml = c.lastUsed ? `<span class="ac-option-date">${acFmtDate(c.lastUsed)}</span>` : '';
+      // Raða saman með · milli reita sem eru til, forðast tóm "·"
+      const pieces = [];
+      if (companyHtml) pieces.push(companyHtml);
+      else if (fallbackTitle) pieces.push(fallbackTitle);
+      if (hasCompany && whereHtml) pieces.push(sep + whereHtml);
+      if (metaHtml) pieces.push(sep + metaHtml);
       return `<div class="ac-option" data-i="${i}" data-key="${acEsc(c.key)}">
         <div class="ac-option-body">
-          <div class="ac-option-title">${title}</div>
-          ${sub ? `<div class="ac-option-sub">${sub}</div>` : ''}
-          ${date}
+          ${pieces.join('')}
+          ${dateHtml}
         </div>
         <div class="ac-option-x" title="Fjarlægja úr tillögum" data-dismiss="${acEsc(c.key)}">×</div>
       </div>`;
@@ -4029,8 +4722,38 @@
     document.getElementById('job-where').value = combo.where || '';
     document.getElementById('job-contact').value = combo.contact || '';
     document.getElementById('job-phone').value = combo.phone || '';
+    // Endurnýta hnit úr fyrri beiðni fyrir þennan stað — svo director þurfi
+    // ekki að smella á "Finna á korti" aftur fyrir fyrirtæki/heimilisfang sem
+    // þegar hefur verið staðsett.
+    if (combo.lat != null && combo.lng != null) {
+      setJobGeoStatus(combo.lat, combo.lng, combo.where);
+    }
     // Close all dropdowns
     document.querySelectorAll('.autocomplete-dropdown').forEach(acHide);
+    // Sérþarfir auto-fill
+    showCnAutofill(combo.company, combo.where);
+  }
+  function showCnAutofill(company, where) {
+    const wrap = document.getElementById('cn-autofill-wrap');
+    if (!wrap) return;
+    const cn = getCompanyNote(company, where);
+    if (!cn) { wrap.innerHTML = ''; return; }
+    const notes = document.getElementById('job-notes');
+    const prefix = '⚠ Sérþarfir: ';
+    if (notes && !notes.value.includes(cn.note)) {
+      notes.value = notes.value ? notes.value + '\n' + prefix + cn.note : prefix + cn.note;
+      notes.style.transition = 'box-shadow 0.3s';
+      notes.style.boxShadow = '0 0 8px 2px rgba(245,158,11,0.5)';
+      setTimeout(() => { notes.style.boxShadow = ''; }, 1500);
+    }
+    const locLabel = cn.where ? ' — ' + escHtml(cn.where) : '';
+    wrap.innerHTML = `<div class="cn-autofill-banner">
+      <div style="flex-shrink:0;font-size:1.1rem;">⚠️</div>
+      <div>
+        <div class="cn-af-label">Sérþarfir${locLabel}</div>
+        <div class="cn-af-body">${escHtml(cn.note)}</div>
+      </div>
+    </div>`;
   }
   function acWireInput(input) {
     if (input.dataset.acWired) return;
@@ -4091,6 +4814,8 @@
   window.createJob = function() {
     const data = collectFormData();
     if (!validate(data)) return;
+    // Ef maps staðsetningu vantar birtist gult merki á kortinu seinna —
+    // enginn confirm popup, svo director getur sent strax.
     // If director just filled a combo that was previously dismissed, un-dismiss
     // so future autocomplete surfaces it again
     const key = acCombosKey(data);
@@ -4175,16 +4900,52 @@
     const isEdit = !!_editingJobId;
     const id = _editingJobId || Date.now().toString();
     const existing = isEdit ? getData().jobs.find(j => j.id === id) : null;
-    const status = isEdit ? (existing?.status || _editingJobStatus || 'new') : 'new';
+    let status = isEdit ? (existing?.status || _editingJobStatus || 'new') : 'new';
+
+    // Invariant: beiðni í stöðu accepted/onway/delayed á alltaf að hafa alvöru
+    // bílstjóra á bakvið sig. Ef director skiptir bílstjóra (eða færir í "Senda
+    // á alla") á samþykktri beiðni, fer hún aftur í 'new' svo nýr bílstjóri
+    // þurfi að samþykkja. Kemur í veg fyrir "orphan" beiðnir sem birtust áður
+    // (status=accepted en enginn bílstjóri sér þær). done/archived/draft eru
+    // undanskildar — þar breytir þetta engu.
+    const ACTIVE_WITH_DRIVER = ['accepted','onway','delayed'];
+    if (isEdit && existing && ACTIVE_WITH_DRIVER.includes(existing.status) && data.driver !== existing.driver) {
+      const oldDriverTxt = existing.driverLabel || existing.driver || '—';
+      const newDriverTxt = data.driver === 'all' ? 'Allir bílstjórar' : (data.driverLabel || data.driver || '—');
+      const ok = confirm(
+        `Þú ert að skipta um bílstjóra á beiðni sem er þegar í stöðu "${existing.status === 'accepted' ? 'Samþykkt' : existing.status === 'onway' ? 'Á leiðinni' : 'Frestað'}".\n\n` +
+        `Fyrir: ${oldDriverTxt}\n` +
+        `Eftir: ${newDriverTxt}\n\n` +
+        `Beiðnin fer aftur í "Bíður svars" svo nýr bílstjóri þurfi að samþykkja. Halda áfram?`
+      );
+      if (!ok) {
+        // Ekki vista — opna formið aftur með óbreyttu
+        editJob(id);
+        return;
+      }
+      status = 'new';
+    }
+
     // When editing: merge new form fields onto existing job so things like
     // containerNumber, archivedAt, completionNote, delay info stay intact
     let job = isEdit && existing
       ? { ...existing, ...data, id, status, createdAt: existing.createdAt || new Date().toISOString() }
       : { id, ...data, status, createdAt: new Date().toISOString() };
 
-    // Assign a permanent beiðni number to brand-new beiðnir (kept on edits)
-    if (!isEdit && !job.seq) {
-      try { job.seq = await nextBeidniNumber(); } catch (e) { console.error('Seq failed', e); }
+    // Ef við reset-uðum í 'new' (sjá að ofan), hreinsa delay-gögn og
+    // claimedFromOpen flag svo nýi driverinn byrji með hreint borð.
+    if (isEdit && existing && status === 'new' && ACTIVE_WITH_DRIVER.includes(existing.status)) {
+      delete job.delayNote;
+      delete job.delayImage;
+      delete job.claimedFromOpen;
+    }
+
+    // Assign a permanent beiðni number — retry up to 3× so it never silently fails
+    if (!job.seq) {
+      for (let _try = 0; _try < 3 && !job.seq; _try++) {
+        try { job.seq = await nextBeidniNumber(); } catch (e) { console.error('Seq attempt ' + (_try+1) + ' failed', e); }
+      }
+      if (!job.seq) { showToast('⚠ Ekki tókst að úthluta númer á beiðni'); }
     }
 
     // If editing a Lokid gám job and rental-relevant fields changed,
@@ -4247,23 +5008,42 @@
     </div>`;
   }
 
+  function jobMatchesFilter(j, filter) {
+    return j.jobType === filter || j.jobType2 === filter;
+  }
+  function wrapJobRowDimmed(j) {
+    return `<div class="dir-filter-dimmed">${wrapJobRow(j)}</div>`;
+  }
   function renderJobsList() {
     const d = getData();
     const byNewest = (a, b) => (b.createdAt || '').localeCompare(a.createdAt || '');
     const active = d.jobs.filter(j => ['new','accepted','onway','delayed'].includes(j.status)).sort(byNewest);
     const done = d.jobs.filter(j => j.status === 'done').sort(byNewest);
-    // Priority beiðnir alltaf efst — sérstakur hluti með áberandi heiti
-    const priorityActive = active.filter(j => j.priority);
-    const normalActive = active.filter(j => !j.priority);
     let activeHtml = '';
-    if (priorityActive.length > 0) {
-      activeHtml += `<div class="priority-section-heading">🚨 Forgangur <span class="count">${priorityActive.length}</span></div>`;
-      activeHtml += priorityActive.map(wrapJobRow).join('');
-      if (normalActive.length > 0) {
-        activeHtml += `<div class="normal-section-heading">Aðrar beiðnir</div>`;
+    if (_dirJobFilter !== 'all') {
+      const labels = { sekja:'Taka gám', losa:'Losa gám', skipta:'Skipta gám', fara:'Vantar gám', 'taka-kar':'Taka kar', 'losa-kar':'Losa kar', 'skipta-kari':'Skipta kari', 'vantar-kar':'Vantar kar', 'annad-type':'Annað' };
+      const matched = active.filter(j => jobMatchesFilter(j, _dirJobFilter));
+      const rest = active.filter(j => !jobMatchesFilter(j, _dirJobFilter));
+      if (matched.length > 0) {
+        activeHtml += `<div class="dir-filter-heading">${labels[_dirJobFilter] || _dirJobFilter} — ${matched.length}</div>`;
+        activeHtml += matched.map(wrapJobRow).join('');
       }
+      if (rest.length > 0) {
+        activeHtml += `<div class="dir-filter-heading rest">Annað — ${rest.length}</div>`;
+        activeHtml += rest.map(wrapJobRowDimmed).join('');
+      }
+    } else {
+      const priorityActive = active.filter(j => j.priority);
+      const normalActive = active.filter(j => !j.priority);
+      if (priorityActive.length > 0) {
+        activeHtml += `<div class="priority-section-heading">🚨 Forgangur <span class="count">${priorityActive.length}</span></div>`;
+        activeHtml += priorityActive.map(wrapJobRow).join('');
+        if (normalActive.length > 0) {
+          activeHtml += `<div class="normal-section-heading">Aðrar beiðnir</div>`;
+        }
+      }
+      activeHtml += normalActive.map(wrapJobRow).join('');
     }
-    activeHtml += normalActive.map(wrapJobRow).join('');
     if (active.length === 0) activeHtml = '<div class="empty-state"><div class="icon">📋</div>Engar virkar beiðnir</div>';
     document.getElementById('active-jobs-list').innerHTML = activeHtml;
     document.getElementById('done-jobs-list').innerHTML = done.length ? done.map(wrapJobRow).join('') : '<div class="empty-state" style="padding:1rem 0;">Engar loknar beiðnir</div>';
@@ -4271,7 +5051,67 @@
     if (acEl) acEl.textContent = active.length ? String(active.length) : '';
     const doEl = document.getElementById('done-jobs-count');
     if (doEl) doEl.textContent = done.length ? String(done.length) : '';
+    renderActiveBreakdown(active);
+    applyJobsCols();
     updatePriorityBadge();
+  }
+
+  // Dálkafjöldi á beiðnar-listanum — stjórnandi smellir á 1/2/3 pillana í horninu
+  // á "Virkar beiðnir" heading. Valið er geymt í localStorage svo það helst
+  // milli session-a. Default (ekkert vistað) → responsive breakpoints taka við.
+  function applyJobsCols() {
+    let n = Number(localStorage.getItem('dirJobsCols') || '0');
+    if (![1, 2, 3].includes(n)) n = 0;
+    const lists = [document.getElementById('active-jobs-list'), document.getElementById('done-jobs-list')];
+    lists.forEach(el => {
+      if (!el) return;
+      el.classList.remove('cols-1', 'cols-2', 'cols-3');
+      if (n) el.classList.add('cols-' + n);
+    });
+    document.querySelectorAll('#cols-toggle button').forEach(b => {
+      b.classList.toggle('active', Number(b.dataset.cols) === n);
+    });
+  }
+  window.setJobsCols = function(n) {
+    // Smellur á þegar-valdan pilla → afvirkjar og fer aftur í responsive
+    const current = Number(localStorage.getItem('dirJobsCols') || '0');
+    if (current === n) localStorage.removeItem('dirJobsCols');
+    else localStorage.setItem('dirJobsCols', String(n));
+    applyJobsCols();
+  };
+
+  // Birta hversu margar virkar beiðnir eru af hverri tegund (Taka gám, Losa gám o.s.frv.)
+  // Hvert jobType og jobType2 (ef til) telur sjálfstætt — mixed beiðni telur í
+  // báðum tegundum.
+  let _dirJobFilter = 'all';
+  window.setDirJobFilter = function(jt) {
+    _dirJobFilter = _dirJobFilter === jt ? 'all' : jt;
+    renderJobsList();
+    const list = document.getElementById('active-jobs-list');
+    if (list) list.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  function renderActiveBreakdown(active) {
+    const el = document.getElementById('active-jobs-breakdown');
+    if (!el) return;
+    if (!active.length) { el.innerHTML = ''; return; }
+    const counts = {};
+    for (const j of active) {
+      for (const jt of [j.jobType, j.jobType2]) {
+        if (!jt) continue;
+        counts[jt] = (counts[jt] || 0) + 1;
+      }
+    }
+    const labels = { sekja:'Taka gám', losa:'Losa gám', skipta:'Skipta gám', fara:'Vantar gám', 'taka-kar':'Taka kar', 'losa-kar':'Losa kar', 'skipta-kari':'Skipta kari', 'vantar-kar':'Vantar kar', 'annad-type':'Annað' };
+    const order = ['sekja','losa','skipta','fara','taka-kar','losa-kar','skipta-kari','vantar-kar','annad-type'];
+    const chips = order
+      .filter(k => counts[k])
+      .map(k => {
+        const isKar = k.endsWith('-kar') || k.endsWith('-kari');
+        const isActive = _dirJobFilter === k;
+        return `<span class="jobtype-chip${isKar ? ' kar' : ''}${isActive ? ' active' : ''}" onclick="setDirJobFilter('${k}')">${labels[k] || k}<span class="n">${counts[k]}</span></span>`;
+      })
+      .join('');
+    el.innerHTML = chips;
   }
 
   function updatePriorityBadge() {
@@ -4326,29 +5166,45 @@
     const needsReviewMsg = isKarJob
       ? '⚠ Vantar karnúmer — passaðu að kar sé rétt skráð'
       : '⚠ Vantar gámanúmer — passaðu að gámur sé rétt skráður';
+    // Orphan detection: beiðni í samþykktri stöðu en enginn alvöru bílstjóri.
+    // Þetta gerist bara á gögnum sem þegar eru brotin — nýjar beiðnir komast
+    // ekki í þessa stöðu lengur (doSend reset-logic).
+    const orphanActive = ['accepted','onway','delayed'].includes(job.status)
+      && (!job.driverLabel || job.driverLabel === 'Allir bílstjórar' || job.driverLabel === 'All drivers' || job.driver === 'all' || !job.driver);
+    // Vantar maps staðsetningu: beiðnin er virk en engin lat/lng.
+    const missingGeo = (job.lat == null || job.lng == null)
+      && !['done','archived','draft'].includes(job.status);
     return `
-      <div class="job-card status-${job.status}${job.priority ? ' priority' : ''}${needsReview ? ' needs-review' : ''}">
+      <div class="job-card status-${job.status}${job.priority ? ' priority' : ''}${needsReview ? ' needs-review' : ''}${orphanActive ? ' needs-review' : ''}">
         ${job.priority ? `<div class="priority-badge">🚨 Forgangur</div>` : ''}
         ${needsReview ? `<div class="needs-review-badge">${needsReviewMsg}</div>` : ''}
+        ${orphanActive ? `<div class="orphan-badge">⚠ Enginn bílstjóri skráður — beiðnin er í stöðu "${statusLabel[job.status]}" en engum bílstjóra úthlutað. Engum bílstjóra birtist þessi beiðni.<br/><button type="button" onclick="resetOrphanToNew('${job.id}')">Setja aftur í bið</button></div>` : ''}
+        ${missingGeo ? `<div class="missing-geo-badge"><span>📍 Vantar maps staðsetningu</span><button type="button" onclick="openGeoOnlyFix('${job.id}')">Laga</button></div>` : ''}
         <div class="job-header">
           <div>
-            <div class="job-title">${job.jobType === 'annad-type' ? `<span class="annad-tag">${job.jobTypeLabel}</span>` : (job.jobTypeLabel || ({ sekja: 'Taka gám', losa: 'Losa gám', skipta: 'Skipta gám', fara: 'Vantar gám', 'taka-kar': 'Taka kar', 'losa-kar': 'Losa kar', 'skipta-kari': 'Skipta kari', 'vantar-kar': 'Vantar kar' }[job.jobType]) || '—')}</div>
+            <div style="display:flex;align-items:baseline;gap:0.3rem;flex-wrap:wrap;">
+              <span class="job-title" style="font-size:1rem;font-weight:800;">${job.jobType === 'annad-type' ? `<span class="annad-tag">${job.jobTypeLabel}</span>` : (job.jobTypeLabel || ({ sekja: 'Taka gám', losa: 'Losa gám', skipta: 'Skipta gám', fara: 'Vantar gám', 'taka-kar': 'Taka kar', 'losa-kar': 'Losa kar', 'skipta-kari': 'Skipta kari', 'vantar-kar': 'Vantar kar' }[job.jobType]) || '—')}</span>
+              ${job.company ? `<span style="color:var(--mid);font-size:0.85rem;">·</span><span style="font-size:1rem;font-weight:800;color:#555;">${escHtml(job.company)}</span>` : ''}
+            </div>
             ${futureDayLabel(job.date) ? `<div class="job-date-future">${futureDayLabel(job.date)}</div>` : ''}
+            <div style="display:flex;align-items:center;gap:0.5rem;margin-top:0.3rem;">
+              <span style="font-size:0.9rem;font-weight:600;color:var(--ink);">${(job.where || '—').replace(/,\s*\d{3}\s+\w.*$/, '')}</span>
+              ${job.where ? `<button class="copy-btn" onclick="openInMaps(${job.lat != null ? job.lat : 'null'}, ${job.lng != null ? job.lng : 'null'}, '${(job.where || '').replace(/'/g, "\\'")}')">📍 Opna í kortum</button>` : ''}
+            </div>
             <div class="job-dates">
               <div class="job-date-line"><span class="job-date-label">Sent út</span> ${fmtDateTime(job.createdAt)}</div>
               ${job.status === 'done' && job.completedAt ? `<div class="job-date-line"><span class="job-date-label job-date-done">Klárað</span> ${fmtDateTime(job.completedAt)}</div>` : ''}
             </div>
           </div>
-          <div style="text-align:right;flex-shrink:0;">${job.seq ? `<div class="beidni-num">#${job.seq}</div>` : ''}<span class="status-badge ${statusBadge[job.status]}">${statusLabel[job.status]}</span></div>
+          <div style="text-align:right;flex-shrink:0;">${job.seq ? `<div class="beidni-num">#${job.seq}</div>` : ''}<span class="status-badge ${statusBadge[job.status]}">${statusLabel[job.status]}</span>${(() => {
+            const isRealDriver = job.driverLabel && job.driverLabel !== 'Allir bílstjórar' && job.driverLabel !== 'All drivers' && job.driverLabel !== '—';
+            if (!isRealDriver) return '';
+            if (!['accepted','onway','delayed','done'].includes(job.status)) return '';
+            return `<div class="accepted-by st-${job.status}">👤 ${escHtml(job.driverLabel)}</div>`;
+          })()}</div>
         </div>
-        <hr class="job-divider"/>
-        <div class="job-detail"><strong>Fyrirtæki:</strong> ${job.company || '—'}</div>
-        <div class="job-detail"><strong>Staðsetning:</strong> ${job.where || '—'}</div>
-        ${job.phone ? `<div class="job-detail"><strong>Sími:</strong> ${job.phone}</div>` : ''}
-        ${job.contact ? `<div class="job-detail"><strong>Tengill:</strong> ${job.contact}</div>` : ''}
-        <hr class="job-divider"/>
-        <div class="job-detail"><strong>Efni:</strong> ${job.material === 'annad' ? `<span class="annad-tag">${job.materialLabel}</span>` : (job.materialLabel || '—')}</div>
-        <div class="job-detail"><strong>Tækjaþörf:</strong> ${job.equipment === 'annad-equip' ? `<span class="annad-tag">${job.equipmentLabel}</span>` : (job.equipmentLabel || '—')}</div>
+        ${(job.contact || job.phone) ? `<div class="dir-contact-line"><span class="dcl-icon">👤</span>${job.contact ? `<span class="dcl-name">${escHtml(job.contact)}</span>` : ''}${job.contact && job.phone ? '<span class="dcl-sep">·</span>' : ''}${job.phone ? `<a class="dcl-phone" href="tel:${job.phone}">${job.phone}</a>` : ''}</div>` : ''}
+        ${(job.materialLabel || job.equipmentLabel) ? `<div class="dir-tags-row">${job.materialLabel ? `<div class="dir-tag"><span class="dt-lbl">Efni</span>${job.material === 'annad' ? `<span class="annad-tag">${escHtml(job.materialLabel)}</span>` : escHtml(job.materialLabel)}</div>` : ''}${job.equipmentLabel ? `<div class="dir-tag"><span class="dt-lbl">Tækjaþörf</span>${job.equipment === 'annad-equip' ? `<span class="annad-tag">${escHtml(job.equipmentLabel)}</span>` : escHtml(job.equipmentLabel)}</div>` : ''}</div>` : ''}
         <hr class="job-divider"/>
         <div class="job-detail" style="align-items:center;">
           <strong>Bílstjóri:</strong>
@@ -4358,6 +5214,7 @@
           </div>
         </div>
         ${job.notes ? `<div class="director-note-box"><div class="director-note-label">📝 Athugasemd frá stjórnanda</div><div class="director-note-body">${escHtml(job.notes)}</div></div>` : ''}
+        ${(() => { const cn = getCompanyNote(job.company, job.where); return cn ? `<div class="company-note-box"><div style="flex-shrink:0;">⚠️</div><div><div class="company-note-label">Sérþarfir${cn.where ? ' — ' + escHtml(cn.where) : ''}</div><div class="company-note-body">${escHtml(cn.note)}</div></div></div>` : ''; })()}
         ${(() => {
           const k = ['taka-kar','losa-kar','skipta-kari','vantar-kar'].includes(job.jobType);
           const unitShort = k ? 'Kar' : 'Gám';
@@ -4365,11 +5222,11 @@
           // Kar-numbers legitimately contain a dash (XX-XXX); look in kars collection
           const isDirty = (n) => {
             if (!n || n === 'Nei') return false;
-            if (k) return !/^\d{1,2}-\d{1,3}$/.test(n) && !appData.kars.some(x => x.id === n);
+            if (k) return !/^(\d{1,2}-\d{1,3}|\d{3})$/.test(n) && !appData.kars.some(x => x.id === n);
             return !/^\d+$/.test(n) && !appData.containers.some(c => c.id === n);
           };
           const dirtyMsg = k
-            ? `⚠ Rangt karnúmer — á að vera XX-XXX (t.d. 26-118)`
+            ? `⚠ Rangt karnúmer — t.d. 26-118 eða 123`
             : `⚠ Inniheldur texta — ekki tengt raunverulegum gám`;
           const numBox = (label, num, dirty) => `<div class="gam-num-box${dirty ? ' gam-num-warn' : ''}">
             <div class="gam-num-label">${label}</div>
@@ -5190,11 +6047,20 @@
   window.resumeDelayedJob = async function(id) {
     const job = appData.jobs.find(j => j.id === id);
     if (!job || job.status !== 'delayed') return;
-    const updated = { ...job, status: 'accepted' };
-    delete updated.delayNote;
-    delete updated.delayImage;
-    await fsSetJob(updated);
+    await fsUpdateJob(job.id, { status: 'accepted', delayNote: deleteField(), delayImage: deleteField() });
     showToast('▶ Verkefni sett af stað');
+  };
+
+  // Lagar "orphan" beiðnir — gamlar gögn með status=accepted/onway/delayed
+  // en engum alvöru bílstjóra. Færir aftur í 'new' + 'Allir bílstjórar' svo
+  // bílstjórar sjái hana aftur í opna pottinum. Nýjar beiðnir komast ekki í
+  // þessa stöðu lengur (doSend reset-logic).
+  window.resetOrphanToNew = async function(id) {
+    const job = appData.jobs.find(j => j.id === id);
+    if (!job) return;
+    if (!confirm('Setja beiðnina aftur í "Bíður svars" og opna fyrir alla bílstjóra? Þú ert líka velkomin að breyta henni fyrst til að velja ákveðinn bílstjóra.')) return;
+    await fsUpdateJob(job.id, { status: 'new', driver: 'all', driverLabel: 'Allir bílstjórar', delayNote: deleteField(), delayImage: deleteField(), claimedFromOpen: deleteField() });
+    showToast('↺ Beiðnin er aftur opin fyrir alla bílstjóra');
   };
 
   window.deleteJob = async function(id) {
@@ -5512,7 +6378,7 @@
     const d = getData();
     const job = d.jobs.find(j => j.id === id);
     if (!job) return;
-    await fsSetJob({ ...job, status: 'archived', archivedAt: new Date().toISOString() });
+    await fsUpdateJob(job.id, { status: 'archived', archivedAt: new Date().toISOString() });
     showToast('Beiðni færð í geymslu');
   };
 
@@ -6441,18 +7307,267 @@
     const s = document.getElementById('job-geo-status');
     if (s) { s.textContent = '📍 Hnit vistuð · ' + (label || `${lat.toFixed(4)}, ${lng.toFixed(4)}`); s.classList.add('have-coords'); }
   }
+  // Nokkrir algengir fallbeygingar á íslenskum borgum — Nominatim hunsar
+  // íslenska beygingu, svo við umskrifum í nefnifall áður en við sendum.
+  // Director skrifar "Dalsmári 13 kópavogi" (náttúrulegt tungumál), en OSM
+  // vill "Dalsmári 13 Kópavogur".
+  const IS_CITY_CASE_MAP = {
+    'kópavogi':       'Kópavogur',
+    'hafnarfirði':    'Hafnarfjörður',
+    'reykjavík':      'Reykjavík',
+    'reykjavíkur':    'Reykjavík',
+    'mosfellsbæ':     'Mosfellsbær',
+    'mosfellsbær':    'Mosfellsbær',
+    'akranesi':       'Akranes',
+    'selfossi':       'Selfoss',
+    'keflavík':       'Keflavík',
+    'garðabæ':        'Garðabær',
+    'seltjarnarnesi': 'Seltjarnarnes',
+    'þorlákshöfn':    'Þorlákshöfn',
+    'ísafirði':       'Ísafjörður',
+    'akureyri':       'Akureyri',
+    'vogum':          'Vogar',
+  };
+  // Býr til afbrigði af leitarstreng — splittar á dashi/kommu til að prófa
+  // hvern hluta sér og leiðréttir beygð borgarheiti. Nominatim skilar oft 0
+  // fyrir samsetta strengi eins og "Hellnahraun — Íshella 1" en hvor hluti
+  // einn og sér virkar. Þetta gefur director tillögur í stað þess að þurfa
+  // að giska á nýja orðalag.
+  function geoQueryVariants(original) {
+    const out = new Set();
+    const add = s => { const t = String(s || '').trim(); if (t) out.add(t); };
+    add(original);
+    // 1. Umskrifa beygð borgarheiti
+    let normalized = String(original);
+    for (const [bad, good] of Object.entries(IS_CITY_CASE_MAP)) {
+      normalized = normalized.replace(new RegExp('\\b' + bad + '\\b', 'gi'), good);
+    }
+    add(normalized);
+    // 2. Splitta á — / – / - og prófa hvern part sér (ekki fyrsta orðið
+    //    sem er oft POI-nafn — það er líklega í fallback OSM-fyrirtæki leit).
+    //    Prófum líka með borgar-normalization á hverri hlið.
+    const parts = normalized.split(/\s*[—–-]\s*/).map(s => s.trim()).filter(Boolean);
+    if (parts.length > 1) {
+      for (const p of parts) add(p);
+    }
+    return Array.from(out);
+  }
+
   window.findLocationOnMap = async function() {
     const q = (document.getElementById('job-where').value || '').trim();
-    if (!q) { showToast('Skrifaðu heimilisfang fyrst'); return; }
-    const url = `https://nominatim.openstreetmap.org/search?format=json&limit=6&countrycodes=is&addressdetails=1&q=${encodeURIComponent(q)}`;
+    const company = (document.getElementById('job-company').value || '').trim();
+    if (!q && !company) { showToast('Skrifaðu heimilisfang eða fyrirtæki fyrst'); return; }
+    showGeoLoadingModal(q || company);
     try {
-      const resp = await fetch(url);
-      const results = await resp.json();
-      if (!results || !results.length) { showToast('Engin niðurstaða fannst — reyndu skýrara heimilisfang'); return; }
-      showGeoResultsModal(results);
+      // Aðal leit — því sem er í Staðsetning reitnum
+      let primary = [];
+      if (q) {
+        const url = `https://nominatim.openstreetmap.org/search?format=json&limit=6&countrycodes=is&addressdetails=1&q=${encodeURIComponent(q)}`;
+        const resp = await fetch(url);
+        primary = (await resp.json()) || [];
+      }
+      if (primary.length) { showGeoResultsModal(primary); return; }
+      // Aðalleit skilaði 0 → prufum sjálfkrafa afbrigði af textanum (dashi
+      // splittað, beygð borgarheiti leiðrétt). Þetta leysir algengustu tilvik
+      // þar sem director skrifar skýrt en kerfið þekkir ekki orðalag.
+      const variants = q ? geoQueryVariants(q).filter(v => v !== q) : [];
+      let variantHits = [];
+      let variantSource = '';
+      for (const v of variants) {
+        try {
+          const url = `https://nominatim.openstreetmap.org/search?format=json&limit=4&countrycodes=is&addressdetails=1&q=${encodeURIComponent(v)}`;
+          const r = await fetch(url);
+          const d = (await r.json()) || [];
+          if (d.length) { variantHits = d; variantSource = v; break; }
+        } catch (_) {}
+      }
+      // Bakvörn (fyrirtæki + fyrri beiðnir) — alltaf, þannig að director hafi
+      // fleiri valkosti ef variant-leitin fann líka eitthvað.
+      await showGeoFallbackModal(q, company, variantHits, variantSource);
     } catch (e) {
+      closeGeoResults();
       showToast('Villa við að ná í hnit: ' + e.message);
     }
+  };
+
+  // Sameiginlegur loading modal — notaður bæði við aðal-leit og bakvörn.
+  function showGeoLoadingModal(label) {
+    const existing = document.getElementById('geo-results-modal');
+    if (existing) existing.remove();
+    const modal = document.createElement('div');
+    modal.id = 'geo-results-modal';
+    modal.className = 'geo-results-modal';
+    modal.innerHTML = `
+      <div class="geo-results-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
+          <h3 style="margin:0;font-size:1.05rem;">Leita að staðsetningu</h3>
+          <button type="button" style="background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--muted);" onclick="closeGeoResults()">×</button>
+        </div>
+        <div style="padding:1.5rem 1rem;text-align:center;color:var(--muted);font-size:0.9rem;">
+          ⏳ Bíddu augnablik${label ? ' — leita að "' + escHtml(label) + '"...' : '...'}
+        </div>
+      </div>`;
+    document.body.appendChild(modal);
+    modal.addEventListener('click', e => { if (e.target === modal) closeGeoResults(); });
+  }
+
+  // Fuzzy leit í fyrri beiðnum — finnur alla staði sem hafa verið skráðir fyrir
+  // þetta fyrirtæki (eða substring af nafninu), með deduplication á lat/lng.
+  function findPriorPlacesForCompany(company) {
+    if (!company) return [];
+    const clc = company.trim().toLowerCase();
+    const seen = new Set();
+    const out = [];
+    for (const j of appData.jobs) {
+      if (j.lat == null || j.lng == null) continue;
+      const jc = (j.company || '').trim().toLowerCase();
+      if (!jc) continue;
+      if (!jc.includes(clc) && !clc.includes(jc)) continue;
+      const key = `${j.lat.toFixed(4)}|${j.lng.toFixed(4)}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push({ company: j.company, where: j.where, lat: j.lat, lng: j.lng, seq: j.seq, createdAt: j.createdAt || j.date || '' });
+    }
+    out.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+    return out.slice(0, 8);
+  }
+
+  async function showGeoFallbackModal(q, company, variantHits, variantSource) {
+    variantHits = variantHits || [];
+    variantSource = variantSource || '';
+    // Birta "Bíddu augnablik" strax svo director sjái að kerfið er að vinna
+    // og hafi tíma til að skipta um rammi (við erum að gera 2 vefbeiðnir).
+    const existing = document.getElementById('geo-results-modal');
+    if (existing) existing.remove();
+    const modal = document.createElement('div');
+    modal.id = 'geo-results-modal';
+    modal.className = 'geo-results-modal';
+    const headerHtml = `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
+        <h3 style="margin:0;font-size:1.05rem;">Fann ekki heimilisfangið</h3>
+        <button type="button" style="background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--muted);" onclick="closeGeoResults()">×</button>
+      </div>`;
+    modal.innerHTML = `
+      <div class="geo-results-box">
+        ${headerHtml}
+        <div style="padding:1.5rem 1rem;text-align:center;color:var(--muted);font-size:0.9rem;">
+          ⏳ Bíddu augnablik — leita að staðsetningu${company ? ' fyrir ' + escHtml(company) : ''}...
+        </div>
+      </div>`;
+    document.body.appendChild(modal);
+    modal.addEventListener('click', e => { if (e.target === modal) closeGeoResults(); });
+
+    // Keyrir báðar leitirnar samhliða
+    const companyPromise = company
+      ? fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=4&countrycodes=is&addressdetails=1&q=${encodeURIComponent(company)}`)
+          .then(r => r.json()).catch(() => [])
+      : Promise.resolve([]);
+    const priorHits = findPriorPlacesForCompany(company);
+    const companyHits = (await companyPromise) || [];
+
+    // Velja efst 2 tillögur. Röð eftir áreiðanleika:
+    //   1) variant-hits (OSM fann textann án smá-breytingar — t.d. án dashi
+    //      eða með leiðréttu borgarheiti). Mjög áreiðanlegt því director
+    //      skrifaði nánast rétt.
+    //   2) fyrri beiðnir fyrir sama fyrirtæki (director staðfesti áður).
+    //   3) OSM fyrirtækja-leit (finnur oft höfuðstöðvar).
+    const suggestions = [];
+    for (const r of variantHits) {
+      if (suggestions.length >= 2) break;
+      suggestions.push({ kind: 'variant', data: r, source: variantSource });
+    }
+    for (const p of priorHits) {
+      if (suggestions.length >= 2) break;
+      suggestions.push({ kind: 'prior', data: p });
+    }
+    if (suggestions.length < 2 && companyHits.length) {
+      const cap = [], other = [];
+      companyHits.forEach(r => {
+        const pc = (r.address && r.address.postcode) || '';
+        (isCapitalAreaPostcode(pc) ? cap : other).push(r);
+      });
+      for (const r of [...cap, ...other]) {
+        if (suggestions.length >= 2) break;
+        suggestions.push({ kind: 'osm', data: r });
+      }
+    }
+
+    if (!suggestions.length) {
+      modal.querySelector('.geo-results-box').innerHTML = `
+        ${headerHtml}
+        <div style="padding:1rem;color:var(--muted);font-size:0.9rem;">
+          Engar tillögur fundust — hvorki á OSM né í fyrri beiðnum. Þú þarft að fletta upp höfuðstöðvum fyrirtækisins (t.d. á Google eða heimasíðu þess) og skrifa rétt heimilisfang.
+        </div>`;
+      return;
+    }
+
+    window._geoSuggestions = suggestions;
+    const introLine = q
+      ? `Fann ekki "${escHtml(q)}". Hér eru tvær tillögur — athugaðu hvaðan hver er fundin og vegaðu hvort þú þurfir frekar að leita á höfuðstöðvum (Google eða heimasíðu).`
+      : `Hér eru tvær tillögur fyrir "${escHtml(company)}" — athugaðu hvaðan hver er fundin.`;
+
+    const renderSuggestion = (s, idx) => {
+      if (s.kind === 'prior') {
+        const p = s.data;
+        const dateStr = p.createdAt ? p.createdAt.slice(0, 10).split('-').reverse().join('.') : '';
+        const seqStr = p.seq ? '#' + p.seq : '';
+        const srcParts = ['Úr fyrri beiðni', seqStr, dateStr ? 'frá ' + dateStr : ''].filter(Boolean).join(' ');
+        return `<div class="geo-result-item" style="padding:0.85rem 0.95rem;background:#f8f4ec;margin-bottom:0.5rem;" onclick="pickGeoSuggestion(${idx})">
+          <div style="font-weight:800;font-size:1rem;">🗂 ${escHtml(p.where || '(ekkert heimilisfang)')}</div>
+          <div style="font-size:0.72rem;color:var(--rust);margin-top:0.35rem;font-weight:700;">📜 ${escHtml(srcParts)}</div>
+        </div>`;
+      } else if (s.kind === 'variant') {
+        const r = s.data;
+        const nice = formatGeoResult(r);
+        const pc = (r.address && r.address.postcode) || '';
+        const isCap = isCapitalAreaPostcode(pc);
+        const warnTxt = isCap ? '' : ' (utan höfuðborgarsvæðis)';
+        return `<div class="geo-result-item" style="padding:0.85rem 0.95rem;background:#eef5ee;margin-bottom:0.5rem;" onclick="pickGeoSuggestion(${idx})">
+          <div style="font-weight:800;font-size:1rem;">${escHtml(nice)}</div>
+          <div style="font-size:0.72rem;color:#065f46;margin-top:0.35rem;font-weight:700;">🔎 Fundið við að prófa "${escHtml(s.source)}"${warnTxt}</div>
+        </div>`;
+      } else {
+        const r = s.data;
+        const nice = formatGeoResult(r);
+        const pc = (r.address && r.address.postcode) || '';
+        const isCap = isCapitalAreaPostcode(pc);
+        const warnTxt = isCap ? '' : ' (utan höfuðborgarsvæðis)';
+        return `<div class="geo-result-item" style="padding:0.85rem 0.95rem;margin-bottom:0.5rem;" onclick="pickGeoSuggestion(${idx})">
+          <div style="font-weight:800;font-size:1rem;">${escHtml(nice)}</div>
+          <div style="font-size:0.72rem;color:var(--muted);margin-top:0.35rem;font-weight:700;">🌐 Fundið á OSM við leit á fyrirtæki "${escHtml(company)}"${warnTxt}</div>
+        </div>`;
+      }
+    };
+
+    modal.querySelector('.geo-results-box').innerHTML = `
+      ${headerHtml}
+      <div style="font-size:0.78rem;color:var(--muted);margin-bottom:0.75rem;line-height:1.4;">${introLine}</div>
+      ${suggestions.map((s, idx) => renderSuggestion(s, idx)).join('')}`;
+  }
+
+  // Þegar director velur eina af 2 tillögunum í bakvarnar-modalnum
+  window.pickGeoSuggestion = function(idx) {
+    const s = (window._geoSuggestions || [])[idx];
+    if (!s) return;
+    if (s.kind === 'variant') {
+      const r = s.data;
+      const nice = formatGeoResult(r);
+      document.getElementById('job-where').value = nice;
+      setJobGeoStatus(parseFloat(r.lat), parseFloat(r.lon), nice);
+      closeGeoResults();
+      return;
+    }
+    if (s.kind === 'prior') {
+      const p = s.data;
+      document.getElementById('job-where').value = p.where || '';
+      setJobGeoStatus(p.lat, p.lng, p.where);
+    } else {
+      const r = s.data;
+      const nice = formatGeoResult(r);
+      document.getElementById('job-where').value = nice;
+      setJobGeoStatus(parseFloat(r.lat), parseFloat(r.lon), nice);
+    }
+    closeGeoResults();
   };
   // Byggja heimilisfang úr structured Nominatim svari svo götuheiti + húsnúmer
   // + bær/póstnúmer séu alltaf með (þegar OSM á þau). Fyrri útgáfa klippti
@@ -6475,12 +7590,53 @@
     if (!a.postcode && !a.city && !a.town && !a.village) warns.push('Vantar póstnr/bæ');
     return warns;
   }
+  // Höfuðborgarsvæðið = Reykjavík, Seltjarnarnes, Kópavogur, Garðabær,
+  // Hafnarfjörður, Mosfellsbær, Kjósarhreppur. Flestar Fura beiðnir eru þar,
+  // svo þær eiga að vera í forgangi í leitarniðurstöðum. Niðurstöður úr öðrum
+  // bæjum (Seyðisfjörður, Ólafsfjörður o.s.frv.) birtast neðar í minni flokki.
+  function isCapitalAreaPostcode(pc) {
+    const n = parseInt(pc, 10);
+    if (!isFinite(n)) return false;
+    return (n >= 101 && n <= 116)   // Reykjavík
+        || (n >= 170 && n <= 173)   // Seltjarnarnes
+        || (n >= 200 && n <= 203)   // Kópavogur
+        || (n >= 210 && n <= 213)   // Garðabær
+        || (n >= 220 && n <= 225)   // Hafnarfjörður
+        || (n >= 270 && n <= 271)   // Mosfellsbær
+        || n === 276;               // Kjósarhreppur
+  }
   function showGeoResultsModal(results) {
     const existing = document.getElementById('geo-results-modal');
     if (existing) existing.remove();
     const modal = document.createElement('div');
     modal.id = 'geo-results-modal';
     modal.className = 'geo-results-modal';
+    // Flokka — halda upprunalega index-inu svo pickGeoResult(i) virki rétt
+    const capital = [], other = [];
+    results.forEach((r, i) => {
+      const pc = (r.address && r.address.postcode) || '';
+      (isCapitalAreaPostcode(pc) ? capital : other).push({ r, i });
+    });
+    const renderItem = ({ r, i }, small) => {
+      const nice = formatGeoResult(r);
+      const warns = geoResultWarnings(r);
+      const warnHtml = warns.length
+        ? `<div style="font-size:${small ? '0.68' : '0.72'}rem;color:var(--red);font-weight:700;margin-top:0.3rem;">⚠ ${warns.join(' · ')}</div>`
+        : '';
+      const titleFont = small ? '0.82rem' : '1rem';
+      const subFont = small ? '0.66rem' : '0.72rem';
+      const padding = small ? '0.5rem 0.65rem' : '0.75rem 0.85rem';
+      return `
+        <div class="geo-result-item" style="padding:${padding};" onclick="pickGeoResult(${i})">
+          <div style="font-weight:800;font-size:${titleFont};">${escHtml(nice)}</div>
+          ${warnHtml}
+          <div style="font-size:${subFont};color:var(--muted);margin-top:0.25rem;opacity:0.75;">${escHtml(r.display_name)}</div>
+        </div>`;
+    };
+    const capitalHtml = capital.map(x => renderItem(x, false)).join('');
+    const otherHtml = other.length
+      ? `<div style="font-size:0.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;margin:0.9rem 0 0.4rem 0;padding-top:0.6rem;border-top:1px dashed var(--mid);">Fyrir utan Höfuðborgarsvæðið</div>${other.map(x => renderItem(x, true)).join('')}`
+      : '';
     modal.innerHTML = `
       <div class="geo-results-box">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
@@ -6488,19 +7644,8 @@
           <button type="button" style="background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--muted);" onclick="closeGeoResults()">×</button>
         </div>
         <div style="font-size:0.78rem;color:var(--muted);margin-bottom:0.75rem;">Það sem þú velur hér er NÁKVÆMLEGA það sem fer í Staðsetning reit beiðninnar.</div>
-        ${results.map((r, i) => {
-          const nice = formatGeoResult(r);
-          const warns = geoResultWarnings(r);
-          const warnHtml = warns.length
-            ? `<div style="font-size:0.72rem;color:var(--red);font-weight:700;margin-top:0.35rem;">⚠ ${warns.join(' · ')}</div>`
-            : '';
-          return `
-            <div class="geo-result-item" onclick="pickGeoResult(${i})">
-              <div style="font-weight:800;">${escHtml(nice)}</div>
-              ${warnHtml}
-              <div style="font-size:0.72rem;color:var(--muted);margin-top:0.3rem;opacity:0.75;">${escHtml(r.display_name)}</div>
-            </div>`;
-        }).join('')}
+        ${capitalHtml || (other.length ? '' : '<div style="padding:0.75rem;color:var(--muted);font-size:0.85rem;">Engar niðurstöður fundust.</div>')}
+        ${otherHtml}
       </div>`;
     document.body.appendChild(modal);
     window._geoResultsCache = results;
@@ -6514,9 +7659,114 @@
     const r = (window._geoResultsCache || [])[i];
     if (!r) return;
     const nice = formatGeoResult(r);
+    const lat = parseFloat(r.lat), lng = parseFloat(r.lon);
+    if (window._geoOnlyTarget) { saveGeoOnlyToJob(window._geoOnlyTarget, nice, lat, lng); return; }
     document.getElementById('job-where').value = nice;
-    setJobGeoStatus(parseFloat(r.lat), parseFloat(r.lon), nice);
+    setJobGeoStatus(lat, lng, nice);
     closeGeoResults();
+  };
+
+  // ── GEO-ONLY FIX ────────────────────────────────────────────────────────────
+  // Lítill fókus-dialog sem birtist þegar director smellir "Laga" á gulu merki
+  // "Vantar maps staðsetningu" á beiðniskorti. Hann lagar aðeins where/lat/lng
+  // beint á beiðninni — hinir reitirnir (fyrirtæki, sími, efni...) eru ekki
+  // snertir, svo stjórnandinn þarf ekki að fara í gegnum alla eyðublaðið.
+  window._geoOnlyTarget = null;
+  window.openGeoOnlyFix = function(jobId) {
+    const job = appData.jobs.find(j => j.id === jobId);
+    if (!job) return;
+    window._geoOnlyTarget = jobId;
+    const existing = document.getElementById('geo-only-modal');
+    if (existing) existing.remove();
+    const modal = document.createElement('div');
+    modal.id = 'geo-only-modal';
+    modal.className = 'geo-results-modal';
+    const current = job.where || '';
+    const companyLine = job.company ? `<div style="font-size:0.78rem;color:var(--muted);margin-bottom:0.75rem;"><strong>${escHtml(job.company)}</strong>${job.seq ? ' · #' + job.seq : ''}</div>` : '';
+    modal.innerHTML = `
+      <div class="geo-results-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
+          <h3 style="margin:0;font-size:1.05rem;">Laga staðsetningu</h3>
+          <button type="button" style="background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--muted);" onclick="closeGeoOnlyFix()">×</button>
+        </div>
+        ${companyLine}
+        <label style="display:block;font-size:0.78rem;font-weight:700;color:var(--muted);margin-bottom:0.3rem;text-transform:uppercase;letter-spacing:0.05em;">Staðsetning</label>
+        <input type="text" id="geo-only-where" value="${escHtml(current)}" style="width:100%;padding:0.7rem 0.8rem;border:1.5px solid var(--mid);border-radius:8px;font-size:0.95rem;font-weight:600;background:var(--white);color:var(--ink);margin-bottom:0.75rem;" placeholder="t.d. Vesturvör 7, Kópavogur" />
+        <button type="button" onclick="geoOnlyFind()" style="width:100%;background:var(--rust);color:#fff;border:none;padding:0.75rem;border-radius:8px;font-weight:800;font-size:0.95rem;cursor:pointer;">🗺 Finna á korti</button>
+      </div>`;
+    document.body.appendChild(modal);
+    modal.addEventListener('click', e => { if (e.target === modal) closeGeoOnlyFix(); });
+    setTimeout(() => { const el = document.getElementById('geo-only-where'); if (el) { el.focus(); el.select(); } }, 50);
+  };
+  window.closeGeoOnlyFix = function() {
+    window._geoOnlyTarget = null;
+    const m = document.getElementById('geo-only-modal');
+    if (m) m.remove();
+    closeGeoResults();
+  };
+  window.geoOnlyFind = async function() {
+    const jobId = window._geoOnlyTarget;
+    const job = jobId ? appData.jobs.find(j => j.id === jobId) : null;
+    if (!job) { showToast('Villa — fann ekki beiðnina'); return; }
+    const q = (document.getElementById('geo-only-where').value || '').trim();
+    const company = job.company || '';
+    if (!q && !company) { showToast('Skrifaðu heimilisfang fyrst'); return; }
+    // Loka inntaks-dialoginum tímabundið svo niðurstöður sjáist skýrt
+    const m = document.getElementById('geo-only-modal');
+    if (m) m.style.display = 'none';
+    showGeoLoadingModal(q || company);
+    try {
+      let primary = [];
+      if (q) {
+        const url = `https://nominatim.openstreetmap.org/search?format=json&limit=6&countrycodes=is&addressdetails=1&q=${encodeURIComponent(q)}`;
+        primary = (await (await fetch(url)).json()) || [];
+      }
+      if (primary.length) { showGeoResultsModal(primary); return; }
+      const variants = q ? geoQueryVariants(q).filter(v => v !== q) : [];
+      let variantHits = [], variantSource = '';
+      for (const v of variants) {
+        try {
+          const url = `https://nominatim.openstreetmap.org/search?format=json&limit=4&countrycodes=is&addressdetails=1&q=${encodeURIComponent(v)}`;
+          const d = (await (await fetch(url)).json()) || [];
+          if (d.length) { variantHits = d; variantSource = v; break; }
+        } catch (_) {}
+      }
+      await showGeoFallbackModal(q, company, variantHits, variantSource);
+    } catch (e) {
+      closeGeoResults();
+      showToast('Villa við að ná í hnit: ' + e.message);
+    }
+  };
+  async function saveGeoOnlyToJob(jobId, where, lat, lng) {
+    const job = appData.jobs.find(j => j.id === jobId);
+    if (!job) { showToast('Villa — fann ekki beiðnina'); window._geoOnlyTarget = null; return; }
+    const updated = { ...job, where, lat, lng, geoSource: 'director-geofix', geoFixedAt: new Date().toISOString() };
+    try {
+      await fsSetJob(updated);
+      showToast('Staðsetning uppfærð');
+    } catch (e) {
+      showToast('Villa við að vista: ' + (e.message || e));
+    }
+    window._geoOnlyTarget = null;
+    closeGeoResults();
+    const m = document.getElementById('geo-only-modal');
+    if (m) m.remove();
+  }
+  // Pickar úr bakvarnar-modal (prior/company/variant) — sama regla: ef geo-only
+  // mode er virkur, vista beint á beiðnina.
+  const _origPickGeoSuggestion = window.pickGeoSuggestion;
+  window.pickGeoSuggestion = function(idx) {
+    if (!window._geoOnlyTarget) { return _origPickGeoSuggestion(idx); }
+    const s = (window._geoSuggestions || [])[idx];
+    if (!s) return;
+    if (s.kind === 'prior') {
+      const p = s.data;
+      saveGeoOnlyToJob(window._geoOnlyTarget, p.where || '', p.lat, p.lng);
+    } else {
+      const r = s.data;
+      const nice = formatGeoResult(r);
+      saveGeoOnlyToJob(window._geoOnlyTarget, nice, parseFloat(r.lat), parseFloat(r.lon));
+    }
   };
 </script>
 
@@ -6551,5 +7801,6 @@
     </div>
   </div>
 </div>
+
 </body>
 </html>
